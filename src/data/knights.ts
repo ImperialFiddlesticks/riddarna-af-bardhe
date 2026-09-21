@@ -6,6 +6,7 @@ export type Knight = {
   tagline?: string;
   name?: string;
   favoriteWeapon?: string;
+  description?: string;
 };
 
 export const KNIGHTS: Knight[] = [
@@ -17,6 +18,16 @@ export const KNIGHTS: Knight[] = [
     tagline: "Lorem ipsum dolor sit amet.",
     name: "Rickard Åhl",
     favoriteWeapon: "Svärd",
+  },
+  {
+    id: "storman-björnklo",
+    title: "Storman Björnklo",
+    imageSrc: "/björnklo.JPEG",
+    imageAlt: "Storman Björnklo",
+    tagline: "...",
+    name: "...",
+    favoriteWeapon: "...",
+    description: "...",
   },
   {
     id: "apalle",
@@ -52,7 +63,93 @@ export const KNIGHTS: Knight[] = [
     imageAlt: "Riddare Ormvråk",
     tagline: "Den där är min!",
     name: "Robin Bleckert",
-    favoriteWeapon: "Långsvärd",
+    favoriteWeapon: "Stekpanna",
+  },
+  {
+    id: "riddare-tre-ax",
+    title: "Riddare Tre Ax",
+    imageSrc: "/Tre-ax.jpg",
+    imageAlt: "Riddare Tre Ax",
+    tagline: "Tue Recht, Fürchte Niemand",
+    name: "Liselotte Neumann",
+    favoriteWeapon: "Pil och Båge",
+    description:
+      "Riddaren av Tre Ax leds av ett hjärta lika gyllene som de böljande vetefält hon stammar från. Buren av dundrande hovar håller hon fanan högt och bågen spänd för att fördriva orättvisan från jordens yta.",
+  },
+  {
+    id: "riddare-wilhelm-malte",
+    title: "Riddare Wilhelm Malte",
+    imageSrc: "/wilhelmmalte.jpg",
+    imageAlt: "Riddare Wilhelm Malte",
+    tagline: "Fidelis Patrie et Equo meo",
+    name: "Peter Ekendahl",
+    favoriteWeapon: "Spjut",
+    description:
+      "Denna riddare, med förflutet söderut, strider mer än gärna! Han är Bardhes hemlighetsfulle riddare som inte väjer för några utmanningar. Publikens jubel ger honom och hästen vingar!",
+  },
+  {
+    id: "riddare-westra-aros",
+    title: "Riddaren från Westra Aros",
+    imageSrc: "/westraaros.png",
+    imageAlt: "Riddaren från Westra Aros",
+    tagline: "Full kraft – hela vägen!",
+    name: "Christina Svensson",
+    favoriteWeapon: "Svärd",
+    description:
+      "Från Wästra Aros rider hon fram – alltid med full kraft och utan att spara en gnista till vägen hem!",
+  },
+  {
+    id: "oxen-af-winagarn",
+    title: "Oxen af Winagarn",
+    imageSrc: "/oxenafwinagarn.jpg",
+    imageAlt: "Oxen af Winagarn",
+    tagline: "Ubi Taurus stat, nemo transibit",
+    name: "Joakim Hjelmér",
+    favoriteWeapon: "Spjut",
+    description:
+      "Oxen rider för sitt lags ära. Han drivs av envishet, och passion. Där Oxen står kommer ingen förbi.",
+  },
+  {
+    id: "orm-huvud",
+    title: "Riddare Ormhuvud",
+    imageSrc: "/Ormhuvud.jpg",
+    imageAlt: "Riddare Ormhuvud",
+    tagline: "...",
+    name: "...",
+    favoriteWeapon: "...",
+    description: "...",
+  },
+  {
+    id: "silver-kors",
+    title: "Riddare Silverkors",
+    imageSrc: "/silverkors4.jpg",
+    imageAlt: "Riddare Silverkors",
+    tagline: "...",
+    name: "...",
+    favoriteWeapon: "...",
+    description: "...",
+  },
+  {
+    id: "järn-ladyn",
+    title: "Riddare Järn Ladyn",
+    imageSrc: "/järnladyn.jpeg",
+    imageAlt: "Riddare Järn Ladyn",
+    tagline: "Digna sit nomine",
+    name: "Chris Robertsdotter",
+    favoriteWeapon: "Svärd",
+    description:
+      "Från Helvetia har Järnladyn, la dame de fer, långväga rest. Mot och med Savoyarder har hon kämpat men rider och strider nu tillsammans med Bardhes alla ärofulla riddare.",
+  },
+  {
+    id: "uv-ad-astra",
+    title: "Riddare Uv Ad Astra",
+    imageSrc: "/uvadastra.jpg",
+    imageAlt: "Riddare Uv Ad Astra",
+    tagline: "Astra omnia vident",
+    name: "Erica Ellestrand",
+    favoriteWeapon: "Svärd",
+    description:
+      "En mer skarpsynt väktare än Riddare Uv ad Astra står ej att finna under stjärnornas valv. Hennes blick når bortom horisonter och dimridåer. Med allseende ögon vakar hon över världen, och i hennes väsen förenas himlens visdom med riddarens ädla mod. Med järnvilja och kallt mod rider hon  – denna ädla väktare – tillsammans med huset Bardhes alla ärofulla tiddare.",
   },
 ];
 

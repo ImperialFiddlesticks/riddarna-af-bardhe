@@ -7,3 +7,15 @@
   z-index: 100;
   bottom: -75px;
 }
+
+.about-section {
+  margin-top: 150px;
+  margin-bottom: 150px;
+}
+
+.about-image {
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}

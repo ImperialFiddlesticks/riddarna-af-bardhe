@@ -69,8 +69,10 @@ function RouteComponent() {
                 När medeltiden övergick till renässansen på 1500-talet hade
                 tornerspelen slutgiltigt förlorat sin militära betydelse och
                 blivit ren underhållning. Dagens tornerspel är ofta en mix av
-                olika tidsepoker, med moment på rännarbanan och det som kallas
-                skill at arms.
+                olika tidsepoker, med moment på rännarbanan — bland annat höga
+                och låga ringar, quintan och dust — och det som kallas skill at
+                arms, där riddaren prövas i vapenhantering med lans, spjut och
+                svärd, ofta mot rörliga mål och hinder.
               </p>
               <Button to="/kalender" variant="secondary">
                 Se kommande datum
@@ -121,8 +123,11 @@ function RouteComponent() {
                 Riddaruppvisningar
               </h2>
               <p className="text-text-body leading-relaxed mb-6">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Vill du ge ditt evenemang ett medeltida lyft? Genom samarbetet
+                med Apalle gård erbjuder vi riddaruppvisningar med tornerspel,
+                gycklare och fotsoldater — anpassat efter era önskemål och er
+                publik. Vi kan komma till er, eller ta emot er på gården i
+                Bålsta.
               </p>
               <Button to="/kontakt" variant="secondary-dark">
                 Kontakta oss
@@ -141,8 +146,10 @@ function RouteComponent() {
             <div className="lg:flex-1">
               <h2 className="section-headline text-dark mb-4">Bröllop</h2>
               <p className="text-text-body leading-relaxed mb-6">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Ge ert bröllop en riddarvärdig inramning. Vi skräddarsyr
+                medeltida inslag för just er dag — från en romantisk hyllning i
+                tornerspelets anda till en fullskalig uppvisning för alla
+                gäster. Kontakta oss så pratar vi igenom vad som passar er.
               </p>
               <Button to="/kontakt" variant="secondary-dark">
                 Kontakta oss
@@ -161,8 +168,10 @@ function RouteComponent() {
                 Svensexor & Möhippor
               </h2>
               <p className="text-text-body leading-relaxed mb-6">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Gör svensexan eller möhippan lite mer episk. Vi erbjuder
+                medeltida arrangemang med tornerspel och riddarutmaningar —
+                perfekt för ett gäng som vill prova på något utöver det vanliga.
+                Hör av er så skräddarsyr vi ett upplägg efter tillfället.
               </p>
               <Button to="/kontakt" variant="secondary-dark">
                 Kontakta oss

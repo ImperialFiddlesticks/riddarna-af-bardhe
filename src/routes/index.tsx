@@ -27,12 +27,12 @@ function RouteComponent() {
                   </CardTitle>
                 </CardHeader>
                 <p className="text-text-body">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                  laboris nisi ut aliquip ex ea commodo consequat. Duis aute
-                  irure dolor in reprehenderit in voluptate velit esse cillum
-                  dolore eu fugiat nulla pariatur.
+                  Riddarna af Bardhe är en ideell förening i Bålsta som håller
+                  på med tornerspel — med en hyfsat unik twist. Hos oss kan du
+                  träna för och delta i tornerspel som riddare utan att äga din
+                  egen häst, tack vare ett nära samarbete med Apalle gårds
+                  ridskola. Här finns plats för alla, oavsett om du vill rida
+                  eller inte.
                 </p>
               </div>
             </CardContent>
@@ -46,12 +46,12 @@ function RouteComponent() {
                   </CardTitle>
                 </CardHeader>
                 <p className="text-text-body">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                  laboris nisi ut aliquip ex ea commodo consequat. Duis aute
-                  irure dolor in reprehenderit in voluptate velit esse cillum
-                  dolore eu fugiat nulla pariatur.
+                  För en medeltida riddare var tornerspelen en av de viktigaste
+                  sysselsättningarna — en arena för att visa styrka, tapperhet
+                  och ridderlig dygd. Det som en gång var blodiga krigsövningar
+                  utvecklades genom seklerna till ordnade tävlingar med tydliga
+                  regler. Idag lever den traditionen vidare, med moment på
+                  rännarbanan och det som kallas skill at arms.
                 </p>
               </div>
               <img

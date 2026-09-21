@@ -14,20 +14,37 @@ function RouteComponent() {
 
       {/* Info */}
       <div className="relative bg-parchment -mt-15 z-0 flex flex-col items-center">
-        <div className="history-box">
+        <div className="history-box about-section">
           <div className="flex flex-col lg:flex-row items-stretch gap-6 w-full">
             <div className="history-text text-center lg:text-left lg:flex-1">
               <h2 className="section-headline text-dark mb-4">Om föreningen</h2>
+              <p className="text-text-body leading-relaxed mb-4">
+                Riddarna af Bardhe är en ideell förening under ständig
+                utveckling. Vi bygger inte bara vidare på
+                tornerspelsverksamheten tillsammans med Apalle gård, utan
+                breddar successivt vad föreningen erbjuder — allt från medeltida
+                hantverk och musik till markstrid och andra intresseområden inom
+                levande historia.
+              </p>
+              <p className="text-text-body leading-relaxed mb-4">
+                Som medlem är du med och formar den utvecklingen. Föreningen
+                drivs av ideellt engagemang och styrs av en styrelse som väljs
+                på årsmötet — mer om det längre ner på sidan, och om hur du blir
+                medlem under Medlemskap.
+              </p>
               <p className="text-text-body leading-relaxed">
-                Föreningen startades 2012 av Rickard Åhl, som efter många år av
-                tornerspelsridande med en annan förening, Celeres Nordica, ville
-                skapa något eget och då med anknytning till familjens gård och
-                ridskola i Bålsta. Sedan dess har konceptet förfinats till vad
-                det är idag. eiusmod tempor incididunt ut labore et dolore magna
-                aliqua.
+                Och varifrån kommer namnet Bardhe? Det härstammar från Bålstas
+                äldsta kända namnform, Bardestum (1316) — och kan spåras till
+                ett fornsvenskt mansnamn eller ett ord för "kant" eller "rand".
+                Bardhe = platsen vid kanten. En fin liten historisk krok att
+                hänga föreningens namn på.
               </p>
             </div>
-            <div className="w-full lg:flex-2 aspect-16/10 bg-tan/30 shadow-md" />
+            <img
+              alt="Man mot man"
+              src="/manmotman.jpeg"
+              className="about-image lg:flex-2 lg:max-w-150 shadow-md"
+            />
           </div>
         </div>
       </div>
@@ -36,6 +53,11 @@ function RouteComponent() {
       <div className="knight-container">
         <div className="page-content py-17">
           <div className="flex flex-col lg:flex-row items-center gap-12">
+            <img
+              alt="Fanor"
+              src="/fanor.jpg"
+              className="w-full max-w-100 lg:flex-1 aspect-3/4 object-cover shadow-md"
+            />
             <div className="lg:flex-1">
               <h2 className="section-headline text-text-muted mb-4">
                 Medlemskap
@@ -55,11 +77,137 @@ function RouteComponent() {
                 och påverka inriktning och innehåll i verksamheten även för nya
                 medlemmar.
               </p>
+              <p className="text-text-muted leading-relaxed mb-2 font-semibold">
+                Medlemskap finns i följande varianter:
+              </p>
+              <ul className="text-text-muted leading-relaxed mb-6 list-disc list-inside">
+                <li>Fullvärdig medlem (med rösträtt på årsmöte): 400 kr/år</li>
+                <li>
+                  Fullvärdig medlem, familj (med rösträtt på årsmöte): 1000
+                  kr/år
+                </li>
+                <li>Stödmedlem (ej rösträtt på årsmöte): 150 kr/år</li>
+                <li>Stödmedlem, familj (ej rösträtt på årsmöte): 400 kr/år</li>
+              </ul>
+              <p className="text-text-muted leading-relaxed mb-6">
+                Avgiften betalas till BG 184-0891. Maila namn, telefonnummer,
+                mailadress och födelseår för samtliga som betalningen gäller
+                till{" "}
+                <a href="mailto:sanne.hatuna@hotmail.se" className="underline">
+                  sanne.hatuna@hotmail.se
+                </a>
+                , så vi får ett bra medlemsregister.
+              </p>
               <Button href="mailto:" variant="secondary">
                 Bli medlem
               </Button>
             </div>
-            <div className="w-full lg:flex-1 aspect-16/10 bg-white/10 shadow-md" />
+          </div>
+        </div>
+      </div>
+
+      {/* Föreningens roller */}
+      <div className="relative bg-parchment-mid flex flex-col items-center py-24">
+        <div className="page-content w-full">
+          <h2 className="section-headline text-dark mb-4 text-center">
+            Föreningens roller
+          </h2>
+          <p className="text-text-body leading-relaxed text-center max-w-2xl mx-auto mb-12">
+            Föreningen består av medlemmar i en rad olika roller. Alla har en
+            huvudsaklig roll — även om man förstås hjälper till där det behövs —
+            så att både föreningen och medlemmen har tydliga förväntningar från
+            start. Roller kan förstås utvecklas och ändras över tid.
+          </p>
+          <div className="grid gap-12 lg:grid-cols-2">
+            <div>
+              <h3 className="subsection-headline text-dark mb-4">
+                Roller i strid och uppvisning
+              </h3>
+              <ul className="flex flex-col gap-4">
+                <li>
+                  <span className="font-semibold text-dark">Page</span>
+                  <p className="text-text-body leading-relaxed">
+                    Första steget för nybörjare. Du tränar riddarridning på
+                    Apalle ridskola och deltar inte i publika föreställningar,
+                    så inga krav ställs på egen utrustning. Föreningens
+                    tävlingar är öppna för pager.
+                  </p>
+                </li>
+                <li>
+                  <span className="font-semibold text-dark">Väpnare</span>
+                  <p className="text-text-body leading-relaxed">
+                    Du har kommit en bit på väg med utrustning och
+                    riderfarenhet, och rider bland annat på Apalle gårds julshow
+                    för att samla erfarenhet av att rida inför publik.
+                  </p>
+                </li>
+                <li>
+                  <span className="font-semibold text-dark">Riddare</span>
+                  <p className="text-text-body leading-relaxed">
+                    Föreningens mest erfarna utövare, som uppträder för
+                    betalande publik i tornerspel och uppvisningar — antingen
+                    till häst eller som riddare till fots med fokus på
+                    markstrid.
+                  </p>
+                </li>
+                <li>
+                  <span className="font-semibold text-dark">Härold</span>
+                  <p className="text-text-body leading-relaxed">
+                    Presenterar de stridande för publiken, ett yrke som kan
+                    spåras till 1100-talets slut, då häroldernas roll växte från
+                    underhållare till heraldiker, budbärare och så småningom
+                    diplomater.
+                  </p>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="subsection-headline text-dark mb-4">Stödroller</h3>
+              <ul className="flex flex-col gap-4">
+                <li>
+                  <span className="font-semibold text-dark">
+                    Ceremonimästare
+                  </span>
+                  <p className="text-text-body leading-relaxed">
+                    Ansvarar för att föreningens olika roller högtidlighålls med
+                    en liten ceremoni.
+                  </p>
+                </li>
+                <li>
+                  <span className="font-semibold text-dark">Banmästare</span>
+                  <p className="text-text-body leading-relaxed">
+                    Leder banpagerna på rännarbanan och skill at arms-banan, och
+                    ser till att allt banmateriel finns på rätt plats.
+                  </p>
+                </li>
+                <li>
+                  <span className="font-semibold text-dark">Banpage</span>
+                  <p className="text-text-body leading-relaxed">
+                    Arbetar på banorna i samband med tornerspel.
+                  </p>
+                </li>
+                <li>
+                  <span className="font-semibold text-dark">Hästskötare</span>
+                  <p className="text-text-body leading-relaxed">
+                    Hjälper riddarna med deras hästar i samband med tornerspel.
+                  </p>
+                </li>
+                <li>
+                  <span className="font-semibold text-dark">Ljudtekniker</span>
+                  <p className="text-text-body leading-relaxed">
+                    Ansvarar för ljudanläggningen i samband med tornerspel.
+                  </p>
+                </li>
+                <li>
+                  <span className="font-semibold text-dark">
+                    Allmän hjälpreda
+                  </span>
+                  <p className="text-text-body leading-relaxed">
+                    Bidrar där det behövs, utan krav på en specifik roll.
+                  </p>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>

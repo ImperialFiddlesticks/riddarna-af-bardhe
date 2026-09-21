@@ -8,6 +8,7 @@ const NavItems = [
   { to: "/evenemang", label: "Evenemang" },
   { to: "/föreningen", label: "Föreningen" },
   { to: "/kalender", label: "Kalender" },
+  { to: "/kontakt", label: "Kontakt" },
 ] as const;
 
 export function Header() {
@@ -41,6 +42,7 @@ export function Header() {
             <NavButton to="/evenemang">Evenemang</NavButton>
             <NavButton to="/föreningen">Föreningen</NavButton>
             <NavButton to="/kalender">Kalender</NavButton>
+            <NavButton to="/kontakt">Kontakt</NavButton>
           </div>
         </nav>
 

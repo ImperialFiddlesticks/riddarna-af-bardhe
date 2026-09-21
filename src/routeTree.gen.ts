@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as OmOssIndexRouteImport } from './routes/om-oss/index'
+import { Route as KontaktIndexRouteImport } from './routes/kontakt/index'
 import { Route as KalenderIndexRouteImport } from './routes/kalender/index'
 import { Route as FChar246reningenIndexRouteImport } from './routes/föreningen/index'
 import { Route as EvenemangIndexRouteImport } from './routes/evenemang/index'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const OmOssIndexRoute = OmOssIndexRouteImport.update({
   id: '/om-oss/',
   path: '/om-oss/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontaktIndexRoute = KontaktIndexRouteImport.update({
+  id: '/kontakt/',
+  path: '/kontakt/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KalenderIndexRoute = KalenderIndexRouteImport.update({
@@ -67,6 +73,7 @@ export interface FileRoutesByFullPath {
   '/evenemang/': typeof EvenemangIndexRoute
   '/föreningen/': typeof FChar246reningenIndexRoute
   '/kalender/': typeof KalenderIndexRoute
+  '/kontakt/': typeof KontaktIndexRoute
   '/om-oss/': typeof OmOssIndexRoute
 }
 export interface FileRoutesByTo {
@@ -77,6 +84,7 @@ export interface FileRoutesByTo {
   '/evenemang': typeof EvenemangIndexRoute
   '/föreningen': typeof FChar246reningenIndexRoute
   '/kalender': typeof KalenderIndexRoute
+  '/kontakt': typeof KontaktIndexRoute
   '/om-oss': typeof OmOssIndexRoute
 }
 export interface FileRoutesById {
@@ -88,6 +96,7 @@ export interface FileRoutesById {
   '/evenemang/': typeof EvenemangIndexRoute
   '/föreningen/': typeof FChar246reningenIndexRoute
   '/kalender/': typeof KalenderIndexRoute
+  '/kontakt/': typeof KontaktIndexRoute
   '/om-oss/': typeof OmOssIndexRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
     | '/evenemang/'
     | '/föreningen/'
     | '/kalender/'
+    | '/kontakt/'
     | '/om-oss/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +120,7 @@ export interface FileRouteTypes {
     | '/evenemang'
     | '/föreningen'
     | '/kalender'
+    | '/kontakt'
     | '/om-oss'
   id:
     | '__root__'
@@ -120,6 +131,7 @@ export interface FileRouteTypes {
     | '/evenemang/'
     | '/föreningen/'
     | '/kalender/'
+    | '/kontakt/'
     | '/om-oss/'
   fileRoutesById: FileRoutesById
 }
@@ -131,6 +143,7 @@ export interface RootRouteChildren {
   EvenemangIndexRoute: typeof EvenemangIndexRoute
   FChar246reningenIndexRoute: typeof FChar246reningenIndexRoute
   KalenderIndexRoute: typeof KalenderIndexRoute
+  KontaktIndexRoute: typeof KontaktIndexRoute
   OmOssIndexRoute: typeof OmOssIndexRoute
 }
 
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/om-oss'
       fullPath: '/om-oss/'
       preLoaderRoute: typeof OmOssIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontakt/': {
+      id: '/kontakt/'
+      path: '/kontakt'
+      fullPath: '/kontakt/'
+      preLoaderRoute: typeof KontaktIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kalender/': {
@@ -203,6 +223,7 @@ const rootRouteChildren: RootRouteChildren = {
   EvenemangIndexRoute: EvenemangIndexRoute,
   FChar246reningenIndexRoute: FChar246reningenIndexRoute,
   KalenderIndexRoute: KalenderIndexRoute,
+  KontaktIndexRoute: KontaktIndexRoute,
   OmOssIndexRoute: OmOssIndexRoute,
 }
 export const routeTree = rootRouteImport
