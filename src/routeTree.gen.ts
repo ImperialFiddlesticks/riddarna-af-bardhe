@@ -16,6 +16,7 @@ import { Route as KalenderIndexRouteImport } from './routes/kalender/index'
 import { Route as FChar246reningenIndexRouteImport } from './routes/föreningen/index'
 import { Route as EvenemangIndexRouteImport } from './routes/evenemang/index'
 import { Route as BloggIndexRouteImport } from './routes/blogg/index'
+import { Route as BildkallorIndexRouteImport } from './routes/bildkallor/index'
 import { Route as RiddareKnightIdRouteImport } from './routes/riddare/$knightId'
 import { Route as BloggSlugRouteImport } from './routes/blogg/$slug'
 
@@ -54,6 +55,11 @@ const BloggIndexRoute = BloggIndexRouteImport.update({
   path: '/blogg/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BildkallorIndexRoute = BildkallorIndexRouteImport.update({
+  id: '/bildkallor/',
+  path: '/bildkallor/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RiddareKnightIdRoute = RiddareKnightIdRouteImport.update({
   id: '/riddare/$knightId',
   path: '/riddare/$knightId',
@@ -69,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/blogg/$slug': typeof BloggSlugRoute
   '/riddare/$knightId': typeof RiddareKnightIdRoute
+  '/bildkallor/': typeof BildkallorIndexRoute
   '/blogg/': typeof BloggIndexRoute
   '/evenemang/': typeof EvenemangIndexRoute
   '/föreningen/': typeof FChar246reningenIndexRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/blogg/$slug': typeof BloggSlugRoute
   '/riddare/$knightId': typeof RiddareKnightIdRoute
+  '/bildkallor': typeof BildkallorIndexRoute
   '/blogg': typeof BloggIndexRoute
   '/evenemang': typeof EvenemangIndexRoute
   '/föreningen': typeof FChar246reningenIndexRoute
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/blogg/$slug': typeof BloggSlugRoute
   '/riddare/$knightId': typeof RiddareKnightIdRoute
+  '/bildkallor/': typeof BildkallorIndexRoute
   '/blogg/': typeof BloggIndexRoute
   '/evenemang/': typeof EvenemangIndexRoute
   '/föreningen/': typeof FChar246reningenIndexRoute
@@ -105,6 +114,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blogg/$slug'
     | '/riddare/$knightId'
+    | '/bildkallor/'
     | '/blogg/'
     | '/evenemang/'
     | '/föreningen/'
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blogg/$slug'
     | '/riddare/$knightId'
+    | '/bildkallor'
     | '/blogg'
     | '/evenemang'
     | '/föreningen'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blogg/$slug'
     | '/riddare/$knightId'
+    | '/bildkallor/'
     | '/blogg/'
     | '/evenemang/'
     | '/föreningen/'
@@ -139,6 +151,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BloggSlugRoute: typeof BloggSlugRoute
   RiddareKnightIdRoute: typeof RiddareKnightIdRoute
+  BildkallorIndexRoute: typeof BildkallorIndexRoute
   BloggIndexRoute: typeof BloggIndexRoute
   EvenemangIndexRoute: typeof EvenemangIndexRoute
   FChar246reningenIndexRoute: typeof FChar246reningenIndexRoute
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BloggIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bildkallor/': {
+      id: '/bildkallor/'
+      path: '/bildkallor'
+      fullPath: '/bildkallor/'
+      preLoaderRoute: typeof BildkallorIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/riddare/$knightId': {
       id: '/riddare/$knightId'
       path: '/riddare/$knightId'
@@ -219,6 +239,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BloggSlugRoute: BloggSlugRoute,
   RiddareKnightIdRoute: RiddareKnightIdRoute,
+  BildkallorIndexRoute: BildkallorIndexRoute,
   BloggIndexRoute: BloggIndexRoute,
   EvenemangIndexRoute: EvenemangIndexRoute,
   FChar246reningenIndexRoute: FChar246reningenIndexRoute,

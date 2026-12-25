@@ -72,7 +72,8 @@ export function Footer() {
         </div>
 
         <p className="footer-bottom">
-          © {new Date().getFullYear()} Riddarna af Bardhe
+          © {new Date().getFullYear()} Riddarna af Bardhe ·{" "}
+          <Link to="/bildkallor">Bildkällor</Link>
         </p>
       </div>
     </footer>

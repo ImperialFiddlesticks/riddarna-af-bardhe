@@ -60,8 +60,10 @@ Guard rails (from the Impeccable anti-slop rules, github.com/pbakaus/impeccable)
 
 - [-] **4a. Small labels above section headings.** A tiny icon and short caps word above big headings, e.g. "✦ FÖRENINGEN" above "Vår Historia".
   - _Result:_ Dropped before trying. Impeccable bans kickers above headings as an AI-template tell.
-- [ ] **4b. Paper texture.** A very faint grain on the parchment and navy sections so the torn edges feel like real paper.
-  - _Result:_
+- [~] **4b. Paper texture.** A very faint grain on the parchment and navy sections so the torn edges feel like real paper.
+  - _Result:_ Generated grain (SVG noise) tried 2026-12-25 and removed again: it never looked like paper. Tried and rejected: far too faint (v1); fine single-pixel grain looked pixelly and made the divider read as a flat printed image; soft sideways-stretched grain looked worse; texture on sections but not dividers left the dividers as smooth bands; large soft mottling stopped in straight lines at every section/divider edge. Medium grain size and strength also looked bad.
+  - Now trying (Hem only): a real texture image. `public/textures/paper.jpg` is a neutral grey seamless tile made from `pastel-yellow-vignette-concrete-textured-background.jpg` (vignette and colour removed, 1300px, 390 KB). Sections: `.paper::before` layer in `src/index.css`; dividers: SVG filter in `src/components/PaperTexture.tsx`. Both soft-light at strength 0.75 (raised from 0.6).
+  - Rolled out to all pages. Navy sections get a velvet texture instead (`public/textures/velvet.jpg`, from `bronze-pattern-background.jpg`, class `paper velvet`); the divider filter picks paper for light areas and velvet for dark areas by brightness. Credits on the new Bildkällor page (`/bildkallor`, linked from the footer).
 - [ ] **4c. More sketch backgrounds.** Large, faint sketches behind some sections (e.g. castle behind Kontakt, horse behind Instruktörer). Check `public/sketchy-pack-medieval-elements.png` first.
   - _Result:_
 

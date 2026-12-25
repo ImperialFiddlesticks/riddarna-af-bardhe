@@ -146,6 +146,39 @@
   padding-bottom: 0;
 }
 
+/* Paper texture (DESIGN-IDEAS 4b). public/textures/paper.jpg is a neutral
+   grey, seamless tile made from pastel-yellow-vignette-concrete-textured-
+   background.jpg (vignette and colour removed). Blended with soft-light, so
+   mid-grey changes nothing and only the scratches and flecks show. The layer
+   sits behind the section content, so text and photos are untouched.
+   Divider images get the same texture through the SVG filter in
+   src/components/PaperTexture.tsx: keep the strength in step. */
+.paper:not(img) {
+  position: relative;
+  isolation: isolate;
+}
+.paper:not(img)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/textures/paper.jpg");
+  background-size: 1300px 1300px;
+  mix-blend-mode: soft-light;
+  opacity: 0.75;
+}
+/* Navy sections: velvet texture instead of paper. public/textures/velvet.jpg
+   is made the same way from bronze-pattern-background.jpg. */
+.paper.velvet:not(img)::before {
+  background-image: url("/textures/velvet.jpg");
+  background-size: 600px 600px;
+  opacity: 0.2;
+}
+img.section-divider.paper {
+  filter: url(#paper-texture);
+}
+
 /* Hem: Evenemang teaser cards linking to sections on /evenemang */
 .event-teasers {
   background-color: var(--color-parchment-mid);
@@ -605,6 +638,15 @@
 .footer-bottom {
   font-size: 0.85rem;
   color: rgba(207, 212, 218, 0.7);
+}
+.footer-bottom a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.footer-bottom a:hover,
+.footer-bottom a:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
 }
 
 @theme inline {

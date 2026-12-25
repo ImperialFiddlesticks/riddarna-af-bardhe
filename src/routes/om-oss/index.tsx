@@ -19,7 +19,7 @@ function RouteComponent() {
   return (
     <div className="main-container">
       <PageHero title="Om oss" />
-      <div className="relative bg-parchment after-header z-0 flex flex-col items-center">
+      <div className="relative bg-parchment paper after-header z-0 flex flex-col items-center">
         <div className="history-box history-box-om-oss before-divider">
           <div className="flex flex-col items-center ">
             <Card className="bg-transparent border-0 shadow-none flex flex-col">
@@ -74,11 +74,11 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider"
+        className="section-divider paper"
         src="/torn-dividers/1-light-top-blue-bottom.png"
       />
 
-      <div className="knight-container after-divider">
+      <div className="paper velvet knight-container after-divider">
         {/* <img
           alt="torn paper edge"
           className="torn-edge-dark"
@@ -110,11 +110,11 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider"
+        className="section-divider paper"
         src="/torn-dividers/2-blue-top-light-bottom.png"
       />
 
-      <div className="horse-container">
+      <div className="horse-container paper">
         {/* <img
           alt="decoration"
           className="decorative-border"
@@ -188,10 +188,10 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider"
+        className="section-divider paper"
         src="/torn-dividers/1-light-top-blue-bottom.png"
       />
-      <div className="info-section">
+      <div className="info-section paper velvet">
         {/* <img alt="divider" className="torn-edge-dark" src="/arc-divider.svg" /> */}
         <div className="max-w-5xl mx-auto page-content pt-4 z-20">
           <div className="flex flex-col justify-center  gap-12">

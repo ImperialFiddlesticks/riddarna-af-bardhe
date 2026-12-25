@@ -44,7 +44,7 @@ function RouteComponent() {
     <div className="main-container">
       <PageHero title="Blogg" />
 
-      <div className="relative bg-parchment after-header z-0 flex flex-col items-center">
+      <div className="relative bg-parchment paper after-header z-0 flex flex-col items-center">
         <div className="page-content w-full py-24">
           {loading && (
             <p className="text-center text-text-body font-['Cormorant_SC']">

@@ -52,7 +52,7 @@ function RouteComponent() {
   return (
     <div className="main-container">
       <PageHero title="Kalender" />
-      <div className="relative bg-parchment after-header z-0 flex flex-col items-center">
+      <div className="relative bg-parchment paper after-header z-0 flex flex-col items-center">
         <div className="px-10 py-10 w-full max-w-[500px] flex flex-col items-center text-dark text-center mb-14 mt-13">
           <h2 className="section-headline mb-2">Upplev Medeltiden med oss!</h2>
           <p className="leading-relaxed">

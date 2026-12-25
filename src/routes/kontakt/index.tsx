@@ -31,7 +31,7 @@ function RouteComponent() {
     <div className="main-container">
       <PageHero title="Kontakt" />
 
-      <div className="relative bg-parchment after-header z-0 flex flex-col items-center">
+      <div className="relative bg-parchment paper after-header z-0 flex flex-col items-center">
         <div className="page-content pt-24 pb-17 w-full">
           <h2 className="section-headline text-dark mb-8 text-center">
             Kontaktpersoner

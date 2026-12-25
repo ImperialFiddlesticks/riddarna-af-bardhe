@@ -12,7 +12,7 @@ function RouteComponent() {
       <PageHero title="Föreningen" />
 
       {/* Info */}
-      <div className="relative bg-parchment after-header z-0 flex flex-col items-center">
+      <div className="relative bg-parchment paper after-header z-0 flex flex-col items-center">
         <div className="history-box about-section before-divider">
           <div className="flex flex-col lg:flex-row items-stretch gap-6 w-full">
             <div className="history-text text-center lg:text-left lg:flex-1">
@@ -51,14 +51,14 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider"
+        className="section-divider paper"
         src="/torn-dividers/1-light-top-blue-bottom.png"
       />
 
       {/* Medlemskap */}
       <div
         id="medlemskap"
-        className="event-anchor knight-container after-divider"
+        className="event-anchor paper velvet knight-container after-divider"
       >
         <div className="page-content pb-8">
           <div className="flex flex-col lg:flex-row items-center gap-12">
@@ -118,12 +118,12 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider"
+        className="section-divider paper"
         src="/torn-dividers/4-blue-top-dark-bottom.png"
       />
 
       {/* Föreningens roller */}
-      <div className="bg-parchment-mid flex flex-col items-center pb-8">
+      <div className="bg-parchment-mid paper flex flex-col items-center pb-8">
         <div className="page-content w-full">
           <h2 className="section-headline text-dark mb-4 text-center">
             Föreningens roller
@@ -231,12 +231,12 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider"
+        className="section-divider paper"
         src="/torn-dividers/5-dark-top-light-bottom.png"
       />
 
       {/* Styrelsen */}
-      <div className="bg-parchment flex flex-col items-center">
+      <div className="bg-parchment paper flex flex-col items-center">
         <div className="page-content w-full">
           <h2 className="section-headline text-dark mb-8 text-center">
             Styrelsen
@@ -264,12 +264,12 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider"
+        className="section-divider paper"
         src="/torn-dividers/6-light-top-dark-bottom.png"
       />
 
       {/* Galleri */}
-      <div className="bg-parchment-mid pt-4 pb-24">
+      <div className="bg-parchment-mid paper pt-4 pb-24">
         <div className="page-content">
           <h2 className="section-headline text-dark mb-8 text-center">
             Galleri

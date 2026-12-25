@@ -12,7 +12,7 @@ function RouteComponent() {
       <PageHero title="Evenemang" />
 
       {/* Intro */}
-      <div className="relative bg-parchment after-header z-0 flex flex-col items-center">
+      <div className="relative bg-parchment paper after-header z-0 flex flex-col items-center">
         <div className="history-box before-divider">
           <div className="flex flex-col lg:flex-row items-stretch gap-6 w-full">
             <div className="history-text text-center lg:text-left lg:flex-1">
@@ -36,14 +36,14 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider"
+        className="section-divider paper"
         src="/torn-dividers/1-light-top-blue-bottom.png"
       />
 
       {/* Tornerspel */}
       <div
         id="tornerspel"
-        className="event-anchor knight-container after-divider"
+        className="event-anchor paper velvet knight-container after-divider"
       >
         <div className="page-content pb-8">
           <div className="flex flex-col lg:flex-row items-center gap-12">
@@ -99,12 +99,12 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider"
+        className="section-divider paper"
         src="/torn-dividers/2-blue-top-light-bottom.png"
       />
 
       {/* Klubbmästerskap */}
-      <div className="bg-parchment flex flex-col items-center">
+      <div className="bg-parchment paper flex flex-col items-center">
         <div className="page-content w-full">
           <div className="flex flex-col lg:flex-row items-center gap-12">
             <div className="w-full lg:flex-1 aspect-16/10 bg-tan/30 shadow-md" />
@@ -132,14 +132,14 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider"
+        className="section-divider paper"
         src="/torn-dividers/6-light-top-dark-bottom.png"
       />
 
       {/* Riddaruppvisningar */}
       <div
         id="riddaruppvisningar"
-        className="event-anchor bg-parchment-mid pt-4 pb-8"
+        className="event-anchor paper bg-parchment-mid pt-4 pb-8"
       >
         <div className="page-content">
           <div className="flex flex-col lg:flex-row items-center gap-12">
@@ -170,14 +170,14 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider"
+        className="section-divider paper"
         src="/torn-dividers/5-dark-top-light-bottom.png"
       />
 
       {/* Bröllop */}
       <div
         id="brollop"
-        className="event-anchor bg-parchment flex flex-col items-center"
+        className="event-anchor paper bg-parchment flex flex-col items-center"
       >
         <div className="page-content w-full">
           <div className="flex flex-col lg:flex-row items-center gap-12">
@@ -205,14 +205,14 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider"
+        className="section-divider paper"
         src="/torn-dividers/6-light-top-dark-bottom.png"
       />
 
       {/* Svensexor & Möhippor */}
       <div
         id="svensexor-mohippor"
-        className="event-anchor bg-parchment-mid pt-4 pb-24"
+        className="event-anchor paper bg-parchment-mid pt-4 pb-24"
       >
         <div className="page-content">
           <div className="flex flex-col lg:flex-row items-center gap-12">

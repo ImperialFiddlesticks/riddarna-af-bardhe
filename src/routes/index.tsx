@@ -56,7 +56,7 @@ function RouteComponent() {
           Se kalendern
         </Button>
       </PageHero>
-      <div className="info-container after-header before-divider">
+      <div className="info-container paper after-header before-divider">
         <div className="info-box">
           <Card className="bg-transparent border-0 shadow-none">
             <CardContent className="p-0 flex flex-col lg:flex-row items-center gap-6">
@@ -111,12 +111,12 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider"
+        className="section-divider paper"
         src="/torn-dividers/6-light-top-dark-bottom.png"
       />
 
       {/* Evenemang teasers */}
-      <div className="event-teasers">
+      <div className="event-teasers paper">
         <div className="page-content max-w-5xl mx-auto">
           <h2 className="section-headline text-dark text-center mb-2">
             Evenemang
