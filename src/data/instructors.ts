@@ -3,6 +3,8 @@ export type Instructor = {
   name: string;
   role: string;
   specialty?: string;
+  /** Path in public/, e.g. "/instruktorer/rickard.jpg" */
+  image?: string;
 };
 
 export const INSTRUCTORS: Instructor[] = [

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/Button";
+import { PageHero } from "@/components/PageHero";
 
 export const Route = createFileRoute("/föreningen/")({
   component: RouteComponent,
@@ -8,13 +9,11 @@ export const Route = createFileRoute("/föreningen/")({
 function RouteComponent() {
   return (
     <div className="main-container">
-      <div className="top-image">
-        <h1>Föreningen</h1>
-      </div>
+      <PageHero title="Föreningen" />
 
       {/* Info */}
-      <div className="relative bg-parchment -mt-15 z-0 flex flex-col items-center">
-        <div className="history-box about-section">
+      <div className="relative bg-parchment after-header z-0 flex flex-col items-center">
+        <div className="history-box about-section before-divider">
           <div className="flex flex-col lg:flex-row items-stretch gap-6 w-full">
             <div className="history-text text-center lg:text-left lg:flex-1">
               <h2 className="section-headline text-dark mb-4">Om föreningen</h2>
@@ -22,19 +21,19 @@ function RouteComponent() {
                 Riddarna af Bardhe är en ideell förening under ständig
                 utveckling. Vi bygger inte bara vidare på
                 tornerspelsverksamheten tillsammans med Apalle gård, utan
-                breddar successivt vad föreningen erbjuder — allt från medeltida
+                breddar successivt vad föreningen erbjuder – allt från medeltida
                 hantverk och musik till markstrid och andra intresseområden inom
                 levande historia.
               </p>
               <p className="text-text-body leading-relaxed mb-4">
                 Som medlem är du med och formar den utvecklingen. Föreningen
                 drivs av ideellt engagemang och styrs av en styrelse som väljs
-                på årsmötet — mer om det längre ner på sidan, och om hur du blir
+                på årsmötet – mer om det längre ner på sidan, och om hur du blir
                 medlem under Medlemskap.
               </p>
               <p className="text-text-body leading-relaxed">
                 Och varifrån kommer namnet Bardhe? Det härstammar från Bålstas
-                äldsta kända namnform, Bardestum (1316) — och kan spåras till
+                äldsta kända namnform, Bardestum (1316) – och kan spåras till
                 ett fornsvenskt mansnamn eller ett ord för "kant" eller "rand".
                 Bardhe = platsen vid kanten. En fin liten historisk krok att
                 hänga föreningens namn på.
@@ -49,9 +48,19 @@ function RouteComponent() {
         </div>
       </div>
 
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider"
+        src="/torn-dividers/1-light-top-blue-bottom.png"
+      />
+
       {/* Medlemskap */}
-      <div className="knight-container">
-        <div className="page-content py-17">
+      <div
+        id="medlemskap"
+        className="event-anchor knight-container after-divider"
+      >
+        <div className="page-content pb-8">
           <div className="flex flex-col lg:flex-row items-center gap-12">
             <img
               alt="Fanor"
@@ -98,7 +107,7 @@ function RouteComponent() {
                 </a>
                 , så vi får ett bra medlemsregister.
               </p>
-              <Button href="mailto:" variant="secondary">
+              <Button href="mailto:" variant="cta-light">
                 Bli medlem
               </Button>
             </div>
@@ -106,15 +115,22 @@ function RouteComponent() {
         </div>
       </div>
 
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider"
+        src="/torn-dividers/4-blue-top-dark-bottom.png"
+      />
+
       {/* Föreningens roller */}
-      <div className="relative bg-parchment-mid flex flex-col items-center py-24">
+      <div className="bg-parchment-mid flex flex-col items-center pb-8">
         <div className="page-content w-full">
           <h2 className="section-headline text-dark mb-4 text-center">
             Föreningens roller
           </h2>
           <p className="text-text-body leading-relaxed text-center max-w-2xl mx-auto mb-12">
             Föreningen består av medlemmar i en rad olika roller. Alla har en
-            huvudsaklig roll — även om man förstås hjälper till där det behövs —
+            huvudsaklig roll – även om man förstås hjälper till där det behövs –
             så att både föreningen och medlemmen har tydliga förväntningar från
             start. Roller kan förstås utvecklas och ändras över tid.
           </p>
@@ -145,7 +161,7 @@ function RouteComponent() {
                   <span className="font-semibold text-dark">Riddare</span>
                   <p className="text-text-body leading-relaxed">
                     Föreningens mest erfarna utövare, som uppträder för
-                    betalande publik i tornerspel och uppvisningar — antingen
+                    betalande publik i tornerspel och uppvisningar – antingen
                     till häst eller som riddare till fots med fokus på
                     markstrid.
                   </p>
@@ -212,9 +228,16 @@ function RouteComponent() {
         </div>
       </div>
 
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider"
+        src="/torn-dividers/5-dark-top-light-bottom.png"
+      />
+
       {/* Styrelsen */}
-      <div className="relative bg-parchment flex flex-col items-center py-24">
-        <div className="page-content w-full mb-15">
+      <div className="bg-parchment flex flex-col items-center">
+        <div className="page-content w-full">
           <h2 className="section-headline text-dark mb-8 text-center">
             Styrelsen
           </h2>
@@ -236,15 +259,17 @@ function RouteComponent() {
             ))}
           </div>
         </div>
-        <img
-          alt="torn paper edge"
-          className="torn-edge-light"
-          src="/torn-edge-light-bottom.png"
-        />
       </div>
 
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider"
+        src="/torn-dividers/6-light-top-dark-bottom.png"
+      />
+
       {/* Galleri */}
-      <div className="bg-parchment-mid py-24">
+      <div className="bg-parchment-mid pt-4 pb-24">
         <div className="page-content">
           <h2 className="section-headline text-dark mb-8 text-center">
             Galleri

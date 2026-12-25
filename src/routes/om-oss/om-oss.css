@@ -19,6 +19,10 @@
   margin-bottom: 100px;
   padding-inline: var(--page-padding-x);
 }
+/* Om oss: less space between the header and Vår Historia (default is 100px) */
+.history-box.history-box-om-oss {
+  margin-top: 60px;
+}
 .history-text {
   display: flex;
   flex-direction: column;
@@ -44,6 +48,25 @@
   height: auto;
   z-index: 1000;
   top: -5px;
+}
+.section-divider {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* overlap neighbours by 1px to hide subpixel seams */
+  margin-block: -1px;
+  position: relative;
+  z-index: 2;
+}
+/* Sections touching a .section-divider: the divider itself supplies the spacing */
+.history-box.before-divider {
+  margin-bottom: 0;
+}
+.knight-container.after-divider {
+  padding-top: 0;
+}
+.knight-container.after-divider > .page-content {
+  padding-top: 1rem;
 }
 .decorative-border {
   position: absolute;
@@ -76,7 +99,26 @@
   background-size: 350px;
 }
 .instructor-box {
-  padding-bottom: 50px;
+  padding-bottom: 100px;
+}
+.instructor-box.before-divider {
+  padding-bottom: 0;
+}
+.instructor-photo {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+/* Shown until an instructor has an image in src/data/instructors.ts */
+.instructor-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(184 153 115 / 0.3); /* tan/30 */
+  color: var(--color-dark);
+  font-family: "Cormorant SC", serif;
+  font-size: 3rem;
 }
 .info-section {
   background-color: #131f36;

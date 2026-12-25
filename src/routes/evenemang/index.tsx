@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/Button";
+import { PageHero } from "@/components/PageHero";
 
 export const Route = createFileRoute("/evenemang/")({
   component: RouteComponent,
@@ -8,13 +9,11 @@ export const Route = createFileRoute("/evenemang/")({
 function RouteComponent() {
   return (
     <div className="main-container">
-      <div className="top-image">
-        <h1>Evenemang</h1>
-      </div>
+      <PageHero title="Evenemang" />
 
       {/* Intro */}
-      <div className="relative bg-parchment -mt-15 z-0 flex flex-col items-center">
-        <div className="history-box">
+      <div className="relative bg-parchment after-header z-0 flex flex-col items-center">
+        <div className="history-box before-divider">
           <div className="flex flex-col lg:flex-row items-stretch gap-6 w-full">
             <div className="history-text text-center lg:text-left lg:flex-1">
               <h2 className="section-headline text-dark mb-4">
@@ -22,7 +21,7 @@ function RouteComponent() {
               </h2>
               <p className="text-text-body leading-relaxed">
                 Genom samarbetet med Apalle gård kan Riddarna af Bardhe ge ditt
-                evenemang ett medeltida inslag — oavsett om det är ett bröllop,
+                evenemang ett medeltida inslag – oavsett om det är ett bröllop,
                 en svensexa eller ett företagsevenemang. Vi erbjuder tornerspel
                 med gycklare och fotsoldater, riddaruppvisningar och
                 skräddarsydda arrangemang efter era önskemål. Vi kan komma till
@@ -34,9 +33,19 @@ function RouteComponent() {
         </div>
       </div>
 
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider"
+        src="/torn-dividers/1-light-top-blue-bottom.png"
+      />
+
       {/* Tornerspel */}
-      <div className="knight-container">
-        <div className="page-content py-17">
+      <div
+        id="tornerspel"
+        className="event-anchor knight-container after-divider"
+      >
+        <div className="page-content pb-8">
           <div className="flex flex-col lg:flex-row items-center gap-12">
             <div className="lg:flex-1">
               <h2 className="section-headline text-text-muted mb-4">
@@ -44,7 +53,7 @@ function RouteComponent() {
               </h2>
               <p className="text-text-muted leading-relaxed mb-6">
                 För en medeltida riddare var tornerspelen en av de viktigaste
-                sysselsättningarna — en plats att visa upp styrka, tapperhet och
+                sysselsättningarna – en plats att visa upp styrka, tapperhet och
                 ridderlig dygd. Till en början var de i princip militärövningar,
                 där stora skaror riddare brakade ihop i våldsamma lagstrider, så
                 kallade mêlée. Dödstalen var höga, och det finns bevarade
@@ -53,15 +62,15 @@ function RouteComponent() {
               <p className="text-text-muted leading-relaxed mb-6">
                 Från 1400-talets början övergick torneringarna till mer ordnade
                 spel med tydliga regler. Riddarna stred vanligen två och två med
-                lans på den så kallade rännarbanan — i ett försök att stöta
-                motståndaren ur sadeln — och fortsatte med svärd och sköld vid
+                lans på den så kallade rännarbanan – i ett försök att stöta
+                motståndaren ur sadeln – och fortsatte med svärd och sköld vid
                 oavgjort. Kringresande riddare från hela Europa deltog för ära
                 och förtjänst, och en seger kunde ge betydande summor i
                 lösensummor från besegrade motståndares familjer.{" "}
               </p>
               <p className="text-text-muted leading-relaxed mb-6">
                 Färger och heraldik spelade en central roll, och riddarna stred
-                nästan alltid för en adelsdam ur åskådarskaran — vars tygstycke
+                nästan alltid för en adelsdam ur åskådarskaran – vars tygstycke
                 bars runt armen eller lansen som en hyllning till skönhet och
                 dygd.
               </p>
@@ -69,22 +78,33 @@ function RouteComponent() {
                 När medeltiden övergick till renässansen på 1500-talet hade
                 tornerspelen slutgiltigt förlorat sin militära betydelse och
                 blivit ren underhållning. Dagens tornerspel är ofta en mix av
-                olika tidsepoker, med moment på rännarbanan — bland annat höga
-                och låga ringar, quintan och dust — och det som kallas skill at
+                olika tidsepoker, med moment på rännarbanan – bland annat höga
+                och låga ringar, quintan och dust – och det som kallas skill at
                 arms, där riddaren prövas i vapenhantering med lans, spjut och
                 svärd, ofta mot rörliga mål och hinder.
               </p>
-              <Button to="/kalender" variant="secondary">
+              <Button to="/kalender" variant="cta-light">
                 Se kommande datum
               </Button>
             </div>
-            <div className="w-full lg:flex-1 aspect-16/10 bg-white/10 shadow-md" />
+            <img
+              alt="Riddare rider mot ringarna på rännarbanan"
+              src="/Ringar-384x216-2-scaled.jpg"
+              className="w-full min-w-0 lg:flex-1 aspect-16/10 object-cover shadow-md"
+            />
           </div>
         </div>
       </div>
 
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider"
+        src="/torn-dividers/2-blue-top-light-bottom.png"
+      />
+
       {/* Klubbmästerskap */}
-      <div className="relative bg-parchment flex flex-col items-center py-24">
+      <div className="bg-parchment flex flex-col items-center">
         <div className="page-content w-full">
           <div className="flex flex-col lg:flex-row items-center gap-12">
             <div className="w-full lg:flex-1 aspect-16/10 bg-tan/30 shadow-md" />
@@ -94,7 +114,7 @@ function RouteComponent() {
               </h2>
               <p className="text-text-body leading-relaxed mb-6">
                 Varje år håller föreningen tillsammans med Apalle gård ett
-                klubbmästerskap, öppet för alla ridande medlemmar — oavsett om
+                klubbmästerskap, öppet för alla ridande medlemmar – oavsett om
                 du är page, väpnare eller riddare.
               </p>
               <p className="text-text-body leading-relaxed mb-6">
@@ -107,15 +127,20 @@ function RouteComponent() {
             </div>
           </div>
         </div>
-        <img
-          alt="torn paper edge"
-          className="torn-edge-light"
-          src="/torn-edge-light-bottom.png"
-        />
       </div>
 
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider"
+        src="/torn-dividers/6-light-top-dark-bottom.png"
+      />
+
       {/* Riddaruppvisningar */}
-      <div className="bg-parchment-mid py-24">
+      <div
+        id="riddaruppvisningar"
+        className="event-anchor bg-parchment-mid pt-4 pb-8"
+      >
         <div className="page-content">
           <div className="flex flex-col lg:flex-row items-center gap-12">
             <div className="lg:flex-1">
@@ -125,33 +150,51 @@ function RouteComponent() {
               <p className="text-text-body leading-relaxed mb-6">
                 Vill du ge ditt evenemang ett medeltida lyft? Genom samarbetet
                 med Apalle gård erbjuder vi riddaruppvisningar med tornerspel,
-                gycklare och fotsoldater — anpassat efter era önskemål och er
+                gycklare och fotsoldater – anpassat efter era önskemål och er
                 publik. Vi kan komma till er, eller ta emot er på gården i
                 Bålsta.
               </p>
-              <Button to="/kontakt" variant="secondary-dark">
+              <Button to="/kontakt" variant="cta">
                 Kontakta oss
               </Button>
             </div>
-            <div className="w-full lg:flex-1 aspect-16/10 bg-dark/10 shadow-md" />
+            <img
+              alt="Riddare till häst med fanor"
+              src="/deonda.jpg"
+              className="photo-contrast w-full min-w-0 lg:flex-1 aspect-16/10 object-cover shadow-md"
+            />
           </div>
         </div>
       </div>
 
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider"
+        src="/torn-dividers/5-dark-top-light-bottom.png"
+      />
+
       {/* Bröllop */}
-      <div className="relative bg-parchment flex flex-col items-center py-24">
+      <div
+        id="brollop"
+        className="event-anchor bg-parchment flex flex-col items-center"
+      >
         <div className="page-content w-full">
           <div className="flex flex-col lg:flex-row items-center gap-12">
-            <div className="w-full lg:flex-1 aspect-16/10 bg-tan/30 shadow-md" />
+            <img
+              alt="Riddare till häst i blått och gult"
+              src="/degoda.jpg"
+              className="photo-contrast w-full min-w-0 lg:flex-1 aspect-16/10 object-cover object-[center_25%] shadow-md"
+            />
             <div className="lg:flex-1">
               <h2 className="section-headline text-dark mb-4">Bröllop</h2>
               <p className="text-text-body leading-relaxed mb-6">
                 Ge ert bröllop en riddarvärdig inramning. Vi skräddarsyr
-                medeltida inslag för just er dag — från en romantisk hyllning i
+                medeltida inslag för just er dag – från en romantisk hyllning i
                 tornerspelets anda till en fullskalig uppvisning för alla
                 gäster. Kontakta oss så pratar vi igenom vad som passar er.
               </p>
-              <Button to="/kontakt" variant="secondary-dark">
+              <Button to="/kontakt" variant="cta">
                 Kontakta oss
               </Button>
             </div>
@@ -159,8 +202,18 @@ function RouteComponent() {
         </div>
       </div>
 
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider"
+        src="/torn-dividers/6-light-top-dark-bottom.png"
+      />
+
       {/* Svensexor & Möhippor */}
-      <div className="bg-parchment-mid py-24">
+      <div
+        id="svensexor-mohippor"
+        className="event-anchor bg-parchment-mid pt-4 pb-24"
+      >
         <div className="page-content">
           <div className="flex flex-col lg:flex-row items-center gap-12">
             <div className="lg:flex-1">
@@ -169,15 +222,19 @@ function RouteComponent() {
               </h2>
               <p className="text-text-body leading-relaxed mb-6">
                 Gör svensexan eller möhippan lite mer episk. Vi erbjuder
-                medeltida arrangemang med tornerspel och riddarutmaningar —
+                medeltida arrangemang med tornerspel och riddarutmaningar –
                 perfekt för ett gäng som vill prova på något utöver det vanliga.
                 Hör av er så skräddarsyr vi ett upplägg efter tillfället.
               </p>
-              <Button to="/kontakt" variant="secondary-dark">
+              <Button to="/kontakt" variant="cta">
                 Kontakta oss
               </Button>
             </div>
-            <div className="w-full lg:flex-1 aspect-16/10 bg-dark/10 shadow-md" />
+            <img
+              alt="Två riddare i strid till fots"
+              src="/Riddarkamp1.jpg"
+              className="w-full min-w-0 lg:flex-1 aspect-16/10 object-cover object-[center_12%] shadow-md"
+            />
           </div>
         </div>
       </div>

@@ -11,6 +11,7 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { EVENTS, type ISODateString, type EventItem } from "@/data/events";
+import { PageHero } from "@/components/PageHero";
 
 export const Route = createFileRoute("/kalender/")({
   component: RouteComponent,
@@ -50,15 +51,13 @@ function RouteComponent() {
 
   return (
     <div className="main-container">
-      <div className="top-image">
-        <h1>Kalender</h1>
-      </div>
-      <div className="relative bg-parchment -mt-[60px] z-0 flex flex-col items-center">
+      <PageHero title="Kalender" />
+      <div className="relative bg-parchment after-header z-0 flex flex-col items-center">
         <div className="px-10 py-10 w-full max-w-[500px] flex flex-col items-center text-dark text-center mb-14 mt-13">
           <h2 className="section-headline mb-2">Upplev Medeltiden med oss!</h2>
           <p className="leading-relaxed">
             Följ med oss in i medeltiden! Här hittar du alla kommande
-            tornerspel, uppvisningar och föreningsaktiviteter — välj ett datum i
+            tornerspel, uppvisningar och föreningsaktiviteter – välj ett datum i
             kalendern för att se vad som är på gång.
           </p>
         </div>

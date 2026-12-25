@@ -6,6 +6,10 @@ import { INSTRUCTORS } from "@/data/instructors";
 import { HorsePreviewCard } from "@/components/HorsePreviewCard";
 import { KnightPreviewCard } from "@/components/KnightPreviewCard";
 import { Button } from "@/components/Button";
+import { PageHero } from "@/components/PageHero";
+
+// Set to true to show the Hästar section (and its star divider) again.
+const SHOW_HORSES = false;
 
 export const Route = createFileRoute("/om-oss/")({
   component: RouteComponent,
@@ -14,11 +18,9 @@ export const Route = createFileRoute("/om-oss/")({
 function RouteComponent() {
   return (
     <div className="main-container">
-      <div className="top-image">
-        <h1>Om oss</h1>
-      </div>
-      <div className="relative bg-parchment -mt-[60px] z-0 flex flex-col items-center">
-        <div className="history-box">
+      <PageHero title="Om oss" />
+      <div className="relative bg-parchment after-header z-0 flex flex-col items-center">
+        <div className="history-box history-box-om-oss before-divider">
           <div className="flex flex-col items-center ">
             <Card className="bg-transparent border-0 shadow-none flex flex-col">
               <CardContent className="p-0 flex flex-col lg:flex-row items-stretch gap-6">
@@ -31,18 +33,18 @@ function RouteComponent() {
                   <p className="text-text-body leading-relaxed mb-4">
                     Riddarna af Bardhe är en ideell förening med en ovanlig
                     möjlighet i sitt hjärta: att som riddare träna och tävla i
-                    tornerspel — utan att äga en egen häst. Det är troligtvis
+                    tornerspel – utan att äga en egen häst. Det är troligtvis
                     unikt i Sverige. Det möjliggörs av ett nära samarbete mellan
                     Apalle gårds ridskola och föreningen, där hästar, mark och
                     kunskap delas för ett gemensamt syfte. Föreningen grundades
                     2012 av Rickard Åhl. Efter många år av tornerspelsridande
-                    inom Celeres Nordica ville han skapa något eget — med en
+                    inom Celeres Nordica ville han skapa något eget – med en
                     starkare förankring till familjens gård och ridskola i
                     Bålsta. Sedan dess har konceptet växt och förfinats till vad
                     det är idag.
                   </p>
                   <p className="text-text-body leading-relaxed ">
-                    Inte alla vill — eller kan — rida som riddare, och det är
+                    Inte alla vill – eller kan – rida som riddare, och det är
                     helt okej.
                   </p>
                   <p>
@@ -69,8 +71,14 @@ function RouteComponent() {
           </div>
         </div>
       </div>
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider"
+        src="/torn-dividers/1-light-top-blue-bottom.png"
+      />
 
-      <div className="knight-container">
+      <div className="knight-container after-divider">
         {/* <img
           alt="torn paper edge"
           className="torn-edge-dark"
@@ -87,7 +95,7 @@ function RouteComponent() {
           src="/decorative-divider.svg"
         /> */}
 
-        <div className="max-w-5xl mx-auto page-content py-17 z-20">
+        <div className="max-w-5xl mx-auto page-content pb-8 z-20">
           <h1 className="section-headline text-text-muted text-center mb-5">
             Riddare
           </h1>
@@ -99,56 +107,93 @@ function RouteComponent() {
         </div>
       </div>
 
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider"
+        src="/torn-dividers/2-blue-top-light-bottom.png"
+      />
+
       <div className="horse-container">
         {/* <img
           alt="decoration"
           className="decorative-border"
           src="/decorative-divider.svg"
         /> */}
-        <div className="horse-box">
-          <div className="max-w-5xl mx-auto page-content py-17 z-20 flex flex-col items-center">
-            <h1 className="section-headline text-dark text-center mb-2">
-              Hästar
-            </h1>
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {HORSES.map((h) => (
-                <HorsePreviewCard key={h.id} horse={h} />
-              ))}
+        {SHOW_HORSES && (
+          <>
+            <div className="horse-box">
+              <div className="max-w-5xl mx-auto page-content py-17 z-20 flex flex-col items-center">
+                <h1 className="section-headline text-dark text-center mb-2">
+                  Hästar
+                </h1>
+                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                  {HORSES.map((h) => (
+                    <HorsePreviewCard key={h.id} horse={h} />
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-        <img
-          alt="Star-shaped divider"
-          className="star-divider"
-          src="/star-divider-grey.png"
-        />
-        <div className="instructor-box">
-          <div className="w-full mx-auto  pt-12">
+            <img
+              alt="Star-shaped divider"
+              className="star-divider"
+              src="/star-divider-grey.png"
+            />
+          </>
+        )}
+        <div className="instructor-box before-divider w-full">
+          <div className="max-w-5xl mx-auto page-content">
             <h2 className="section-headline text-dark mb-4 text-center">
               Instruktörer
             </h2>
-            <p className="text-text-body mb-8">
+            <p className="text-text-body text-center max-w-2xl mx-auto mb-12">
               Bakom varje riddare och häst står de som lär ut konsten av sadel
               och svärd. Här är de som håller traditionen vid liv.
             </p>
-            <div className="flex flex-wrap justify-evenly gap-x-10 gap-y-4">
+            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
               {INSTRUCTORS.map((i) => (
-                <div key={i.id} className="flex items-center gap-3">
-                  <span className="text-dark font-bold font-['Cormorant_SC']">
-                    ✦ {i.name}
-                  </span>
-                  <span className="text-text-body italic text-sm">
-                    {i.role}
-                  </span>
+                <div
+                  key={i.id}
+                  className="flex flex-col items-center text-center"
+                >
+                  {i.image ? (
+                    <img
+                      alt={i.name}
+                      src={i.image}
+                      className="instructor-photo shadow-md"
+                    />
+                  ) : (
+                    <div className="instructor-photo instructor-photo-placeholder shadow-md">
+                      {i.name
+                        .split(" ")
+                        .map((part) => part[0])
+                        .join("")}
+                    </div>
+                  )}
+                  <h3 className="subsection-headline text-dark mt-5">
+                    {i.name}
+                  </h3>
+                  <p className="text-text-body italic">{i.role}</p>
+                  {i.specialty && (
+                    <p className="text-text-body text-sm mt-1">
+                      ✦ {i.specialty}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>
           </div>
         </div>
       </div>
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider"
+        src="/torn-dividers/1-light-top-blue-bottom.png"
+      />
       <div className="info-section">
         {/* <img alt="divider" className="torn-edge-dark" src="/arc-divider.svg" /> */}
-        <div className="max-w-5xl mx-auto page-content pt-16 z-20">
+        <div className="max-w-5xl mx-auto page-content pt-4 z-20">
           <div className="flex flex-col justify-center  gap-12">
             <div>
               <h2 className="subsection-headline text-text-muted mb-4">
@@ -164,12 +209,14 @@ function RouteComponent() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4"
-                variant="secondary"
+                variant="cta-light"
               >
                 Visa på karta
               </Button>
             </div>
-            <Button to="/föreningen">Föreningen</Button>
+            <Button to="/föreningen" variant="outline-light" className="self-start">
+              Föreningen
+            </Button>
             <div>
               <h2 className="subsection-headline text-text-muted mb-4">
                 Samarbetspartners

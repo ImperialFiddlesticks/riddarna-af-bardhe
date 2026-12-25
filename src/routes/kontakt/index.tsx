@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { PageHero } from "@/components/PageHero";
 
 export const Route = createFileRoute("/kontakt/")({
   component: RouteComponent,
@@ -28,11 +29,9 @@ const CONTACTS = [
 function RouteComponent() {
   return (
     <div className="main-container">
-      <div className="top-image">
-        <h1>Kontakt</h1>
-      </div>
+      <PageHero title="Kontakt" />
 
-      <div className="relative bg-parchment -mt-15 z-0 flex flex-col items-center">
+      <div className="relative bg-parchment after-header z-0 flex flex-col items-center">
         <div className="page-content pt-24 pb-17 w-full">
           <h2 className="section-headline text-dark mb-8 text-center">
             Kontaktpersoner
@@ -40,9 +39,7 @@ function RouteComponent() {
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {CONTACTS.map((c) => (
               <div key={c.email} className="flex flex-col gap-1">
-                <span className="subsection-headline text-dark">
-                  {c.name}
-                </span>
+                <span className="subsection-headline text-dark">{c.name}</span>
                 <span className="text-text-body">{c.role}</span>
                 <a
                   href={`mailto:${c.email}`}

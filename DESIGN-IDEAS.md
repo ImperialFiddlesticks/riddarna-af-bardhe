@@ -1,0 +1,147 @@
+# Design ideas
+
+Ideas to try one at a time, based on the inspiration images. For each: build it, look at it in the browser, then mark it **Keep** or **Drop** (and why) so we don't revisit it.
+
+Status: `[ ]` not tried · `[~]` trying now · `[x]` kept · `[-]` dropped
+
+Colour scheme ground rules (decided):
+- Bardhe colours are **blue / silver / black**. No gold — silver is the "metal".
+- Parchment is the warm contrast colour.
+
+Guard rails (from the Impeccable anti-slop rules, github.com/pbakaus/impeccable):
+- No small caps label ("kicker") above headings. Impeccable bans it outright.
+- No Unicode characters or emoji used as icons (→ ⚔ ✦ ▾). Use real SVG icons in one consistent style.
+- No gradient text. Use weight or size for emphasis.
+- No rows of identical icon + heading + text cards as page structure.
+- Write Swedish dashes as en dashes with spaces ( – ), not em dashes (—).
+- More space above a heading than below it.
+- Ask before replacing factual copy or adding claims.
+
+---
+
+## 1. Buttons and calls to action
+
+- [x] **1a. New main button styles.** Add two variants to `src/components/Button.tsx` and keep the existing ones:
+  - `cta`: solid dark navy (`#131f36`) with silver text, for parchment backgrounds.
+  - `cta-light`: silver metallic gradient (same as the header logo text) with navy text, for navy backgrounds.
+  - Slightly bigger than today's buttons, with an SVG arrow icon (not a Unicode → or ⚔) that slides on hover.
+  - _Result:_ v1 (rounded pill, simple silver gradient) felt off. v2: near-square (2px corners) like the gallery inspiration, Cinzel text, thin inner frame line, multi-band steel gradient with a soft glow. Kept (v3): 6px corners (`--btn-radius`), Cinzel at weight 500, double border, steel gradient with darker top/bottom and a narrow light band behind the text.
+- [x] **1b. One main button per section.** Switch the most important button in each section to the new style; everything else stays outlined. Candidates: "Bli medlem" (Föreningen), "Kontakta oss" (Evenemang sections), "Se kommande datum" (Tornerspel).
+  - _Result:_ Kept 2026-12-25. All page buttons now use cta / cta-light / outline-light. Toned down the silver hover glow and gave the navy button a steel-grey outer border.
+- [~] **1c. "Bli medlem" in the menu bar.** A small silver button at the right of the sticky menu (`src/components/Header.tsx`), so it's always one click away. Needs a decision on where it points until the Bli Medlem page exists (see LAUNCH-CHECKLIST).
+  - _Result:_ Built 2026-12-25: compact silver button (no arrow) at the right of the menu bar on large screens; on phones/tablets a navy button at the bottom of the dropdown menu. Points to Föreningen#medlemskap for now.
+- [x] **1d. Shine on hover.** A light sweep across the silver button on hover, like light catching armour. Try it on top of 1a.
+  - _Result:_ Built together with 1a v2; kept for now.
+
+## 2. Header and footer colour
+
+- [x] **2a. Make the colour switchable.** Put the header/footer blue in one CSS variable so it can be flipped between `#1e325f` (today, lighter) and `#131f36` (same as the dark sections) by changing one line.
+  - _Result:_ Done 2026-12-25: `--color-chrome` in `src/index.css` (menu bar via `bg-chrome`, footer). `--color-navy` is unchanged, since blog text, card borders and the calendar also use it.
+- [x] **2b. Compare the options** on a few pages and pick one:
+  1. Same dark blue everywhere (recommended).
+  2. Keep the lighter header, make the footer dark.
+  3. Keep both lighter, with a thin silver line marking them as a frame.
+  - _Result:_ Kept option 1 (dark blue `#131f36` everywhere), plus a thin steel line and soft shadow under the menu bar so it stays separate from dark sections.
+- [x] **2c. Bigger footer with a torn edge.** A torn divider on top (only lines up if the footer is `#131f36`, or with a new lighter-blue divider image), logo centred, link columns: Föreningen · Evenemang · Kontakt · Följ oss.
+  - _Result:_ Built 2026-12-25: straight top with steel line + upward shadow (a torn top edge was tried and rejected: didn't like it at all), logo + name centred (links home), columns Utforska / Hitta hit / Följ oss, copyright line.
+
+## 3. Header photo
+
+- [x] **3a. Dark overlay on the header photo.** A gradient wash over the photo so the title stands out and the low-resolution image looks less soft. Keep it light enough that the photo still reads (Impeccable flags near-opaque washes that bury the image).
+  - _Result:_ Kept 2026-12-25. A semi-transparent overlay made the photo grey, so the photo itself is darkened with a filter (brightness 0.8, saturate 1.12, contrast 1.06) plus a black vignette. Also: much darker wide text-shadow behind the title, and titles moved lower on every page so the rider's face shows.
+- [x] **3b. Path line on subpages.** Small "Hem / Evenemang" line under the page title, linking back.
+  - _Result:_ Kept 2026-12-25: moved out of the header to the top left of the first section (zero-height layer, no layout change), dark grey like the headlines, grows on hover instead of underline.
+- [-] **3c. Decorative font for page titles only.** Try these Google Fonts on the header title, body text unchanged: Grenze Gotisch, UnifrakturMaguntia, IM Fell English SC, Pirata One.
+  - _Result:_ Dropped 2026-12-25. Tried all four on the Hem title (and Pirata One with the silver gradient in the menu bar); Cinzel is cleaner and more modern.
+- [ ] **3d. Sharper header photo.** Replace `public/header-files/header-clean.jpg` with a photo at least 1920px wide (ideally 2560px+), same filename.
+  - _Result:_
+
+## 4. Small details across the site
+
+- [-] **4a. Small labels above section headings.** A tiny icon and short caps word above big headings, e.g. "✦ FÖRENINGEN" above "Vår Historia".
+  - _Result:_ Dropped before trying. Impeccable bans kickers above headings as an AI-template tell.
+- [ ] **4b. Paper texture.** A very faint grain on the parchment and navy sections so the torn edges feel like real paper.
+  - _Result:_
+- [ ] **4c. More sketch backgrounds.** Large, faint sketches behind some sections (e.g. castle behind Kontakt, horse behind Instruktörer). Check `public/sketchy-pack-medieval-elements.png` first.
+  - _Result:_
+
+## 5. New sections
+
+- [ ] **5a. "Vill du rida? / Vill du titta?" on Hem.** Two columns with a knight sketch between: membership (→ Föreningen) and watching a tornerspel (→ Kalender).
+  - _Result:_
+- [ ] **5b. "Nästa evenemang" spotlight on Hem.** One featured card for the next upcoming event, filled automatically from `src/data/events.ts`.
+  - _Result:_
+- [ ] **5c. FAQ accordion on Föreningen.** "Vanliga frågor" using the shadcn Accordion: Behöver jag egen häst? Vad kostar medlemskap? Finns det en åldersgräns? Vad behöver jag för utrustning? Kan jag vara med utan att rida?
+  - _Result:_
+- [ ] **5d. Band with selling points.** Ingen egen häst krävs · Plats för alla · Sedan 2012 · Bålsta. Not as a row of identical icon cards (Impeccable flags that); try it as one line of text, or worked into 5a.
+  - _Result:_
+
+## 6. Photos and portraits
+
+- [ ] **6a. Arched photo frames for instructors.** Arch-topped frames for the instructor photos once they exist (`.instructor-photo` in `om-oss.css`).
+  - _Result:_
+- [ ] **6b. Handwritten-style names on knight cards.** A script font for the knight names under their portraits.
+  - _Result:_
+- [ ] **6c. Pointed shield shape.** Try a classic pointed heraldic shield instead of the rounded-bottom shape on the Hem event photos (needs a cut-out shape, not border-radius).
+  - _Result:_
+- [ ] **6d. Smaller image files.** Make ~600px-wide copies of `deonda.jpg` and `degoda.jpg` (about 5 MB each today) for the Hem shields and Evenemang photos; keep the originals.
+  - _Result:_
+
+## 7. Spacing leftovers
+
+- [ ] **7a. Less space under the header on Evenemang.** Same as was done on Om oss (100px → 60px above the intro box).
+  - _Result:_
+
+## 8. From the Impeccable rules (fixes to the current site)
+
+- [x] **8a. Swedish dashes.** Replace em dashes (—) in the copy with Swedish tankstreck: en dash with spaces ( – ). Evenemang has 11, which is over Impeccable's limit of 8 per page; Om oss 4, Hem 3, Kalender 1.
+  - _Result:_ Done 2026-12-25. All 24 em dashes (also 5 on Föreningen) replaced with spaced en dashes; none left in `src/`.
+- [x] **8b. Even line breaks.** Add `text-wrap: balance` on headings and `text-wrap: pretty` on paragraphs, so headings don't wrap with one word alone and paragraphs don't end on a single word.
+  - _Result:_ Done 2026-12-25, in the `@layer base` block of `src/index.css` (also covers `.section-headline`, `.subsection-headline` and `li`).
+- [ ] **8c. Heading structure.** Om oss has three `h1`s (page title, "Riddare", "Hästar"); the sections should be `h2`. The Hem cards use shadcn `CardTitle`, which isn't a real heading, so screen readers miss "Föreningen" and "Tornerspel".
+  - _Result:_
+- [ ] **8d. Heading spacing.** Check that every heading has more space above it than below it.
+  - _Result:_
+- [ ] **8e. Grey text on navy.** `text-text-muted` (#cfcfcf) is a neutral grey on the navy sections. Impeccable suggests tinting it towards the background (a pale blue-silver), which also fits the silver theme.
+  - _Result:_
+- [ ] **8f. Unicode ornaments.** Replace ✦ (knight and horse cards, instructor specialties), ▾ (menu) and ← (blog) with SVG icons, or remove them.
+  - _Result:_
+- [ ] **8g. Silver gradient text in the menu bar.** The "Riddarna af Bardhe" wordmark uses gradient text, which Impeccable flags. It's a deliberate silver logo effect, so either keep it as a conscious exception or replace it with an image of the logo text.
+  - _Result:_ Kept as a deliberate exception: it's the logo effect. Also used on the footer wordmark (`.silver-text`).
+- [ ] **8h. Body font.** Body text falls back to the browser's default `system-ui` font (from the Vite template in `index.css`). Choose a real body font that suits Cinzel and Cormorant SC, e.g. Libre Baskerville (already used once) or EB Garamond.
+  - _Result:_
+- [ ] **8i. Write DESIGN.md.** Record the palette (blue/silver/black, parchment), fonts, torn dividers and shield shape. Impeccable flags beige backgrounds as an AI default, but here parchment is a deliberate choice; writing it down makes that explicit, and lets the detector check colours and fonts against it.
+  - _Result:_
+- [ ] **8j. Copy I wrote.** The Hem shield descriptions and "Upplev medeltiden med Riddarna af Bardhe" were written by me, not you. Check that you're happy with them.
+  - _Result:_
+
+## 9. From the gallery-style inspiration (Baroque arch page)
+
+Translate its gold to silver; use at most one or two ornamental elements per page.
+
+- [~] **9a. Two buttons in the Hem header photo.** Filled silver "Bli medlem" plus outlined "Se kalendern", under the title. Builds on 1a.
+  - _Result:_ Built 2026-12-25. Good to see the buttons in place, but not sure they belong in the header; may move them later.
+- [ ] **9b. Subtitle under page titles.** A short italic line under the header title (e.g. "Tornerspel i Bålsta sedan 2012"), with thin silver lines on each side.
+  - _Result:_
+- [ ] **9c. Thin silver ornamental lines (SVG).** A small centred flourish between some sections, and/or a line running from a heading to the edge. Could replace the Unicode ✦ ornaments (8f).
+  - _Result:_
+- [ ] **9d. Photo grid in different sizes.** One large photo with two stacked beside it, titles on the photos (with a dark gradient behind the text so it stays readable). Candidate for the Galleri on Föreningen, or as an alternative layout for the Evenemang shields on Hem.
+  - _Result:_
+- [ ] **9e. Thin double-line silver frames around photos.** An outer line plus an inner line, like engraved armour trim.
+  - _Result:_
+- [ ] **9f. Arched frame.** Keep the arch for small things (instructor portraits, see 6a), not the torn-edge header.
+  - _Result:_
+
+## 10. Later
+
+- [ ] **10a. Double silver border on the menu bar, footer and photos.** Same double-line look as the main buttons: an outer line plus a thin inner line. On the menu bar and footer it would replace the single steel line added in 2b. Around photos it overlaps with 9e (thin double-line frames), so try them together.
+  - _Result:_
+
+## 11. Fix up
+
+- [ ] **11a. Calendar styling.** The Kalender page (`src/routes/kalender/`). Known so far: `kalender.css` hard-codes the lighter blue `#1e325f` in four places, which now differs from the dark blue menu bar and footer; the event cards use the old rounded, bordered look.
+  - Goal: make the whole calendar fit the overall theme (palette, fonts, buttons, torn-paper feel), not just fix colours.
+  - _Result:_
+- [ ] **11b. "Hitta hit" section(s).** The bottom section of Om oss (address, map button, Föreningen button, Samarbetspartners). Known so far: the lone "Föreningen" button sits between the two blocks without a heading or context, and the section now runs straight into the footer in the same dark blue.
+  - Goal: it looks bland; try a new layout, perhaps with a map of Apalle gård (e.g. an embedded map next to the address, or a styled static map image that links to Google Maps).
+  - _Result:_

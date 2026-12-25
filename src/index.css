@@ -20,6 +20,10 @@
 
   /* Brand tokens */
   --color-navy: #1e325f;
+  /* Menu bar + footer blue. Switch to compare:
+       #1e325f  lighter blue (original)
+       #131f36  same dark blue as the navy sections */
+  --color-chrome: #131f36;
   --color-parchment: #e2d1b0;
   --color-parchment-light: #f7ecd8;
   --color-tan: #b89973;
@@ -81,13 +85,406 @@
   position: relative;
 }
 
+/* Header photo with a torn bottom edge (public/header-files).
+   The photo is masked with header-mask.png; the wrapper carries the
+   drop-shadow, since a shadow on the masked element itself would be cut off. */
+:root {
+  /* Corner radius of the main buttons: 2px = square plaque, 9999px = pill */
+  --btn-radius: 6px;
+  --header-tear: clamp(36px, 5.2vw, 90px);
+}
+.header-torn {
+  position: relative;
+  z-index: 700;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.45));
+}
+.header-torn .top-image {
+  /* The photo lives in ::before so it can be darkened with a filter
+     without dimming the title and buttons */
+  background-image: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--header-tear) + 1px)
+      no-repeat,
+    url("/header-files/header-mask.png") bottom / 100% var(--header-tear)
+      no-repeat;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--header-tear) + 1px)
+      no-repeat,
+    url("/header-files/header-mask.png") bottom / 100% var(--header-tear)
+      no-repeat;
+}
+/* Darkened photo (3a). A filter darkens the photo itself and keeps its
+   colour and contrast; a semi-transparent overlay would flatten it to grey.
+   The black vignette darkens the edges a little more. */
+.header-torn .top-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(
+      ellipse 80% 80% at 50% 45%,
+      transparent 50%,
+      rgba(0, 0, 0, 0.45) 100%
+    ),
+    url("/header-files/header-clean.jpg");
+  background-size: cover;
+  background-position: 53% 10%;
+  filter: brightness(0.8) saturate(1.12) contrast(1.06);
+}
+/* The section below slides up under the tear so the gaps show its colour;
+   the matching padding keeps its content where it was. */
+.after-header {
+  margin-top: calc(-1 * var(--header-tear));
+  padding-top: var(--header-tear);
+}
+/* Hem: info-container normally has 150px of top padding */
+.info-container.after-header {
+  padding-top: calc(var(--header-tear) + 4rem);
+}
+.info-container.before-divider {
+  padding-bottom: 0;
+}
+
+/* Hem: Evenemang teaser cards linking to sections on /evenemang */
+.event-teasers {
+  background-color: var(--color-parchment-mid);
+  padding-top: 1rem;
+  padding-bottom: 100px;
+}
+.event-teaser {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.event-teaser-photo {
+  width: 100%;
+  max-width: 200px;
+  /* Shield shape: flat top, sides curving into a rounded bottom */
+  aspect-ratio: 5 / 6;
+  border-radius: 0 0 50% 50% / 0 0 40% 40%;
+  object-fit: cover;
+  background-color: var(--color-parchment-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.event-teaser:hover .event-teaser-photo,
+.event-teaser:focus-visible .event-teaser-photo {
+  transform: scale(1.04);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.event-teaser:hover h3,
+.event-teaser:focus-visible h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Slight contrast boost for flat-looking photos (deonda.jpg, degoda.jpg) */
+.photo-contrast {
+  filter: contrast(1.12);
+}
+
+/* Evenemang: sections linked to from Hem, kept clear of the sticky nav bar */
+.event-anchor {
+  scroll-margin-top: 6rem;
+}
+
+/* Title + optional buttons inside the header photo */
+.page-hero-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: var(--page-padding-x);
+  /* keep the content centred in the visible photo, above the tear */
+  padding-bottom: var(--header-tear);
+  text-align: center;
+}
+/* Title (and buttons) sit lower in the photo on every page, below the
+   rider's face */
+.page-hero-content {
+  margin-top: clamp(2rem, 14vw, 12rem);
+}
+/* Path line ("Hem / Evenemang") in the top left of the first section,
+   just below the torn edge. The anchor has no height, so it doesn't
+   change the layout. */
+.page-crumbs-anchor {
+  position: relative;
+  z-index: 701;
+  height: 0;
+}
+.page-crumbs {
+  position: absolute;
+  top: 0.9rem;
+  left: var(--page-padding-x);
+  display: flex;
+  gap: 0.55rem;
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: rgba(36, 36, 36, 0.75);
+}
+.page-crumbs a {
+  /* same dark grey as the section headlines (text-dark) */
+  color: var(--color-dark);
+  display: inline-block;
+  transform-origin: center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Grows on hover. Scaling (instead of font-size) keeps the "/" and the
+   page name from jumping sideways. */
+.page-crumbs a:hover,
+.page-crumbs a:focus-visible {
+  transform: scale(1.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-crumbs a {
+    transition: none;
+  }
+}
+.page-crumbs [aria-hidden="true"] {
+  opacity: 0.5;
+}
+.page-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  /* The buttons hang below the title, outside the centring, so the title
+     sits at the same height as on pages without buttons. top: just under
+     the title (the content has the tear height as bottom padding). */
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - var(--header-tear));
+  margin-top: calc(1.25rem + clamp(0.25rem, 1.5vw, 1.5rem));
+}
+/* Smaller header buttons on phones */
+@media (max-width: 640px) {
+  .page-hero-actions {
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .page-hero-actions .btn-cta {
+    padding: 0.55rem 1rem;
+    font-size: 0.78rem;
+    gap: 0.4rem;
+  }
+  .page-hero-actions .btn-cta-arrow {
+    width: 26px;
+    height: 13px;
+  }
+}
+
+/* Main call-to-action buttons (Button variants cta, cta-light, outline-light).
+   Near-square like engraved plaques, with a thin inner line as a frame. */
+.btn-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--btn-radius);
+  font-family: "Cinzel", serif;
+  font-size: 0.95rem;
+  /* Between regular (400) and bold (700); Cinzel is loaded as 400-900 */
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    filter 0.25s ease;
+}
+.btn-cta:hover {
+  transform: translateY(-2px);
+}
+.btn-cta:focus-visible {
+  outline: 2px solid #e9eaec;
+  outline-offset: 3px;
+}
+/* Light sweep across the button on hover, like light catching armour */
+.btn-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.3) 48%,
+    rgba(255, 255, 255, 0.08) 52%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.btn-cta:hover::after,
+.btn-cta:focus-visible::after {
+  transform: translateX(120%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Solid navy, for parchment backgrounds */
+.btn-cta-dark {
+  background-color: #131f36;
+  color: #e9eaec;
+  /* light text on dark looks heavier; 450 matches the silver button by eye */
+  font-weight: 450;
+  /* steel-grey outer border ties it to the silver button */
+  border: 1px solid #8f969f;
+  box-shadow:
+    inset 0 0 0 3px #131f36,
+    inset 0 0 0 4px rgba(233, 234, 236, 0.45),
+    0 4px 12px rgba(19, 31, 54, 0.3);
+}
+.btn-cta-dark::after {
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(233, 234, 236, 0.25) 50%,
+    transparent 65%
+  );
+}
+.btn-cta-dark:hover {
+  box-shadow:
+    inset 0 0 0 3px #131f36,
+    inset 0 0 0 4px rgba(233, 234, 236, 0.7),
+    0 8px 20px rgba(19, 31, 54, 0.35);
+}
+.btn-cta-dark:focus-visible {
+  outline-color: #131f36;
+}
+
+/* Polished steel, for navy backgrounds and photos. Darker steel bands
+   sit at the top and bottom edges so the middle, where the text is, stays
+   light and readable; the bands still read as curved, reflective metal. */
+.btn-cta-silver {
+  color: #131f36;
+  border: 1px solid #5f656e;
+  background-image:
+    radial-gradient(
+      ellipse 60% 120% at 30% 0%,
+      rgba(255, 255, 255, 0.6),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      #79808a 0%,
+      #c0c5cb 17%,
+      #f7f8f9 36%,
+      #eceef1 50%,
+      #d6dade 62%,
+      #9aa1a9 82%,
+      #5f666f 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 0 0 3px rgba(95, 101, 110, 0.35),
+    /* transparent at rest so the glow fades in smoothly on hover */
+    0 0 16px rgba(220, 226, 235, 0),
+    0 4px 14px rgba(0, 0, 0, 0.4);
+}
+.btn-cta-silver:hover {
+  filter: brightness(1.03);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+    inset 0 0 0 3px rgba(95, 101, 110, 0.35),
+    0 0 14px rgba(220, 226, 235, 0.15),
+    0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+/* Silver outline on a dark tint, the second-choice button on photos */
+.btn-outline-light {
+  background-color: rgba(19, 31, 54, 0.5);
+  color: #f4f5f6;
+  border: 1px solid #e9eaec;
+  box-shadow:
+    inset 0 0 0 3px rgba(19, 31, 54, 0.5),
+    inset 0 0 0 4px rgba(233, 234, 236, 0.35);
+}
+.btn-outline-light::after {
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(233, 234, 236, 0.2) 50%,
+    transparent 65%
+  );
+}
+.btn-outline-light:hover {
+  background-color: rgba(19, 31, 54, 0.7);
+}
+
+/* Smaller size, for the menu bar and the mobile menu */
+.btn-cta-compact {
+  padding: 0.55rem 1.15rem;
+  font-size: 0.85rem;
+}
+/* "Bli medlem" in the menu bar: large screens only (phones and tablets get
+   it in the dropdown menu). Plain CSS, since .btn-cta overrides Tailwind's
+   hidden/inline-flex utilities. */
+.nav-cta {
+  display: none;
+  margin-left: 0.75rem;
+}
+@media (min-width: 1024px) {
+  .nav-cta {
+    display: inline-flex;
+  }
+}
+
+.btn-cta-arrow {
+  flex: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-cta:hover .btn-cta-arrow,
+.btn-cta:focus-visible .btn-cta-arrow {
+  transform: translateX(4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-cta,
+  .btn-cta-arrow {
+    transition: none;
+  }
+  .btn-cta:hover,
+  .btn-cta:hover .btn-cta-arrow {
+    transform: none;
+  }
+  .btn-cta::after {
+    display: none;
+  }
+}
+
 .top-image h1 {
   font-family: "Cinzel", serif;
   font-size: clamp(1.8rem, 5vw, 4rem);
-  color: white;
-  text-shadow:
-    2px 2px 4px rgba(0, 0, 0, 0.7),
-    0 0 10px rgba(255, 255, 255, 0.2);
+  /* Cinzel is loaded as 400-900; 400 is regular, 700 bold */
+  font-weight: 600;
+  /* Silver gradient (a brighter version of the menu-bar wordmark, so it
+     stands out on the dark photo) */
+  background-image: linear-gradient(
+    to bottom,
+    #a3a7ad 0%,
+    #ffffff 48%,
+    #d9dce0 62%,
+    #9ea3a9 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Shadows as a filter: a text-shadow would be painted over the gradient.
+     A crisp one for definition, plus wide soft ones that darken the photo
+     just behind the letters. */
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.75))
+    drop-shadow(0 0 12px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0 30px rgba(0, 0, 0, 0.45));
   letter-spacing: 1px;
   line-height: 1.1;
 }
@@ -118,37 +515,101 @@
   padding-inline: var(--page-padding-x);
 }
 
-footer {
-  background-color: var(--color-navy);
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  height: 150px;
-
-  color: #cfcfcf;
+/* Thin steel line + soft shadow, so the menu bar and footer stay separate
+   from page sections of the same dark blue */
+.site-header {
+  border-bottom: 1px solid rgba(207, 212, 218, 0.22);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
-footer ul {
+
+/* Footer: thin steel line on top and a soft shadow cast upward onto the
+   section above (position + z-index keep it painted over that section) */
+.site-footer {
+  position: relative;
+  z-index: 10;
+  background-color: var(--color-chrome);
+  color: #cfd4da;
+  border-top: 1px solid rgba(207, 212, 218, 0.22);
+  box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.35);
+}
+.footer-inner {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 2.5rem var(--page-padding-x) 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  color: #e9eaec;
+}
+/* Same silver gradient as the wordmark in the menu bar (Header.tsx) */
+.silver-text {
+  background-image: linear-gradient(to bottom, #505050, #f3f2f2, #707070);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
+}
+.footer-logo {
+  height: 56px;
+  width: auto;
+}
+.footer-columns {
+  width: 100%;
+  display: grid;
+  gap: 2rem;
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(207, 212, 218, 0.22);
+}
+@media (min-width: 768px) {
+  .footer-columns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.footer-col h3 {
+  font-family: "Cormorant SC", serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #e9eaec;
+  margin-bottom: 0.75rem;
+}
+.footer-col ul {
   list-style: none;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  gap: 0.4rem;
 }
-footer h3 {
-  font-family: "Cormorant SC", serif;
-  padding: 0.7rem;
-  font-size: 1.4rem;
+.footer-col address {
+  font-style: normal;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
 }
-
-.footer-section {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+.footer-col a {
+  color: #cfd4da;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+.footer-col a:hover,
+.footer-col a:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+}
+.footer-bottom {
+  font-size: 0.85rem;
+  color: rgba(207, 212, 218, 0.7);
 }
 
 @theme inline {
   --color-navy: var(--color-navy);
+  --color-chrome: var(--color-chrome);
   --color-parchment: var(--color-parchment);
   --color-parchment-light: var(--color-parchment-light);
   --color-tan: var(--color-tan);
@@ -240,6 +701,23 @@ footer h3 {
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Even line breaks: no lone word on a heading's last line, and no single
+     word left alone at the end of a paragraph. Browsers without support
+     just wrap normally. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .section-headline,
+  .subsection-headline {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
   }
 }
 

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { fetchPosts, fetchMedia } from "@/api/wordpress";
 import type { WPPost, WPMedia } from "@/api/wordpress";
+import { PageHero } from "@/components/PageHero";
 
 export const Route = createFileRoute("/blogg/")({
   component: RouteComponent,
@@ -41,11 +42,9 @@ function RouteComponent() {
 
   return (
     <div className="main-container">
-      <div className="top-image">
-        <h1>Blogg</h1>
-      </div>
+      <PageHero title="Blogg" />
 
-      <div className="relative bg-parchment -mt-15 z-0 flex flex-col items-center">
+      <div className="relative bg-parchment after-header z-0 flex flex-col items-center">
         <div className="page-content w-full py-24">
           {loading && (
             <p className="text-center text-text-body font-['Cormorant_SC']">
@@ -83,7 +82,9 @@ function RouteComponent() {
                     </p>
                     <div
                       className="text-text-body leading-relaxed text-sm mt-1"
-                      dangerouslySetInnerHTML={{ __html: post.excerpt.rendered }}
+                      dangerouslySetInnerHTML={{
+                        __html: post.excerpt.rendered,
+                      }}
                     />
                   </div>
                 </Link>
