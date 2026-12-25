@@ -193,7 +193,7 @@ function RouteComponent() {
       />
       <div className="info-section paper velvet">
         {/* <img alt="divider" className="torn-edge-dark" src="/arc-divider.svg" /> */}
-        <div className="max-w-5xl mx-auto page-content pt-4 z-20">
+        <div className="max-w-5xl mx-auto page-content pt-4 z-20 sketch-bg sketch-lion">
           <div className="flex flex-col justify-center  gap-12">
             <div>
               <h2 className="subsection-headline text-text-muted mb-4">

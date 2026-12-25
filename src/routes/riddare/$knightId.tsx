@@ -64,6 +64,46 @@ function KnightRouteComponent() {
             )}
           </div>
         </CardContent>
+
+        <CardContent className="knight-section">
+          <h2 className="subsection-headline text-[#242424] mb-3">Biografi</h2>
+          {knight.description ? (
+            <p className="text-[#505050] leading-relaxed">
+              {knight.description}
+            </p>
+          ) : (
+            <p className="text-[#505050] italic">Kommer snart.</p>
+          )}
+        </CardContent>
+
+        <CardContent className="knight-section">
+          <h2 className="subsection-headline text-[#242424] mb-3">Galleri</h2>
+          <div className="knight-gallery">
+            {knight.gallery && knight.gallery.length > 0
+              ? knight.gallery.map((photo) => (
+                  <a
+                    key={photo.src}
+                    href={photo.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      className="knight-gallery-photo"
+                    />
+                  </a>
+                ))
+              : [1, 2, 3].map((n) => (
+                  <div
+                    key={n}
+                    aria-hidden="true"
+                    className="knight-gallery-photo knight-gallery-placeholder"
+                  />
+                ))}
+          </div>
+        </CardContent>
       </Card>
     </div>
   );

@@ -179,6 +179,87 @@ img.section-divider.paper {
   filter: url(#paper-texture);
 }
 
+/* Knight page (/riddare/$id): Biografi and Galleri sections */
+.knight-section {
+  margin-top: 2rem;
+}
+.knight-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.knight-gallery-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.knight-gallery-placeholder {
+  background-color: rgb(184 153 115 / 0.3);
+  box-shadow: none;
+}
+
+/* Faint sketch behind a block of text (DESIGN-IDEAS 4c). Sketches are cut
+   from sketchy-pack-medieval-elements.png as line-only PNGs in
+   public/sketches/ (silver for navy sections, brown for parchment). The
+   layer sits behind the text; the section must be a stacking context
+   (.paper sections are). */
+.sketch-bg {
+  position: relative;
+}
+.sketch-bg::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  background: var(--sketch) no-repeat center / contain;
+  opacity: var(--sketch-opacity, 0.1);
+}
+.sketch-dagger::before {
+  --sketch: url("/sketches/dagger-silver.png");
+  width: min(360px, 80%);
+  height: 640px;
+}
+.sketch-breastplate::before {
+  --sketch: url("/sketches/breastplate-brown.png");
+  --sketch-opacity: 0.15;
+  width: min(440px, 80%);
+  height: 540px;
+}
+.sketch-crown::before {
+  --sketch: url("/sketches/crown-brown.png");
+  --sketch-opacity: 0.15;
+  width: min(310px, 75%);
+  height: 220px;
+}
+.sketch-sword::before {
+  --sketch: url("/sketches/sword-brown.png");
+  --sketch-opacity: 0.15;
+  width: min(560px, 95%);
+  height: 180px;
+  /* Diagonal (hilt top right, tip bottom left), so it shows beside the text */
+  rotate: -35deg;
+}
+/* On the right, where Hitta hit on Om oss leaves open space */
+.sketch-lion::before {
+  --sketch: url("/sketches/lion-silver.png");
+  width: min(420px, 60%);
+  height: 500px;
+  left: auto;
+  right: 0;
+  translate: 0 -50%;
+}
+.sketch-gauntlet::before {
+  --sketch: url("/sketches/gauntlet-brown.png");
+  --sketch-opacity: 0.15;
+  width: min(300px, 70%);
+  height: 270px;
+}
+
 /* Hem: Evenemang teaser cards linking to sections on /evenemang */
 .event-teasers {
   background-color: var(--color-parchment-mid);

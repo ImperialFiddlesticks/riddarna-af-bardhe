@@ -8,7 +8,10 @@ export type Knight = {
   tagline?: string;
   name?: string;
   favoriteWeapon?: string;
+  /** Shown as the knight's bio (Biografi) */
   description?: string;
+  /** Extra photos, shown in the Galleri section */
+  gallery?: { src: string; alt: string }[];
 };
 
 export const KNIGHTS: Knight[] = [
@@ -66,6 +69,11 @@ export const KNIGHTS: Knight[] = [
     tagline: "Den där är min!",
     name: "Robin Bleckert",
     favoriteWeapon: "Stekpanna",
+    description:
+      "Riddare Ormvråk är en krigare som lever för ära, beröm och utmaningar. Med stolthet i sitt hjärta och mod i sitt bröst söker han inte den enkla vägen, utan den väg som prövar hans styrka, skicklighet och karaktär. För honom är varje strid en chans att bevisa sitt värde, varje motståndare en möjlighet att vinna respekt och varje utmaning ett steg närmare odödlig ära.",
+    gallery: [
+      { src: "/ormvråk-vin.JPEG", alt: "Riddare Ormvråk höjer en bägare" },
+    ],
   },
   {
     id: "riddare-tre-ax",
@@ -164,6 +172,10 @@ export const KNIGHTS: Knight[] = [
     favoriteWeapon: "Spjut",
     description:
       "Med gryningen kommer ljuset, men också den ondska som är Riddare Gryningsspjut. Bäva, ni som möter hans gyllene spjut, ty han tvekar inte att sätta det i ryggen på såväl vän som fiende. Ingen strid är honom för svår, inget svek honom för lågt. Heder är de svagas tröst – seger är den starkes rätt.",
+    gallery: [
+      { src: "/gryningsspjut2.JPEG", alt: "Riddare Gryningsspjut till häst med sköld" },
+      { src: "/gryningsspjut3.JPEG", alt: "Riddare Gryningsspjuts hjälm med plym" },
+    ],
   },
 ];
 

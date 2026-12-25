@@ -47,7 +47,7 @@ function RouteComponent() {
       >
         <div className="page-content pb-8">
           <div className="flex flex-col lg:flex-row items-center gap-12">
-            <div className="lg:flex-1">
+            <div className="lg:flex-1 sketch-bg sketch-dagger">
               <h2 className="section-headline text-text-muted mb-4">
                 Tornerspel
               </h2>
@@ -143,7 +143,7 @@ function RouteComponent() {
       >
         <div className="page-content">
           <div className="flex flex-col lg:flex-row items-center gap-12">
-            <div className="lg:flex-1">
+            <div className="lg:flex-1 sketch-bg sketch-sword">
               <h2 className="section-headline text-dark mb-4">
                 Riddaruppvisningar
               </h2>
@@ -186,7 +186,7 @@ function RouteComponent() {
               src="/degoda.jpg"
               className="photo-contrast w-full min-w-0 lg:flex-1 aspect-16/10 object-cover object-[center_25%] shadow-md"
             />
-            <div className="lg:flex-1">
+            <div className="lg:flex-1 sketch-bg sketch-crown">
               <h2 className="section-headline text-dark mb-4">Bröllop</h2>
               <p className="text-text-body leading-relaxed mb-6">
                 Ge ert bröllop en riddarvärdig inramning. Vi skräddarsyr

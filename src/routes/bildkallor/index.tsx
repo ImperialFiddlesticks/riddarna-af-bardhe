@@ -12,6 +12,21 @@ const CREDITS = [
     text: "Image by rawpixel.com on Magnific",
     href: "https://www.magnific.com/free-photo/pastel-yellow-vignette-concrete-textured-background_17118471.htm",
   },
+  {
+    what: "Sammetsstruktur i de blå sektionerna",
+    text: "Image by rawpixel.com on Magnific",
+    href: "https://www.magnific.com/free-photo/bronze-pattern-background_3686916.htm",
+  },
+  {
+    what: "Skisserna av hjälm, sköld, dolk, handske och harnesk",
+    text: "Image by freepik on Magnific",
+    href: "https://www.magnific.com/free-vector/sketchy-pack-medieval-elements_1357566.htm",
+  },
+  {
+    what: "Heraldiska skisser",
+    text: "Image by macrovector on Magnific",
+    href: "https://www.magnific.com/free-vector/heraldic-symbols-set-black-doodle-sketch_3888772.htm",
+  },
 ] as const;
 
 function RouteComponent() {

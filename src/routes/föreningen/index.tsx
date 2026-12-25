@@ -124,7 +124,7 @@ function RouteComponent() {
 
       {/* Föreningens roller */}
       <div className="bg-parchment-mid paper flex flex-col items-center pb-8">
-        <div className="page-content w-full">
+        <div className="page-content w-full sketch-bg sketch-breastplate">
           <h2 className="section-headline text-dark mb-4 text-center">
             Föreningens roller
           </h2>
