@@ -44,6 +44,7 @@ function KnightRouteComponent() {
           <img
             src={knight.imageSrc}
             alt={knight.imageAlt}
+            style={{ objectPosition: knight.imagePosition }}
             className="w-full aspect-[4/5] object-cover shadow-md"
           />
           <div className="space-y-2 text-[#505050]">

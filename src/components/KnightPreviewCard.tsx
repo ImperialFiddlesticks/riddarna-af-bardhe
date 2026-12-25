@@ -14,6 +14,7 @@ export function KnightPreviewCard({ knight }: { readonly knight: Knight }) {
           <img
             src={knight.imageSrc}
             alt={knight.imageAlt}
+            style={{ objectPosition: knight.imagePosition }}
             className="w-full border rounded-t-full border-text-muted max-w-50 sm:max-w-60 lg:max-w-none aspect-4/5 mx-auto object-cover shadow-md"
           />
           <CardHeader className="px-0">

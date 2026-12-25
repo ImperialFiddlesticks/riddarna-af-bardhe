@@ -3,6 +3,8 @@ export type Knight = {
   title: string;
   imageSrc: string;
   imageAlt: string;
+  /** CSS object-position for the cropped 4:5 photo, e.g. "center 10%" */
+  imagePosition?: string;
   tagline?: string;
   name?: string;
   favoriteWeapon?: string;
@@ -103,6 +105,7 @@ export const KNIGHTS: Knight[] = [
     title: "Oxen af Winagarn",
     imageSrc: "/oxenafwinagarn.jpg",
     imageAlt: "Oxen af Winagarn",
+    imagePosition: "center 10%",
     tagline: "Ubi Taurus stat, nemo transibit",
     name: "Joakim Hjelmér",
     favoriteWeapon: "Spjut",
@@ -150,6 +153,17 @@ export const KNIGHTS: Knight[] = [
     favoriteWeapon: "Svärd",
     description:
       "En mer skarpsynt väktare än Riddare Uv ad Astra står ej att finna under stjärnornas valv. Hennes blick når bortom horisonter och dimridåer. Med allseende ögon vakar hon över världen, och i hennes väsen förenas himlens visdom med riddarens ädla mod. Med järnvilja och kallt mod rider hon  – denna ädla väktare – tillsammans med huset Bardhes alla ärofulla tiddare.",
+  },
+  {
+    id: "riddare-gryningsspjut",
+    title: "Riddare Gryningsspjut",
+    imageSrc: "/gryningsspjut.JPEG",
+    imageAlt: "Riddare Gryningsspjut",
+    tagline: "Sine honore, sine misericordia",
+    name: "Buster Odlander",
+    favoriteWeapon: "Spjut",
+    description:
+      "Med gryningen kommer ljuset, men också den ondska som är Riddare Gryningsspjut. Bäva, ni som möter hans gyllene spjut, ty han tvekar inte att sätta det i ryggen på såväl vän som fiende. Ingen strid är honom för svår, inget svek honom för lågt. Heder är de svagas tröst – seger är den starkes rätt.",
   },
 ];
 
