@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHero } from "@/components/PageHero";
 import { Button } from "@/components/Button";
+import { formatEventDate, getNextEvent } from "@/data/events";
+import { EventImage } from "@/components/EventImage";
 
 // Teasers for the Evenemang page. `hash` must match an id on that page.
 // Add `image: "/some-photo.jpg"` to show a photo instead of the placeholder.
@@ -17,20 +19,20 @@ const EVENT_TEASERS: {
     title: "Tornerspel",
     description: "Lans, svärd och rännarbana – se riddarna tävla.",
     hash: "tornerspel",
-    image: "/Ringar-384x216-2-scaled.jpg",
+    image: "/web/Ringar-384x216-2-scaled.jpg",
   },
   {
     title: "Riddaruppvisningar",
     description: "Tornerspel, gycklare och fotsoldater till ditt evenemang.",
     hash: "riddaruppvisningar",
-    image: "/deonda.jpg",
+    image: "/web/deonda.jpg",
     imageClass: "photo-contrast",
   },
   {
     title: "Bröllop",
     description: "En riddarvärdig inramning för er stora dag.",
     hash: "brollop",
-    image: "/degoda.jpg",
+    image: "/web/degoda.jpg",
     imageClass: "photo-contrast",
   },
   {
@@ -46,13 +48,20 @@ export const Route = createFileRoute("/")({
 });
 
 function RouteComponent() {
+  const nextEvent = getNextEvent();
+
   return (
     <div className="main-container">
       <PageHero title="Riddarna af Bardhe" home>
-        <Button to="/föreningen" hash="medlemskap" variant="cta-light">
+        <Button
+          to="/föreningen"
+          hash="medlemskap"
+          variant="cta-light"
+          className="btn-equal"
+        >
           Bli medlem
         </Button>
-        <Button to="/kalender" variant="outline-light">
+        <Button to="/kalender" variant="outline-light" className="btn-equal">
           Se kalendern
         </Button>
       </PageHero>
@@ -112,11 +121,47 @@ function RouteComponent() {
         alt=""
         aria-hidden="true"
         className="section-divider paper"
-        src="/torn-dividers/6-light-top-dark-bottom.png"
+        src="/torn-dividers/1-light-top-blue-bottom.png"
+      />
+
+      {/* Nästa evenemang (DESIGN-IDEAS 5b), filled from src/data/events.ts */}
+      <div className="next-event paper velvet">
+        <div className="next-event-inner">
+          <h2 className="section-headline text-text-muted mb-6">
+            Nästa evenemang
+          </h2>
+          {nextEvent ? (
+            <div className="next-event-card">
+              <EventImage event={nextEvent} tone="dark" className="mb-5" />
+              <h3 className="next-event-title">{nextEvent.title}</h3>
+              <p className="next-event-when">
+                {formatEventDate(nextEvent)}
+                {nextEvent.location && <> · {nextEvent.location}</>}
+              </p>
+              {nextEvent.description && (
+                <p className="next-event-text">{nextEvent.description}</p>
+              )}
+            </div>
+          ) : (
+            <p className="next-event-text">
+              Nya datum kommer snart – håll utkik i kalendern.
+            </p>
+          )}
+          <Button to="/kalender" variant="cta-light" className="mt-8">
+            Se kalendern
+          </Button>
+        </div>
+      </div>
+
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider paper"
+        src="/torn-dividers/4-blue-top-dark-bottom.png"
       />
 
       {/* Evenemang teasers */}
-      <div className="event-teasers paper">
+      <div className="event-teasers paper after-high-divider before-divider">
         <div className="page-content max-w-5xl mx-auto">
           <h2 className="section-headline text-dark text-center mb-2">
             Evenemang
@@ -149,6 +194,53 @@ function RouteComponent() {
                 </p>
               </Link>
             ))}
+          </div>
+        </div>
+      </div>
+
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider paper"
+        src="/torn-dividers/5-dark-top-light-bottom.png"
+      />
+
+      {/* Vill du rida? / Vill du titta? (DESIGN-IDEAS 5a) */}
+      <div className="ride-watch paper">
+        <div className="ride-watch-inner">
+          <div className="ride-watch-col">
+            <h2 className="section-headline text-dark mb-4">Vill du rida?</h2>
+            <p className="text-text-body leading-relaxed mb-6">
+              Du behöver ingen egen häst. Tack vare samarbetet med Apalle gårds
+              ridskola kan du träna riddarridning hos oss – som page tar du
+              första steget mot att bli riddare.
+            </p>
+            <Button
+              to="/föreningen"
+              hash="medlemskap"
+              variant="cta"
+              className="btn-equal"
+            >
+              Bli medlem
+            </Button>
+          </div>
+
+          <img
+            alt=""
+            aria-hidden="true"
+            src="/sketches/helmet-brown.png"
+            className="ride-watch-sketch"
+          />
+
+          <div className="ride-watch-col">
+            <h2 className="section-headline text-dark mb-4">Vill du titta?</h2>
+            <p className="text-text-body leading-relaxed mb-6">
+              Kom och se tornerspel på Apalle gård i Bålsta. I kalendern hittar
+              du alla våra kommande evenemang.
+            </p>
+            <Button to="/kalender" variant="cta" className="btn-equal">
+              Se kalendern
+            </Button>
           </div>
         </div>
       </div>

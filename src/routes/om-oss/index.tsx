@@ -208,13 +208,17 @@ function RouteComponent() {
                 href="https://www.google.com/maps/search/?api=1&query=Apalle+Gårdsväg+1,+746+93+Bålsta"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4"
+                className="mt-4 btn-equal"
                 variant="cta-light"
               >
                 Visa på karta
               </Button>
             </div>
-            <Button to="/föreningen" variant="outline-light" className="self-start">
+            <Button
+              to="/föreningen"
+              variant="outline-light"
+              className="self-start btn-equal"
+            >
               Föreningen
             </Button>
             <div>

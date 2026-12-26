@@ -28,7 +28,11 @@ function RouteComponent() {
                 er, eller välkomna er till gården i Bålsta.
               </p>
             </div>
-            <div className="w-full max-w-150 lg:flex-2 aspect-16/10 bg-tan/30 shadow-md" />
+            <img
+              alt="Riddare och fotfolk uppställda på tornerspelsbanan"
+              src="/riddare2.jpg"
+              className="w-full max-w-150 lg:flex-2 aspect-16/10 object-cover shadow-md"
+            />
           </div>
         </div>
       </div>
@@ -89,7 +93,7 @@ function RouteComponent() {
             </div>
             <img
               alt="Riddare rider mot ringarna på rännarbanan"
-              src="/Ringar-384x216-2-scaled.jpg"
+              src="/web/Ringar-384x216-2-scaled.jpg"
               className="w-full min-w-0 lg:flex-1 aspect-16/10 object-cover shadow-md"
             />
           </div>
@@ -160,7 +164,7 @@ function RouteComponent() {
             </div>
             <img
               alt="Riddare till häst med fanor"
-              src="/deonda.jpg"
+              src="/web/deonda.jpg"
               className="photo-contrast w-full min-w-0 lg:flex-1 aspect-16/10 object-cover shadow-md"
             />
           </div>
@@ -183,7 +187,7 @@ function RouteComponent() {
           <div className="flex flex-col lg:flex-row items-center gap-12">
             <img
               alt="Riddare till häst i blått och gult"
-              src="/degoda.jpg"
+              src="/web/degoda.jpg"
               className="photo-contrast w-full min-w-0 lg:flex-1 aspect-16/10 object-cover object-[center_25%] shadow-md"
             />
             <div className="lg:flex-1 sketch-bg sketch-crown">

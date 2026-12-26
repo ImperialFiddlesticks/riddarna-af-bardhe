@@ -11,6 +11,7 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { EVENTS, type ISODateString, type EventItem } from "@/data/events";
+import { EventImage } from "@/components/EventImage";
 import { PageHero } from "@/components/PageHero";
 
 export const Route = createFileRoute("/kalender/")({
@@ -109,6 +110,9 @@ function RouteComponent() {
               </Card>
             ) : (
               <Card className="bg-parchment-light text-dark shadow-lg border-2 border-navy/35">
+                <div className="px-6">
+                  <EventImage event={selectedEvents[0]} tone="light" />
+                </div>
                 <CardHeader>
                   <CardTitle className="text-lg font-['Cormorant_SC']">
                     {selectedEvents[0].title}
@@ -122,6 +126,16 @@ function RouteComponent() {
                 <CardContent className="leading-relaxed">
                   {selectedEvents[0].description && (
                     <p>{selectedEvents[0].description}</p>
+                  )}
+                  {selectedEvents[0].url && (
+                    <a
+                      href={selectedEvents[0].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block mt-3 underline underline-offset-4"
+                    >
+                      Läs mer om evenemanget
+                    </a>
                   )}
                 </CardContent>
               </Card>

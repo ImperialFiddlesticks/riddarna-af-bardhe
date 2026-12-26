@@ -1,10 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/Button";
 import { PageHero } from "@/components/PageHero";
+import { PhotoGallery, type GalleryPhoto } from "@/components/PhotoGallery";
 
 export const Route = createFileRoute("/föreningen/")({
   component: RouteComponent,
 });
+
+/** Photos in the Galleri section (files in public/) */
+const GALLERY: GalleryPhoto[] = [
+  {
+    src: "/web/intåg.jpg",
+    alt: "Riddarna tågar in genom grindarna",
+    position: "center 85%",
+  },
+  { src: "/Riddarna-anlander.jpg", alt: "Riddare till häst anländer med fanor" },
+  { src: "/web/106.jpg", alt: "Kamp till fots med svärd och sköld" },
+  {
+    src: "/web/286561599_1728684484149351_6601072357211731126_n.jpg",
+    alt: "Riddare i blått till häst med lans",
+  },
+  {
+    src: "/504756184_24320744864184483_4343216482407066983_n.jpg",
+    alt: "Glad riddare till häst med svärd",
+  },
+  { src: "/web/Svard-384x216-2.jpg", alt: "Riddare i rött till häst på rännarbanan" },
+];
 
 function RouteComponent() {
   return (
@@ -41,7 +62,7 @@ function RouteComponent() {
             </div>
             <img
               alt="Man mot man"
-              src="/manmotman.jpeg"
+              src="/web/manmotman.jpg"
               className="about-image lg:flex-2 lg:max-w-150 shadow-md"
             />
           </div>
@@ -64,7 +85,7 @@ function RouteComponent() {
           <div className="flex flex-col lg:flex-row items-center gap-12">
             <img
               alt="Fanor"
-              src="/fanor.jpg"
+              src="/web/fanor.jpg"
               className="w-full max-w-100 lg:flex-1 aspect-3/4 object-cover shadow-md"
             />
             <div className="lg:flex-1">
@@ -107,9 +128,11 @@ function RouteComponent() {
                 </a>
                 , så vi får ett bra medlemsregister.
               </p>
-              <Button href="mailto:" variant="cta-light">
-                Bli medlem
-              </Button>
+              <div className="flex justify-end">
+                <Button href="mailto:" variant="cta-light">
+                  Bli medlem
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -242,13 +265,12 @@ function RouteComponent() {
             Styrelsen
           </h2>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {/* Add board members here */}
             {[
-              { role: "Ordförande", name: "Namn Namnsson" },
-              { role: "Vice ordförande", name: "Namn Namnsson" },
-              { role: "Kassör", name: "Namn Namnsson" },
-              { role: "Sekreterare", name: "Namn Namnsson" },
-              { role: "Ledamot", name: "Namn Namnsson" },
+              { role: "Ordförande", name: "Peter Ekendahl" },
+              { role: "Sekreterare", name: "Liselotte Neumann" },
+              { role: "Kassör", name: "Sanne Henriksson" },
+              { role: "Ledamot", name: "Sandra Åhl" },
+              { role: "Suppleant", name: "Kristoffer Carlsson" },
             ].map((member) => (
               <div key={member.role} className="flex flex-col gap-1">
                 <span className="subsection-headline text-dark">
@@ -274,14 +296,11 @@ function RouteComponent() {
           <h2 className="section-headline text-dark mb-8 text-center">
             Galleri
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {/* Add images here */}
-            {["bild-1", "bild-2", "bild-3", "bild-4", "bild-5", "bild-6"].map(
-              (id) => (
-                <div key={id} className="aspect-video bg-dark/10 shadow-md" />
-              ),
-            )}
-          </div>
+          <PhotoGallery
+            photos={GALLERY}
+            gridClassName="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            thumbClassName="w-full aspect-video object-cover shadow-md"
+          />
         </div>
       </div>
     </div>

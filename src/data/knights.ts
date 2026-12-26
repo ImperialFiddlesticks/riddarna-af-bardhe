@@ -1,3 +1,5 @@
+import type { GalleryPhoto } from "@/components/PhotoGallery";
+
 export type Knight = {
   id: string;
   title: string;
@@ -11,7 +13,7 @@ export type Knight = {
   /** Shown as the knight's bio (Biografi) */
   description?: string;
   /** Extra photos, shown in the Galleri section */
-  gallery?: { src: string; alt: string }[];
+  gallery?: GalleryPhoto[];
 };
 
 export const KNIGHTS: Knight[] = [
@@ -27,7 +29,7 @@ export const KNIGHTS: Knight[] = [
   {
     id: "storman-björnklo",
     title: "Storman Björnklo",
-    imageSrc: "/björnklo.JPEG",
+    imageSrc: "/web/björnklo.jpg",
     imageAlt: "Storman Björnklo",
     tagline: "...",
     name: "...",
@@ -64,7 +66,7 @@ export const KNIGHTS: Knight[] = [
   {
     id: "riddare-ormvrak",
     title: "Riddare Ormvråk",
-    imageSrc: "/ormvråk.jpg",
+    imageSrc: "/web/ormvråk.jpg",
     imageAlt: "Riddare Ormvråk",
     tagline: "Den där är min!",
     name: "Robin Bleckert",
@@ -72,7 +74,7 @@ export const KNIGHTS: Knight[] = [
     description:
       "Riddare Ormvråk är en krigare som lever för ära, beröm och utmaningar. Med stolthet i sitt hjärta och mod i sitt bröst söker han inte den enkla vägen, utan den väg som prövar hans styrka, skicklighet och karaktär. För honom är varje strid en chans att bevisa sitt värde, varje motståndare en möjlighet att vinna respekt och varje utmaning ett steg närmare odödlig ära.",
     gallery: [
-      { src: "/ormvråk-vin.JPEG", alt: "Riddare Ormvråk höjer en bägare" },
+      { src: "/web/ormvråk-vin.jpg", alt: "Riddare Ormvråk höjer en bägare" },
     ],
   },
   {
@@ -100,7 +102,7 @@ export const KNIGHTS: Knight[] = [
   {
     id: "riddare-westra-aros",
     title: "Riddaren från Westra Aros",
-    imageSrc: "/westraaros.png",
+    imageSrc: "/web/westraaros.jpg",
     imageAlt: "Riddaren från Westra Aros",
     tagline: "Full kraft – hela vägen!",
     name: "Christina Svensson",
@@ -123,7 +125,7 @@ export const KNIGHTS: Knight[] = [
   {
     id: "orm-huvud",
     title: "Riddare Ormhuvud",
-    imageSrc: "/Ormhuvud.jpg",
+    imageSrc: "/web/Ormhuvud.jpg",
     imageAlt: "Riddare Ormhuvud",
     tagline: "...",
     name: "...",
@@ -133,7 +135,7 @@ export const KNIGHTS: Knight[] = [
   {
     id: "silver-kors",
     title: "Riddare Silverkors",
-    imageSrc: "/silverkors4.jpg",
+    imageSrc: "/web/silverkors4.jpg",
     imageAlt: "Riddare Silverkors",
     tagline: "...",
     name: "...",
@@ -165,7 +167,7 @@ export const KNIGHTS: Knight[] = [
   {
     id: "riddare-gryningsspjut",
     title: "Riddare Gryningsspjut",
-    imageSrc: "/gryningsspjut.JPEG",
+    imageSrc: "/web/gryningsspjut.jpg",
     imageAlt: "Riddare Gryningsspjut",
     tagline: "Sine honore, sine misericordia",
     name: "Buster Odlander",
@@ -173,8 +175,8 @@ export const KNIGHTS: Knight[] = [
     description:
       "Med gryningen kommer ljuset, men också den ondska som är Riddare Gryningsspjut. Bäva, ni som möter hans gyllene spjut, ty han tvekar inte att sätta det i ryggen på såväl vän som fiende. Ingen strid är honom för svår, inget svek honom för lågt. Heder är de svagas tröst – seger är den starkes rätt.",
     gallery: [
-      { src: "/gryningsspjut2.JPEG", alt: "Riddare Gryningsspjut till häst med sköld" },
-      { src: "/gryningsspjut3.JPEG", alt: "Riddare Gryningsspjuts hjälm med plym" },
+      { src: "/web/gryningsspjut2.jpg", alt: "Riddare Gryningsspjut till häst med sköld" },
+      { src: "/web/gryningsspjut3.jpg", alt: "Riddare Gryningsspjuts hjälm med plym" },
     ],
   },
 ];

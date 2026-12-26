@@ -28,8 +28,8 @@ Guard rails (from the Impeccable anti-slop rules, github.com/pbakaus/impeccable)
   - _Result:_ v1 (rounded pill, simple silver gradient) felt off. v2: near-square (2px corners) like the gallery inspiration, Cinzel text, thin inner frame line, multi-band steel gradient with a soft glow. Kept (v3): 6px corners (`--btn-radius`), Cinzel at weight 500, double border, steel gradient with darker top/bottom and a narrow light band behind the text.
 - [x] **1b. One main button per section.** Switch the most important button in each section to the new style; everything else stays outlined. Candidates: "Bli medlem" (Föreningen), "Kontakta oss" (Evenemang sections), "Se kommande datum" (Tornerspel).
   - _Result:_ Kept 2026-12-25. All page buttons now use cta / cta-light / outline-light. Toned down the silver hover glow and gave the navy button a steel-grey outer border.
-- [~] **1c. "Bli medlem" in the menu bar.** A small silver button at the right of the sticky menu (`src/components/Header.tsx`), so it's always one click away. Needs a decision on where it points until the Bli Medlem page exists (see LAUNCH-CHECKLIST).
-  - _Result:_ Built 2026-12-25: compact silver button (no arrow) at the right of the menu bar on large screens; on phones/tablets a navy button at the bottom of the dropdown menu. Points to Föreningen#medlemskap for now.
+- [x] **1c. "Bli medlem" in the menu bar.** A small silver button at the right of the sticky menu (`src/components/Header.tsx`), so it's always one click away. Needs a decision on where it points until the Bli Medlem page exists (see LAUNCH-CHECKLIST).
+  - _Result:_ Built 2026-12-25: compact silver button (no arrow) at the right of the menu bar on large screens; on phones/tablets a navy button at the bottom of the dropdown menu. Points to Föreningen#medlemskap for now. Kept 2026-12-25 for now; may revisit later.
 - [x] **1d. Shine on hover.** A light sweep across the silver button on hover, like light catching armour. Try it on top of 1a.
   - _Result:_ Built together with 1a v2; kept for now.
 
@@ -64,15 +64,15 @@ Guard rails (from the Impeccable anti-slop rules, github.com/pbakaus/impeccable)
   - _Result:_ Generated grain (SVG noise) tried 2026-12-25 and removed again: it never looked like paper. Tried and rejected: far too faint (v1); fine single-pixel grain looked pixelly and made the divider read as a flat printed image; soft sideways-stretched grain looked worse; texture on sections but not dividers left the dividers as smooth bands; large soft mottling stopped in straight lines at every section/divider edge. Medium grain size and strength also looked bad.
   - Kept 2026-12-25: a real texture image. `public/textures/paper.jpg` is a neutral grey seamless tile made from `pastel-yellow-vignette-concrete-textured-background.jpg` (vignette and colour removed, 1300px, 390 KB). Sections: `.paper::before` layer in `src/index.css`; dividers: SVG filter in `src/components/PaperTexture.tsx`. Both soft-light at strength 0.75 (raised from 0.6).
   - Rolled out to all pages. Navy sections get a velvet texture instead (`public/textures/velvet.jpg`, from `bronze-pattern-background.jpg`, class `paper velvet`, size 600px, strength 0.2); the divider filter picks paper for light areas and velvet for dark areas by brightness. Credits on the new Bildkällor page (`/bildkallor`, linked from the footer).
-- [~] **4c. More sketch backgrounds.** Large, faint sketches behind some sections (e.g. castle behind Kontakt, horse behind Instruktörer). Check `public/sketchy-pack-medieval-elements.png` first.
-  - _Result:_ Trying 2026-12-25: dagger cut from the sketch pack as silver lines only (`public/sketches/dagger-silver.png`), behind the Tornerspel text on Evenemang (`.sketch-bg .sketch-dagger` in `src/index.css`, opacity 0.1). Gauntlet in brown lines behind the contact people on Kontakt (`gauntlet-brown.png`, opacity 0.15, made smaller after first look). Breastplate in brown lines behind Föreningens roller on Föreningen (`breastplate-brown.png`, opacity 0.15). Crown in brown lines behind the Bröllop text on Evenemang (`crown-brown.png`, opacity 0.15), from the second sheet `heraldic-symbols-set-black-doodle-sketch.png` (macrovector, credited on Bildkällor). From the same sheet: long sword in brown behind Riddaruppvisningar on Evenemang (`sword-brown.png`, opacity 0.15) and rampant lion in silver on the right of Hitta hit on Om oss (`lion-silver.png`, opacity 0.1). Already in use from the same pack: helmet on Hem, shield with laurel on Evenemang (Vad vi erbjuder). The pack is from Freepik and needs a credit on Bildkällor.
+- [x] **4c. More sketch backgrounds.** Large, faint sketches behind some sections (e.g. castle behind Kontakt, horse behind Instruktörer). Check `public/sketchy-pack-medieval-elements.png` first.
+  - _Result:_ Kept 2026-12-25: dagger cut from the sketch pack as silver lines only (`public/sketches/dagger-silver.png`), behind the Tornerspel text on Evenemang (`.sketch-bg .sketch-dagger` in `src/index.css`, opacity 0.1). Gauntlet in brown lines behind the contact people on Kontakt (`gauntlet-brown.png`, opacity 0.15, made smaller after first look). Breastplate in brown lines behind Föreningens roller on Föreningen (`breastplate-brown.png`, opacity 0.15). Crown in brown lines behind the Bröllop text on Evenemang (`crown-brown.png`, opacity 0.15), from the second sheet `heraldic-symbols-set-black-doodle-sketch.png` (macrovector, credited on Bildkällor). From the same sheet: long sword in brown behind Riddaruppvisningar on Evenemang (`sword-brown.png`, opacity 0.15) and rampant lion in silver on the right of Hitta hit on Om oss (`lion-silver.png`, opacity 0.1). Already in use from the same pack: helmet on Hem, shield with laurel on Evenemang (Vad vi erbjuder). The pack is from Freepik and needs a credit on Bildkällor.
 
 ## 5. New sections
 
-- [ ] **5a. "Vill du rida? / Vill du titta?" on Hem.** Two columns with a knight sketch between: membership (→ Föreningen) and watching a tornerspel (→ Kalender).
-  - _Result:_
-- [ ] **5b. "Nästa evenemang" spotlight on Hem.** One featured card for the next upcoming event, filled automatically from `src/data/events.ts`.
-  - _Result:_
+- [x] **5a. "Vill du rida? / Vill du titta?" on Hem.** Two columns with a knight sketch between: membership (→ Föreningen) and watching a tornerspel (→ Kalender).
+  - _Result:_ Kept 2026-12-26 (text approved): light parchment section after the Evenemang shields on Hem (divider 5), helmet sketch from the heraldic sheet between the columns (hidden on phones), navy buttons Bli medlem → Föreningen#medlemskap and Se kalendern → Kalender. Buttons pinned to the bottom left of each column so they line up; helmet nudged 18px left.
+- [~] **5b. "Nästa evenemang" spotlight on Hem.** One featured card for the next upcoming event, filled automatically from `src/data/events.ts`.
+  - _Result:_ Trying 2026-12-26: navy band between the intro and the Evenemang shields on Hem (dividers 1 and 4). Shows the next event that has not ended (title, date in Swedish, place, description, framed like the buttons) from `getNextEvent()` in `src/data/events.ts`, or "Nya datum kommer snart – håll utkik i kalendern." when there is none (true right now: all events are in 2026). Silver Se kalendern button. Removed the two English test events (Knight Training, Spring Tournament).
 - [ ] **5c. FAQ accordion on Föreningen.** "Vanliga frågor" using the shadcn Accordion: Behöver jag egen häst? Vad kostar medlemskap? Finns det en åldersgräns? Vad behöver jag för utrustning? Kan jag vara med utan att rida?
   - _Result:_
 - [ ] **5d. Band with selling points.** Ingen egen häst krävs · Plats för alla · Sedan 2012 · Bålsta. Not as a row of identical icon cards (Impeccable flags that); try it as one line of text, or worked into 5a.
@@ -86,8 +86,8 @@ Guard rails (from the Impeccable anti-slop rules, github.com/pbakaus/impeccable)
   - _Result:_
 - [ ] **6c. Pointed shield shape.** Try a classic pointed heraldic shield instead of the rounded-bottom shape on the Hem event photos (needs a cut-out shape, not border-radius).
   - _Result:_
-- [ ] **6d. Smaller image files.** Make ~600px-wide copies of `deonda.jpg` and `degoda.jpg` (about 5 MB each today) for the Hem shields and Evenemang photos; keep the originals.
-  - _Result:_
+- [x] **6d. Smaller image files.** Make ~600px-wide copies of `deonda.jpg` and `degoda.jpg` (about 5 MB each today) for the Hem shields and Evenemang photos; keep the originals.
+  - _Result:_ Done 2026-12-25 for all 18 photos over ~300 KB: copies in `public/web/` (max 1600px long edge, JPEG quality 82, phone rotation applied), originals kept. About 37 MB down to 6 MB. Transparent PNGs (sketches) left as they are.
 
 ## 7. Spacing leftovers
 
@@ -121,8 +121,8 @@ Guard rails (from the Impeccable anti-slop rules, github.com/pbakaus/impeccable)
 
 Translate its gold to silver; use at most one or two ornamental elements per page.
 
-- [~] **9a. Two buttons in the Hem header photo.** Filled silver "Bli medlem" plus outlined "Se kalendern", under the title. Builds on 1a.
-  - _Result:_ Built 2026-12-25. Good to see the buttons in place, but not sure they belong in the header; may move them later.
+- [x] **9a. Two buttons in the Hem header photo.** Filled silver "Bli medlem" plus outlined "Se kalendern", under the title. Builds on 1a.
+  - _Result:_ Built 2026-12-25. Good to see the buttons in place, but not sure they belong in the header; may move them later. Kept 2026-12-25 for now; may revisit later.
 - [ ] **9b. Subtitle under page titles.** A short italic line under the header title (e.g. "Tornerspel i Bålsta sedan 2012"), with thin silver lines on each side.
   - _Result:_
 - [ ] **9c. Thin silver ornamental lines (SVG).** A small centred flourish between some sections, and/or a line running from a heading to the edge. Could replace the Unicode ✦ ornaments (8f).

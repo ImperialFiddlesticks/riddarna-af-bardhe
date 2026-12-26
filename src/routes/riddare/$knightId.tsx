@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getKnightById } from "@/data/knights";
+import { PhotoGallery } from "@/components/PhotoGallery";
 import {
   CardDescription,
   CardHeader,
@@ -78,31 +79,23 @@ function KnightRouteComponent() {
 
         <CardContent className="knight-section">
           <h2 className="subsection-headline text-[#242424] mb-3">Galleri</h2>
-          <div className="knight-gallery">
-            {knight.gallery && knight.gallery.length > 0
-              ? knight.gallery.map((photo) => (
-                  <a
-                    key={photo.src}
-                    href={photo.src}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      loading="lazy"
-                      className="knight-gallery-photo"
-                    />
-                  </a>
-                ))
-              : [1, 2, 3].map((n) => (
-                  <div
-                    key={n}
-                    aria-hidden="true"
-                    className="knight-gallery-photo knight-gallery-placeholder"
-                  />
-                ))}
-          </div>
+          {knight.gallery && knight.gallery.length > 0 ? (
+            <PhotoGallery
+              photos={knight.gallery}
+              gridClassName="knight-gallery"
+              thumbClassName="knight-gallery-photo"
+            />
+          ) : (
+            <div className="knight-gallery">
+              {[1, 2, 3].map((n) => (
+                <div
+                  key={n}
+                  aria-hidden="true"
+                  className="knight-gallery-photo knight-gallery-placeholder"
+                />
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

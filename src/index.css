@@ -146,6 +146,127 @@
   padding-bottom: 0;
 }
 
+/* Hem: "Nästa evenemang" spotlight (DESIGN-IDEAS 5b), navy band between the
+   intro and the Evenemang shields. Low-tear divider above (1rem top padding),
+   high-tear divider below (2rem bottom padding). */
+.next-event {
+  background-color: var(--color-chrome);
+  padding: 1rem var(--page-padding-x) 2rem;
+}
+.next-event-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 40rem;
+  margin: 2rem auto 0;
+  text-align: center;
+}
+.next-event-card {
+  width: 100%;
+  padding: 1.75rem 2rem;
+  border: 1px solid rgba(207, 212, 218, 0.35);
+  box-shadow: inset 0 0 0 4px var(--color-chrome),
+    inset 0 0 0 5px rgba(207, 212, 218, 0.18);
+}
+.next-event-title {
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-weight: 600;
+  color: #e6e9ed;
+  margin-bottom: 0.5rem;
+}
+.next-event-when {
+  font-family: "Cinzel", serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: #cfd4da;
+  margin-bottom: 1rem;
+}
+.next-event-text {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+/* Event picture (components/EventImage.tsx), on the Hem spotlight and in the
+   calendar. Without a picture: a frame with a faint sketch. */
+.event-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.event-image-placeholder {
+  position: relative;
+}
+.event-image-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  background: var(--placeholder-sketch) no-repeat center / contain;
+  opacity: var(--placeholder-opacity);
+}
+.event-image-placeholder-dark {
+  --placeholder-sketch: url("/sketches/lion-silver.png");
+  --placeholder-opacity: 0.18;
+  background-color: rgba(207, 212, 218, 0.05);
+  border: 1px dashed rgba(207, 212, 218, 0.25);
+}
+.event-image-placeholder-light {
+  --placeholder-sketch: url("/sketches/helmet-brown.png");
+  --placeholder-opacity: 0.3;
+  background-color: rgb(184 153 115 / 0.2);
+  border: 1px dashed rgb(110 82 54 / 0.3);
+}
+
+/* Section right below a high-tear divider: the divider supplies the spacing */
+.event-teasers.after-high-divider {
+  padding-top: 0;
+}
+
+.event-teasers.before-divider {
+  padding-bottom: 2rem;
+}
+
+/* Hem: "Vill du rida? / Vill du titta?" (DESIGN-IDEAS 5a). Two columns with
+   a helmet sketch between them; on phones the columns stack and the sketch
+   is hidden. */
+.ride-watch {
+  background-color: var(--color-parchment);
+  padding: 0 var(--page-padding-x) 100px;
+}
+.ride-watch-inner {
+  display: grid;
+  gap: 3rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+.ride-watch-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+/* Button at the bottom left of each column, so both line up */
+.ride-watch-col > :last-child {
+  margin-top: auto;
+}
+.ride-watch-sketch {
+  display: none;
+}
+@media (min-width: 768px) {
+  .ride-watch-inner {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+  }
+  .ride-watch-sketch {
+    display: block;
+    align-self: center;
+    /* The helmet looks heavier on its right side; nudge it left so it reads as centred */
+    translate: -18px 0;
+    width: 150px;
+    height: auto;
+    opacity: 0.45;
+  }
+}
+
 /* Paper texture (DESIGN-IDEAS 4b). public/textures/paper.jpg is a neutral
    grey, seamless tile made from pastel-yellow-vignette-concrete-textured-
    background.jpg (vignette and colour removed). Blended with soft-light, so
@@ -198,6 +319,122 @@ img.section-divider.paper {
 .knight-gallery-placeholder {
   background-color: rgb(184 153 115 / 0.3);
   box-shadow: none;
+}
+
+/* Photo galleries (components/PhotoGallery.tsx): thumbnails are buttons
+   that open a larger version in a modal, fitted to the screen. */
+.gallery-thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+.gallery-thumb:hover,
+.gallery-thumb:focus-visible {
+  transform: scale(1.02);
+}
+.gallery-thumb:focus-visible {
+  outline: 2px solid var(--color-chrome);
+  outline-offset: 3px;
+}
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(10, 16, 30, 0.88);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3.5rem 4.5rem;
+  pointer-events: none;
+}
+.lightbox > * {
+  pointer-events: auto;
+}
+.lightbox-image {
+  max-width: min(90vw, 1400px);
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid rgba(207, 212, 218, 0.35);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+.lightbox-caption {
+  display: flex;
+  gap: 1rem;
+  color: #cfd4da;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.lightbox-count {
+  color: rgba(207, 212, 218, 0.6);
+}
+.lightbox-nav,
+.lightbox-close {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(207, 212, 218, 0.4);
+  border-radius: var(--btn-radius);
+  background: rgba(19, 31, 54, 0.7);
+  color: #e6e9ed;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.lightbox-nav:hover,
+.lightbox-close:hover,
+.lightbox-nav:focus-visible,
+.lightbox-close:focus-visible {
+  background: rgba(19, 31, 54, 0.95);
+  border-color: rgba(230, 233, 237, 0.8);
+}
+.lightbox-prev {
+  left: 1rem;
+  top: 50%;
+  translate: 0 -50%;
+}
+.lightbox-next {
+  right: 1rem;
+  top: 50%;
+  translate: 0 -50%;
+}
+.lightbox-close {
+  top: 1rem;
+  right: 1rem;
+}
+@media (max-width: 640px) {
+  .lightbox {
+    padding: 3.5rem 0.75rem 5rem;
+  }
+  .lightbox-image {
+    max-width: 94vw;
+  }
+  .lightbox-prev,
+  .lightbox-next {
+    top: auto;
+    bottom: 1rem;
+    translate: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-thumb {
+    transition: none;
+  }
 }
 
 /* Faint sketch behind a block of text (DESIGN-IDEAS 4c). Sketches are cut
@@ -537,6 +774,16 @@ img.section-divider.paper {
 }
 
 /* Smaller size, for the menu bar and the mobile menu */
+/* Buttons that come in pairs (Hem header, Vill du rida/titta, Hitta hit):
+   same width whatever the text, so they look like a set */
+.btn-equal {
+  min-width: 15rem;
+}
+@media (max-width: 640px) {
+  .page-hero-actions .btn-equal {
+    min-width: 10.5rem;
+  }
+}
 .btn-cta-compact {
   padding: 0.55rem 1.15rem;
   font-size: 0.85rem;
