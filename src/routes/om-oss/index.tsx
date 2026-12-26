@@ -20,7 +20,7 @@ function RouteComponent() {
     <div className="main-container">
       <PageHero title="Om oss" />
       <div className="relative bg-parchment paper after-header z-0 flex flex-col items-center">
-        <div className="history-box history-box-om-oss before-divider">
+        <div className="history-box history-box-tight before-divider">
           <div className="flex flex-col items-center ">
             <Card className="bg-transparent border-0 shadow-none flex flex-col">
               <CardContent className="p-0 flex flex-col lg:flex-row items-stretch gap-6">
@@ -64,7 +64,7 @@ function RouteComponent() {
                 <img
                   alt="Riddare på hästar"
                   src="/föreningen.jpg"
-                  className="history-image shadow-md"
+                  className="history-image shadow-md photo-frame"
                 />
               </CardContent>
             </Card>
@@ -160,10 +160,10 @@ function RouteComponent() {
                     <img
                       alt={i.name}
                       src={i.image}
-                      className="instructor-photo shadow-md"
+                      className="instructor-photo instructor-arch-frame"
                     />
                   ) : (
-                    <div className="instructor-photo instructor-photo-placeholder shadow-md">
+                    <div className="instructor-photo instructor-photo-placeholder instructor-arch-frame">
                       {i.name
                         .split(" ")
                         .map((part) => part[0])
@@ -176,7 +176,7 @@ function RouteComponent() {
                   <p className="text-text-body italic">{i.role}</p>
                   {i.specialty && (
                     <p className="text-text-body text-sm mt-1">
-                      ✦ {i.specialty}
+                      {i.specialty}
                     </p>
                   )}
                 </div>
@@ -189,17 +189,17 @@ function RouteComponent() {
         alt=""
         aria-hidden="true"
         className="section-divider paper"
-        src="/torn-dividers/1-light-top-blue-bottom.png"
+        src="/torn-dividers/6-light-top-dark-bottom.png"
       />
-      <div className="info-section paper velvet">
+      <div className="info-section paper">
         {/* <img alt="divider" className="torn-edge-dark" src="/arc-divider.svg" /> */}
         <div className="max-w-5xl mx-auto page-content pt-4 z-20 sketch-bg sketch-lion">
           <div className="flex flex-col justify-center  gap-12">
             <div>
-              <h2 className="subsection-headline text-text-muted mb-4">
+              <h2 className="subsection-headline text-dark mb-4">
                 Hitta hit
               </h2>
-              <p className="text-text-muted leading-relaxed">
+              <p className="text-dark leading-relaxed">
                 Apalle Gårdsväg 1
                 <br />
                 746 93 Bålsta
@@ -209,24 +209,24 @@ function RouteComponent() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 btn-equal"
-                variant="cta-light"
+                variant="cta"
               >
                 Visa på karta
               </Button>
             </div>
             <Button
               to="/föreningen"
-              variant="outline-light"
+              variant="cta"
               className="self-start btn-equal"
             >
               Föreningen
             </Button>
             <div>
-              <h2 className="subsection-headline text-text-muted mb-4">
+              <h2 className="subsection-headline text-dark mb-4">
                 Samarbetspartners
               </h2>
               <ul>
-                <li className="text-text-muted leading-relaxed">
+                <li className="text-dark leading-relaxed">
                   <Link
                     to="https://www.apallegard.se/"
                     target="_blank"
@@ -235,7 +235,7 @@ function RouteComponent() {
                     Apalle Gård
                   </Link>
                 </li>
-                <li className="text-text-muted leading-relaxed">
+                <li className="text-dark leading-relaxed">
                   <Link
                     to="https://www.salasilvergruva.se/"
                     target="_blank"
@@ -244,7 +244,7 @@ function RouteComponent() {
                     Sala Silvergruva
                   </Link>
                 </li>
-                <li className="text-text-muted leading-relaxed">
+                <li className="text-dark leading-relaxed">
                   <Link
                     to="https://eldcirkus.se/"
                     target="_blank"
@@ -253,7 +253,7 @@ function RouteComponent() {
                     Cirkus Ignis
                   </Link>
                 </li>
-                <li className="text-text-muted leading-relaxed">
+                <li className="text-dark leading-relaxed">
                   <Link
                     to="https://www.engso-events.com/upplevelsehelg"
                     target="_blank"

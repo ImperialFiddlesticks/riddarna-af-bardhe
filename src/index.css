@@ -323,6 +323,75 @@ img.section-divider.paper {
 
 /* Photo galleries (components/PhotoGallery.tsx): thumbnails are buttons
    that open a larger version in a modal, fitted to the screen. */
+/* Photos: three lines outside the photo, like the Nästa evenemang card
+   (DESIGN-IDEAS 9e). From the photo outwards:
+   1. a line right around the photo: a background layer 1px larger than the
+      content box, clipped to the padding box, so only a 1px ring shows
+   2. after a gap, a faint line (border)
+   3. after another gap, the strongest line (outline)
+   Warm tan on parchment (close to the paper, like silver on the blue),
+   silver on blue velvet. --frame is an RGB triplet, --a1..3 the strengths. */
+.photo-frame {
+  --frame: 160 128 90;
+  --a1: 0.7;
+  --a2: 0.5;
+  --a3: 0.9;
+  padding: 3px;
+  background: linear-gradient(rgb(var(--frame) / var(--a1)), rgb(var(--frame) / var(--a1)))
+    -1px -1px / calc(100% + 2px) calc(100% + 2px) no-repeat;
+  background-origin: content-box;
+  background-clip: padding-box;
+  border: 1px solid rgb(var(--frame) / var(--a2));
+  outline: 1px solid rgb(var(--frame) / var(--a3));
+  outline-offset: 3px;
+  box-shadow: none;
+}
+/* Blue: kept as it was (2px and 4px gaps) */
+.velvet .photo-frame {
+  --frame: 207 212 218;
+  --a1: 0.5;
+  --a2: 0.3;
+  --a3: 0.6;
+  padding: 3px;
+  outline-offset: 4px;
+}
+/* Arched portraits: the same three lines as .photo-frame, following the
+   arch. Border = line right around the photo; a box-shadow ring in the
+   section colour makes the 2px gap and a second ring the middle line;
+   outline = outer line (border, shadow and outline all follow the arch).
+   Knights (Om oss, blue): silver. Instructors (parchment): tan. */
+.knight-arch-frame,
+.instructor-arch-frame {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border: 1px solid rgb(var(--frame) / var(--a1));
+  box-shadow:
+    0 0 0 2px var(--gap-bg),
+    0 0 0 3px rgb(var(--frame) / var(--a2));
+  outline: 1px solid rgb(var(--frame) / var(--a3));
+  outline-offset: var(--outer-offset);
+}
+.knight-arch-frame {
+  --frame: 207 212 218;
+  --a1: 0.5;
+  --a2: 0.3;
+  --a3: 0.6;
+  --gap-bg: var(--color-chrome);
+  --outer-offset: 7px;
+}
+.instructor-arch-frame {
+  --frame: 160 128 90;
+  --a1: 0.7;
+  --a2: 0.5;
+  --a3: 0.9;
+  --gap-bg: var(--color-parchment);
+  --outer-offset: 6px;
+}
+/* Empty placeholder (no photo yet): tan fill instead of the ring layer */
+div.photo-frame {
+  background: rgb(184 153 115 / 0.3) content-box;
+}
+
 .gallery-thumb {
   display: block;
   width: 100%;
@@ -503,34 +572,94 @@ img.section-divider.paper {
   padding-top: 1rem;
   padding-bottom: 100px;
 }
-.event-teaser {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+/* Shield, title and text sit on shared rows (subgrid), so a title that
+   wraps onto two lines does not push only its own text down */
+.event-teaser-grid {
+  display: grid;
+  gap: 2.5rem;
 }
-.event-teaser-photo {
+@media (min-width: 640px) {
+  .event-teaser-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .event-teaser-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.event-teaser {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  align-content: start;
+  row-gap: 0;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+/* Hover: the whole event (shield, title, text) grows a little */
+.event-teaser:hover,
+.event-teaser:focus-visible {
+  transform: scale(1.04);
+}
+.event-teaser:focus-visible {
+  outline: 2px solid var(--color-tan);
+  outline-offset: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-teaser,
+  .event-teaser-shield {
+    transition: none;
+  }
+  .event-teaser:hover,
+  .event-teaser:focus-visible {
+    transform: none;
+  }
+}
+.event-teaser h3 {
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+}
+/* Pointed heraldic shield (DESIGN-IDEAS 6c): the photo is cut out with an
+   SVG mask (flat top, straight sides, curving to a point); the shadow sits
+   on the wrapper as a drop-shadow, since a mask would clip a box-shadow */
+.event-teaser-shield {
+  position: relative;
+  display: block;
   width: 100%;
   max-width: 200px;
-  /* Shield shape: flat top, sides curving into a rounded bottom */
+}
+/* Frame lines around the shield (same look as .photo-frame on parchment).
+   Each is the shield path in a box grown by --o on every side, stroked 1px;
+   growing the box approximates an evenly spaced outline. */
+.shield-line {
+  position: absolute;
+  top: calc(-1 * var(--o));
+  left: calc(-1 * var(--o));
+  width: calc(100% + 2 * var(--o));
+  height: calc(100% + 2 * var(--o));
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+}
+.shield-line path {
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.shield-line-1 { --o: 0.5px; }
+.shield-line-1 path { stroke: rgb(160 128 90 / 0.7); }
+.shield-line-2 { --o: 3.5px; }
+.shield-line-2 path { stroke: rgb(160 128 90 / 0.5); }
+.shield-line-3 { --o: 7.5px; }
+.shield-line-3 path { stroke: rgb(160 128 90 / 0.9); }
+.event-teaser-photo {
+  display: block;
+  width: 100%;
   aspect-ratio: 5 / 6;
-  border-radius: 0 0 50% 50% / 0 0 40% 40%;
   object-fit: cover;
   background-color: var(--color-parchment-light);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.event-teaser:hover .event-teaser-photo,
-.event-teaser:focus-visible .event-teaser-photo {
-  transform: scale(1.04);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-}
-.event-teaser:hover h3,
-.event-teaser:focus-visible h3 {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V58C100 88 78 106 50 120C22 106 0 88 0 58Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
 }
 
 /* Slight contrast boost for flat-looking photos (deonda.jpg, degoda.jpg) */
@@ -784,6 +913,77 @@ img.section-divider.paper {
     min-width: 10.5rem;
   }
 }
+/* Vanliga frågor (Föreningen): Radix accordion */
+.faq-list {
+  max-width: 44rem;
+  margin: 0 auto;
+  border-top: 1px solid rgb(36 36 36 / 0.2);
+}
+.faq-item {
+  border-bottom: 1px solid rgb(36 36 36 / 0.2);
+}
+.faq-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0.25rem;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--color-dark);
+  cursor: pointer;
+}
+.faq-trigger:focus-visible {
+  outline: 2px solid var(--color-tan);
+  outline-offset: 2px;
+}
+.faq-chevron {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-tan);
+  transition: rotate 0.25s ease;
+}
+.faq-trigger[data-state="open"] .faq-chevron {
+  rotate: 180deg;
+}
+.faq-content {
+  overflow: hidden;
+}
+.faq-content[data-state="open"] {
+  animation: faq-open 0.25s ease;
+}
+.faq-content[data-state="closed"] {
+  animation: faq-close 0.2s ease;
+}
+@keyframes faq-open {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes faq-close {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-content[data-state] {
+    animation: none;
+  }
+  .faq-chevron {
+    transition: none;
+  }
+}
+.faq-answer {
+  padding: 0 0.25rem 1.25rem;
+  color: var(--color-text-body);
+  line-height: 1.7;
+}
+.faq-answer a {
+  text-decoration: underline;
+}
+
 .btn-cta-compact {
   padding: 0.55rem 1.15rem;
   font-size: 0.85rem;

@@ -46,7 +46,7 @@ function KnightRouteComponent() {
             src={knight.imageSrc}
             alt={knight.imageAlt}
             style={{ objectPosition: knight.imagePosition }}
-            className="w-full aspect-[4/5] object-cover shadow-md"
+            className="w-full aspect-[4/5] object-cover shadow-md photo-frame"
           />
           <div className="space-y-2 text-[#505050]">
             {knight.name && (
@@ -83,7 +83,7 @@ function KnightRouteComponent() {
             <PhotoGallery
               photos={knight.gallery}
               gridClassName="knight-gallery"
-              thumbClassName="knight-gallery-photo"
+              thumbClassName="knight-gallery-photo photo-frame"
             />
           ) : (
             <div className="knight-gallery">

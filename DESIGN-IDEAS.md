@@ -71,28 +71,28 @@ Guard rails (from the Impeccable anti-slop rules, github.com/pbakaus/impeccable)
 
 - [x] **5a. "Vill du rida? / Vill du titta?" on Hem.** Two columns with a knight sketch between: membership (→ Föreningen) and watching a tornerspel (→ Kalender).
   - _Result:_ Kept 2026-12-26 (text approved): light parchment section after the Evenemang shields on Hem (divider 5), helmet sketch from the heraldic sheet between the columns (hidden on phones), navy buttons Bli medlem → Föreningen#medlemskap and Se kalendern → Kalender. Buttons pinned to the bottom left of each column so they line up; helmet nudged 18px left.
-- [~] **5b. "Nästa evenemang" spotlight on Hem.** One featured card for the next upcoming event, filled automatically from `src/data/events.ts`.
-  - _Result:_ Trying 2026-12-26: navy band between the intro and the Evenemang shields on Hem (dividers 1 and 4). Shows the next event that has not ended (title, date in Swedish, place, description, framed like the buttons) from `getNextEvent()` in `src/data/events.ts`, or "Nya datum kommer snart – håll utkik i kalendern." when there is none (true right now: all events are in 2026). Silver Se kalendern button. Removed the two English test events (Knight Training, Spring Tournament).
-- [ ] **5c. FAQ accordion on Föreningen.** "Vanliga frågor" using the shadcn Accordion: Behöver jag egen häst? Vad kostar medlemskap? Finns det en åldersgräns? Vad behöver jag för utrustning? Kan jag vara med utan att rida?
-  - _Result:_
-- [ ] **5d. Band with selling points.** Ingen egen häst krävs · Plats för alla · Sedan 2012 · Bålsta. Not as a row of identical icon cards (Impeccable flags that); try it as one line of text, or worked into 5a.
-  - _Result:_
+- [x] **5b. "Nästa evenemang" spotlight on Hem.** One featured card for the next upcoming event, filled automatically from `src/data/events.ts`.
+  - _Result:_ Kept 2026-12-26 (tried the same day): navy band between the intro and the Evenemang shields on Hem (dividers 1 and 4). Shows the next event that has not ended (title, date in Swedish, place, description, framed like the buttons) from `getNextEvent()` in `src/data/events.ts`, or "Nya datum kommer snart – håll utkik i kalendern." when there is none (true right now: all events are in 2026). Silver Se kalendern button. Removed the two English test events (Knight Training, Spring Tournament).
+- [x] **5c. FAQ accordion on Föreningen.** "Vanliga frågor" using the shadcn Accordion: Behöver jag egen häst? Vad kostar medlemskap? Finns det en åldersgräns? Vad behöver jag för utrustning? Kan jag vara med utan att rida?
+  - _Result:_ Kept 2026-12-26 (tried the same day): "Vanliga frågor" as its own light section after Föreningens roller (Styrelsen moved to dark, Galleri to light, dividers 5/6/5), Radix accordion in `src/components/FaqList.tsx`, several can be open at once. Four questions with answers drawn from text already on the site; age limit left out until the answer is known.
+- [-] **5d. Band with selling points.** Ingen egen häst krävs · Plats för alla · Sedan 2012 · Bålsta. Not as a row of identical icon cards (Impeccable flags that); try it as one line of text, or worked into 5a.
+  - _Result:_ Dropped 2026-12-26: tried as a line of small capitals between thin double rules under the Hem header photo, with diamonds between the points; did not like it. The points are already covered by the Föreningen intro and Vill du rida/titta.
 
 ## 6. Photos and portraits
 
-- [ ] **6a. Arched photo frames for instructors.** Arch-topped frames for the instructor photos once they exist (`.instructor-photo` in `om-oss.css`).
-  - _Result:_
-- [ ] **6b. Handwritten-style names on knight cards.** A script font for the knight names under their portraits.
-  - _Result:_
-- [ ] **6c. Pointed shield shape.** Try a classic pointed heraldic shield instead of the rounded-bottom shape on the Hem event photos (needs a cut-out shape, not border-radius).
-  - _Result:_
+- [~] **6a. Arched photo frames for instructors.** Arch-topped frames for the instructor photos once they exist (`.instructor-photo` in `om-oss.css`).
+  - _Result:_ Trying 2026-12-26: Rickard uses the Storman Åhl photo, Camilla the Riddaren af Apalle photo, Sandra keeps the initials placeholder. All three in arch-topped frames with the three tan lines (`.instructor-arch-frame`, shares the rules with the knight arches).
+- [-] **6b. Handwritten-style names on knight cards.** A script font for the knight names under their portraits.
+  - _Result:_ Dropped 2026-12-26: compared six script/medieval fonts, tried Grenze Gotisch and MedievalSharp on the knight cards; a fourth typeface felt out of place, so the names stay in Cormorant SC.
+- [x] **6c. Pointed shield shape.** Try a classic pointed heraldic shield instead of the rounded-bottom shape on the Hem event photos (needs a cut-out shape, not border-radius).
+  - _Result:_ Kept 2026-12-26 (tried the same day): Hem shields cut out with an SVG mask (flat top, straight sides to 58%, curving to a point), shadow moved to a wrapper as drop-shadow.
 - [x] **6d. Smaller image files.** Make ~600px-wide copies of `deonda.jpg` and `degoda.jpg` (about 5 MB each today) for the Hem shields and Evenemang photos; keep the originals.
   - _Result:_ Done 2026-12-25 for all 18 photos over ~300 KB: copies in `public/web/` (max 1600px long edge, JPEG quality 82, phone rotation applied), originals kept. About 37 MB down to 6 MB. Transparent PNGs (sketches) left as they are.
 
 ## 7. Spacing leftovers
 
-- [ ] **7a. Less space under the header on Evenemang.** Same as was done on Om oss (100px → 60px above the intro box).
-  - _Result:_
+- [x] **7a. Less space under the header on Evenemang.** Same as was done on Om oss (100px → 60px above the intro box).
+  - _Result:_ Done 2026-12-26: Evenemang now 60px like Om oss; the modifier is renamed `history-box-tight` (in `om-oss.css`) and used on both pages.
 
 ## 8. From the Impeccable rules (fixes to the current site)
 
@@ -106,8 +106,8 @@ Guard rails (from the Impeccable anti-slop rules, github.com/pbakaus/impeccable)
   - _Result:_
 - [ ] **8e. Grey text on navy.** `text-text-muted` (#cfcfcf) is a neutral grey on the navy sections. Impeccable suggests tinting it towards the background (a pale blue-silver), which also fits the silver theme.
   - _Result:_
-- [ ] **8f. Unicode ornaments.** Replace ✦ (knight and horse cards, instructor specialties), ▾ (menu) and ← (blog) with SVG icons, or remove them.
-  - _Result:_
+- [~] **8f. Unicode ornaments.** Replace ✦ (knight and horse cards, instructor specialties), ▾ (menu) and ← (blog) with SVG icons, or remove them.
+  - _Result:_ Partly 2026-12-26: all ✦ removed (knight cards, horse cards, instructor specialties); knight names also enlarged to text-xl. Left: ▾ in the menu button (Header.tsx) and ← in the blog back links.
 - [ ] **8g. Silver gradient text in the menu bar.** The "Riddarna af Bardhe" wordmark uses gradient text, which Impeccable flags. It's a deliberate silver logo effect, so either keep it as a conscious exception or replace it with an image of the logo text.
   - _Result:_ Kept as a deliberate exception: it's the logo effect. Also used on the footer wordmark (`.silver-text`).
 - [ ] **8h. Body font.** Body text falls back to the browser's default `system-ui` font (from the Vite template in `index.css`). Choose a real body font that suits Cinzel and Cormorant SC, e.g. Libre Baskerville (already used once) or EB Garamond.
@@ -129,8 +129,8 @@ Translate its gold to silver; use at most one or two ornamental elements per pag
   - _Result:_
 - [ ] **9d. Photo grid in different sizes.** One large photo with two stacked beside it, titles on the photos (with a dark gradient behind the text so it stays readable). Candidate for the Galleri on Föreningen, or as an alternative layout for the Evenemang shields on Hem.
   - _Result:_
-- [ ] **9e. Thin double-line silver frames around photos.** An outer line plus an inner line, like engraved armour trim.
-  - _Result:_
+- [x] **9e. Thin double-line silver frames around photos.** An outer line plus an inner line, like engraved armour trim.
+  - _Result:_ Kept 2026-12-26 (tried the same day): `.photo-frame` on all content photos (Hem, Evenemang, Föreningen incl. gallery, Om oss, knight page and gallery): three lines outside the photo, styled after the Nästa evenemang card: a line right around the photo (1px ring from a background layer), 3px gap, faint line (border), 4px gap, strongest line (outline); no drop shadow. Parchment: warm tan lines (close to the paper, like silver on blue), gaps 2px and 3px. Blue: silver, gaps 2px and 4px. Klubbmästerskap placeholder framed too (tan fill); Klubbmästerskap and Bröllop sections got 12px bottom padding above their dividers. `.history-box.before-divider` got 12px bottom padding so the divider no longer covers the bottom lines. (Earlier tries: second line inside the photo; lines tight against the photo.) Also on the Hem shields (three SVG outlines of the shield shape) and the arched knight cards on Om oss (border, navy+silver box-shadow rings, outline). Not on instructor photos.
 - [ ] **9f. Arched frame.** Keep the arch for small things (instructor portraits, see 6a), not the torn-edge header.
   - _Result:_
 
@@ -146,4 +146,9 @@ Translate its gold to silver; use at most one or two ornamental elements per pag
   - _Result:_
 - [ ] **11b. "Hitta hit" section(s).** The bottom section of Om oss (address, map button, Föreningen button, Samarbetspartners). Known so far: the lone "Föreningen" button sits between the two blocks without a heading or context, and the section now runs straight into the footer in the same dark blue.
   - Goal: it looks bland; try a new layout, perhaps with a map of Apalle gård (e.g. an embedded map next to the address, or a styled static map image that links to Google Maps).
+  - _Result:_ Partly 2026-12-26: section switched from blue to dark parchment (divider 6, navy buttons, lion tinted brown) so no blue section sits on the footer. Layout still to do.
+
+## 12. Last
+
+- [ ] **12a. Check everything on mobile.** Once the rest of the list is done, go through every page at phone widths (about 360–430px) and tablet width: layout, spacing around the torn dividers, sketches, buttons, menu, gallery modal, FAQ and the Hem shields.
   - _Result:_

@@ -13,12 +13,16 @@ export const INSTRUCTORS: Instructor[] = [
     name: "Rickard Åhl",
     role: "Instruktör tornerspel",
     specialty: "Vapenhantering",
+    // Same photo as his knight card, Storman Åhl
+    image: "/stormanåhl.jpg",
   },
   {
     id: "camilla-åhl",
     name: "Camilla Åhl",
     role: "Ridlärare",
     specialty: "Skill at arms",
+    // Same photo as her knight card, Riddaren af Apalle
+    image: "/riddareapalle.jpg",
   },
   { id: "sandra-åhl", name: "Sandra Åhl", role: "Ridlärare" },
 ];

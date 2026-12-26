@@ -19,8 +19,9 @@
   margin-bottom: 100px;
   padding-inline: var(--page-padding-x);
 }
-/* Om oss: less space between the header and Vår Historia (default is 100px) */
-.history-box.history-box-om-oss {
+/* Om oss and Evenemang: less space between the header and the intro box
+   (default is 100px) */
+.history-box.history-box-tight {
   margin-top: 60px;
 }
 .history-text {
@@ -61,6 +62,8 @@
 /* Sections touching a .section-divider: the divider itself supplies the spacing */
 .history-box.before-divider {
   margin-bottom: 0;
+  /* room for the photo frame's outer line, which the divider would cover */
+  padding-bottom: 12px;
 }
 .knight-container.after-divider {
   padding-top: 0;
@@ -120,11 +123,17 @@
   font-family: "Cormorant SC", serif;
   font-size: 3rem;
 }
+/* Om oss: Hitta hit, dark parchment so no blue section sits on the footer */
 .info-section {
-  background-color: #131f36;
+  background-color: var(--color-parchment-mid);
   position: relative;
   z-index: 1;
   padding-bottom: 50px;
+}
+/* The lion sketch is silver; tint it brown on the parchment */
+.info-section .sketch-lion::before {
+  filter: sepia(1) brightness(0.55);
+  --sketch-opacity: 0.15;
 }
 .star-divider {
   margin: 50px;

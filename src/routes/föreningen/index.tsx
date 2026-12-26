@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/Button";
 import { PageHero } from "@/components/PageHero";
 import { PhotoGallery, type GalleryPhoto } from "@/components/PhotoGallery";
+import { FaqList, type FaqItem } from "@/components/FaqList";
 
 export const Route = createFileRoute("/föreningen/")({
   component: RouteComponent,
@@ -25,6 +26,52 @@ const GALLERY: GalleryPhoto[] = [
     alt: "Glad riddare till häst med svärd",
   },
   { src: "/web/Svard-384x216-2.jpg", alt: "Riddare i rött till häst på rännarbanan" },
+];
+
+/** Vanliga frågor: answers taken from what the site already says */
+const FAQ: FaqItem[] = [
+  {
+    question: "Behöver jag egen häst?",
+    answer: (
+      <p>
+        Nej. Tack vare samarbetet med Apalle gårds ridskola kan du träna
+        riddarridning hos oss utan att äga en egen häst – hästar, mark och
+        kunskap delas mellan ridskolan och föreningen.
+      </p>
+    ),
+  },
+  {
+    question: "Vad kostar medlemskap?",
+    answer: (
+      <p>
+        Fullvärdigt medlemskap kostar 400 kr/år (familj 1000 kr/år) och
+        stödmedlemskap 150 kr/år (familj 400 kr/år). Hur du betalar och anmäler
+        dig står under <a href="#medlemskap">Medlemskap</a>.
+      </p>
+    ),
+  },
+  {
+    question: "Vad behöver jag för utrustning?",
+    answer: (
+      <p>
+        Ingen egen utrustning till att börja med. Som page tränar du
+        riddarridning på Apalle ridskola och deltar inte i publika
+        föreställningar, så inga krav ställs på utrustning. Den bygger du på
+        efter hand, på vägen mot väpnare och riddare.
+      </p>
+    ),
+  },
+  {
+    question: "Kan jag vara med utan att rida?",
+    answer: (
+      <p>
+        Absolut. Här finns plats för alla, oavsett om du vill sitta i sadeln,
+        stötta från sidan eller bara dela intresset för medeltiden. Det finns
+        stödroller som banpage, hästskötare och ljudtekniker, och föreningen
+        breddar sig mot medeltida hantverk, musik, matlagning och markstrid.
+      </p>
+    ),
+  },
 ];
 
 function RouteComponent() {
@@ -63,7 +110,7 @@ function RouteComponent() {
             <img
               alt="Man mot man"
               src="/web/manmotman.jpg"
-              className="about-image lg:flex-2 lg:max-w-150 shadow-md"
+              className="about-image lg:flex-2 lg:max-w-150 shadow-md photo-frame"
             />
           </div>
         </div>
@@ -86,7 +133,7 @@ function RouteComponent() {
             <img
               alt="Fanor"
               src="/web/fanor.jpg"
-              className="w-full max-w-100 lg:flex-1 aspect-3/4 object-cover shadow-md"
+              className="w-full max-w-100 lg:flex-1 aspect-3/4 object-cover shadow-md photo-frame"
             />
             <div className="lg:flex-1">
               <h2 className="section-headline text-text-muted mb-4">
@@ -258,8 +305,25 @@ function RouteComponent() {
         src="/torn-dividers/5-dark-top-light-bottom.png"
       />
 
-      {/* Styrelsen */}
+      {/* Vanliga frågor */}
       <div className="bg-parchment paper flex flex-col items-center">
+        <div className="page-content w-full">
+          <h2 className="section-headline text-dark mb-8 text-center">
+            Vanliga frågor
+          </h2>
+          <FaqList items={FAQ} />
+        </div>
+      </div>
+
+      <img
+        alt=""
+        aria-hidden="true"
+        className="section-divider paper"
+        src="/torn-dividers/6-light-top-dark-bottom.png"
+      />
+
+      {/* Styrelsen */}
+      <div className="bg-parchment-mid paper flex flex-col items-center pt-4 pb-8">
         <div className="page-content w-full">
           <h2 className="section-headline text-dark mb-8 text-center">
             Styrelsen
@@ -287,11 +351,11 @@ function RouteComponent() {
         alt=""
         aria-hidden="true"
         className="section-divider paper"
-        src="/torn-dividers/6-light-top-dark-bottom.png"
+        src="/torn-dividers/5-dark-top-light-bottom.png"
       />
 
       {/* Galleri */}
-      <div className="bg-parchment-mid paper pt-4 pb-24">
+      <div className="bg-parchment paper pb-24">
         <div className="page-content">
           <h2 className="section-headline text-dark mb-8 text-center">
             Galleri
@@ -299,7 +363,7 @@ function RouteComponent() {
           <PhotoGallery
             photos={GALLERY}
             gridClassName="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-            thumbClassName="w-full aspect-video object-cover shadow-md"
+            thumbClassName="w-full aspect-video object-cover shadow-md photo-frame"
           />
         </div>
       </div>

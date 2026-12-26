@@ -14,6 +14,8 @@ const EVENT_TEASERS: {
   image?: string;
   /** Extra classes for the photo, e.g. "photo-contrast" */
   imageClass?: string;
+  /** object-position for the shield crop, e.g. "10% center" */
+  imagePosition?: string;
 }[] = [
   {
     title: "Tornerspel",
@@ -39,9 +41,13 @@ const EVENT_TEASERS: {
     title: "Svensexor & Möhippor",
     description: "Tornerspel och riddarutmaningar för hela gänget.",
     hash: "svensexor-mohippor",
-    image: "/Riddarkamp1.jpg",
+    image: "/web/ormvråk-vin.jpg",
+    imagePosition: "8% center",
   },
 ];
+
+/** Shield outline, same shape as the mask on .event-teaser-photo */
+const SHIELD_PATH = "M0 0H100V58C100 88 78 106 50 120C22 106 0 88 0 58Z";
 
 export const Route = createFileRoute("/")({
   component: RouteComponent,
@@ -72,7 +78,7 @@ function RouteComponent() {
               <img
                 alt="riddare"
                 src="/riddare.jpg"
-                className="w-full lg:w-[420px] h-[240px] lg:h-[260px] object-cover shadow-md"
+                className="w-full lg:w-[420px] h-[240px] lg:h-[260px] object-cover shadow-md photo-frame"
               />
               <div className="text-center lg:text-left">
                 <CardHeader className="p-0">
@@ -111,7 +117,7 @@ function RouteComponent() {
               <img
                 alt="riddare"
                 src="/riddare2.jpg"
-                className="w-full lg:w-[420px] h-[240px] lg:h-[260px] object-cover shadow-md"
+                className="w-full lg:w-[420px] h-[240px] lg:h-[260px] object-cover shadow-md photo-frame"
               />
             </CardContent>
           </Card>
@@ -162,14 +168,14 @@ function RouteComponent() {
 
       {/* Evenemang teasers */}
       <div className="event-teasers paper after-high-divider before-divider">
-        <div className="page-content max-w-5xl mx-auto">
+        <div className="page-content max-w-6xl mx-auto">
           <h2 className="section-headline text-dark text-center mb-2">
             Evenemang
           </h2>
           <p className="text-text-body text-center mb-12">
             Upplev medeltiden med Riddarna af Bardhe
           </p>
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="event-teaser-grid">
             {EVENT_TEASERS.map((e) => (
               <Link
                 key={e.hash}
@@ -177,15 +183,30 @@ function RouteComponent() {
                 hash={e.hash}
                 className="event-teaser"
               >
-                {e.image ? (
-                  <img
-                    alt={e.title}
-                    src={e.image}
-                    className={`event-teaser-photo ${e.imageClass ?? ""}`}
-                  />
-                ) : (
-                  <div className="event-teaser-photo" />
-                )}
+                <span className="event-teaser-shield">
+                  {e.image ? (
+                    <img
+                      alt={e.title}
+                      src={e.image}
+                      className={`event-teaser-photo ${e.imageClass ?? ""}`}
+                      style={{ objectPosition: e.imagePosition }}
+                    />
+                  ) : (
+                    <div className="event-teaser-photo" />
+                  )}
+                  {/* Three frame lines around the shield, like .photo-frame */}
+                  {[1, 2, 3].map((n) => (
+                    <svg
+                      key={n}
+                      className={`shield-line shield-line-${n}`}
+                      viewBox="0 0 100 120"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path d={SHIELD_PATH} />
+                    </svg>
+                  ))}
+                </span>
                 <h3 className="subsection-headline text-dark mt-5 mb-2">
                   {e.title}
                 </h3>

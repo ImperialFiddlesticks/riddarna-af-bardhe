@@ -12,7 +12,7 @@ export function HorsePreviewCard({ horse }: { readonly horse: Horse }) {
         />
         <CardHeader className="px-0">
           <CardTitle className="text-l font-['Cormorant_SC'] text-dark text-center mt-3">
-            ✦ {horse.name} ✦
+            {horse.name}
           </CardTitle>
         </CardHeader>
       </CardContent>

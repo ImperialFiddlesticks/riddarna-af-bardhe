@@ -15,11 +15,11 @@ export function KnightPreviewCard({ knight }: { readonly knight: Knight }) {
             src={knight.imageSrc}
             alt={knight.imageAlt}
             style={{ objectPosition: knight.imagePosition }}
-            className="w-full border rounded-t-full border-text-muted max-w-50 sm:max-w-60 lg:max-w-none aspect-4/5 mx-auto object-cover shadow-md"
+            className="knight-arch-frame w-full rounded-t-full max-w-50 sm:max-w-60 lg:max-w-none aspect-4/5 mx-auto object-cover"
           />
           <CardHeader className="px-0">
-            <CardTitle className="text-l font-['Cormorant_SC'] text-text-muted text-center mt-3">
-              ✦ {knight.title} ✦
+            <CardTitle className="text-xl leading-tight font-['Cormorant_SC'] text-text-muted text-center mt-6">
+              {knight.title}
             </CardTitle>
           </CardHeader>
         </CardContent>

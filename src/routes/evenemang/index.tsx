@@ -13,7 +13,7 @@ function RouteComponent() {
 
       {/* Intro */}
       <div className="relative bg-parchment paper after-header z-0 flex flex-col items-center">
-        <div className="history-box before-divider">
+        <div className="history-box history-box-tight before-divider">
           <div className="flex flex-col lg:flex-row items-stretch gap-6 w-full">
             <div className="history-text text-center lg:text-left lg:flex-1">
               <h2 className="section-headline text-dark mb-4">
@@ -31,7 +31,7 @@ function RouteComponent() {
             <img
               alt="Riddare och fotfolk uppställda på tornerspelsbanan"
               src="/riddare2.jpg"
-              className="w-full max-w-150 lg:flex-2 aspect-16/10 object-cover shadow-md"
+              className="w-full max-w-150 lg:flex-2 aspect-16/10 object-cover shadow-md photo-frame"
             />
           </div>
         </div>
@@ -94,7 +94,7 @@ function RouteComponent() {
             <img
               alt="Riddare rider mot ringarna på rännarbanan"
               src="/web/Ringar-384x216-2-scaled.jpg"
-              className="w-full min-w-0 lg:flex-1 aspect-16/10 object-cover shadow-md"
+              className="w-full min-w-0 lg:flex-1 aspect-16/10 object-cover shadow-md photo-frame"
             />
           </div>
         </div>
@@ -108,10 +108,10 @@ function RouteComponent() {
       />
 
       {/* Klubbmästerskap */}
-      <div className="bg-parchment paper flex flex-col items-center">
+      <div className="bg-parchment paper flex flex-col items-center pt-3 pb-3">
         <div className="page-content w-full">
           <div className="flex flex-col lg:flex-row items-center gap-12">
-            <div className="w-full lg:flex-1 aspect-16/10 bg-tan/30 shadow-md" />
+            <div className="w-full lg:flex-1 aspect-16/10 photo-frame" />
             <div className="lg:flex-1">
               <h2 className="section-headline text-dark mb-4">
                 Klubbmästerskap
@@ -165,7 +165,7 @@ function RouteComponent() {
             <img
               alt="Riddare till häst med fanor"
               src="/web/deonda.jpg"
-              className="photo-contrast w-full min-w-0 lg:flex-1 aspect-16/10 object-cover shadow-md"
+              className="photo-contrast w-full min-w-0 lg:flex-1 aspect-16/10 object-cover shadow-md photo-frame"
             />
           </div>
         </div>
@@ -181,14 +181,14 @@ function RouteComponent() {
       {/* Bröllop */}
       <div
         id="brollop"
-        className="event-anchor paper bg-parchment flex flex-col items-center"
+        className="event-anchor paper bg-parchment flex flex-col items-center pt-3 pb-3"
       >
         <div className="page-content w-full">
           <div className="flex flex-col lg:flex-row items-center gap-12">
             <img
               alt="Riddare till häst i blått och gult"
               src="/web/degoda.jpg"
-              className="photo-contrast w-full min-w-0 lg:flex-1 aspect-16/10 object-cover object-[center_25%] shadow-md"
+              className="photo-contrast w-full min-w-0 lg:flex-1 aspect-16/10 object-cover object-[center_25%] shadow-md photo-frame"
             />
             <div className="lg:flex-1 sketch-bg sketch-crown">
               <h2 className="section-headline text-dark mb-4">Bröllop</h2>
@@ -235,9 +235,9 @@ function RouteComponent() {
               </Button>
             </div>
             <img
-              alt="Två riddare i strid till fots"
-              src="/Riddarkamp1.jpg"
-              className="w-full min-w-0 lg:flex-1 aspect-16/10 object-cover object-[center_12%] shadow-md"
+              alt="Riddare Ormvråk höjer en bägare inför publiken"
+              src="/web/ormvråk-vin.jpg"
+              className="w-full min-w-0 lg:flex-1 aspect-16/10 object-cover shadow-md photo-frame"
             />
           </div>
         </div>
