@@ -26,6 +26,16 @@ const GALLERY: GalleryPhoto[] = [
     alt: "Glad riddare till häst med svärd",
   },
   { src: "/web/Svard-384x216-2.jpg", alt: "Riddare i rött till häst på rännarbanan" },
+  { src: "/web/wiks-slott.jpg", alt: "Föreningen samlad framför Wiks slott" },
+  { src: "/web/knights-intag.jpg", alt: "Riddare rider in med fanor" },
+  { src: "/web/riddarkamp1.jpg", alt: "Svärdskamp till fots, med fallna kämpar på marken" },
+  { src: "/web/degoda.jpg", alt: "Riddare till häst i blått och gult under fanorna" },
+  { src: "/web/knighthorse.jpg", alt: "Häst med medeltida huvudskydd i metall" },
+  { src: "/web/uppstallning.jpg", alt: "Föreningens kämpar uppställda under träden" },
+  { src: "/web/deonda.jpg", alt: "Riddare till häst under röda fanor" },
+  { src: "/web/riddarkamp2.jpg", alt: "Två kämpar i närkamp med svärd framför tälten" },
+  { src: "/web/manmotman.jpg", alt: "Två riddare rider mot varandra på rännarbanan" },
+  { src: "/web/fanor.jpg", alt: "Lansar och fanor vid tornerspelsbanan" },
 ];
 
 /** Vanliga frågor: answers taken from what the site already says */
@@ -83,7 +93,7 @@ function RouteComponent() {
       <div className="relative bg-parchment paper after-header z-0 flex flex-col items-center">
         <div className="history-box about-section before-divider">
           <div className="flex flex-col lg:flex-row items-stretch gap-6 w-full">
-            <div className="history-text text-center lg:text-left lg:flex-1">
+            <div className="history-text history-text-emblem text-center lg:text-left lg:flex-1">
               <h2 className="section-headline text-dark mb-4">Om föreningen</h2>
               <p className="text-text-body leading-relaxed mb-4">
                 Riddarna af Bardhe är en ideell förening under ständig
@@ -307,7 +317,7 @@ function RouteComponent() {
 
       {/* Vanliga frågor */}
       <div className="bg-parchment paper flex flex-col items-center">
-        <div className="page-content w-full">
+        <div className="page-content w-full faq-sketch">
           <h2 className="section-headline text-dark mb-8 text-center">
             Vanliga frågor
           </h2>

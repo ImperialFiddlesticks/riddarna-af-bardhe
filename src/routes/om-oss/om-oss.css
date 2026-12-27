@@ -31,7 +31,8 @@
   --old-sketch: url("/shield-transparent.png");
   --old-sketch-size: 300px;
 }
-/* No shield behind the text: on Evenemang it sits below the text instead */
+/* No shield behind the text (Evenemang: it sits below the text instead;
+   Föreningen: it sits behind Vanliga frågor instead) */
 .history-text-emblem::before {
   display: none;
 }

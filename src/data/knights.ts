@@ -31,11 +31,12 @@ export const KNIGHTS: Knight[] = [
     favoriteWeapon: "Svärd",
     gallery: [
       { src: "/web/ahl-glad.jpg", alt: "Storman Åhl sträcker upp armarna till häst" },
-      { src: "/web/bjornklo-ahl.jpg", alt: "Storman Björnklo och Storman Åhl i svärdskamp på tornerspelsbanan" },
+      { src: "/web/bjornklo-ahl.jpg", alt: "Storman Björnklo i rött och grönt skyddar sig med skölden mot Storman Åhl i svart" },
       { src: "/web/ahl2.jpg", alt: "Storman Åhl i svart rider under sin fana med ålen" },
       { src: "/web/ahl3.jpg", alt: "Storman Åhl till häst med lans och ålskölden" },
       { src: "/web/fight2.jpg", alt: "Storman Åhl och Oxen af Winagarn i svärdskamp" },
       { src: "/web/fight3.jpg", alt: "Storman Åhl och Oxen af Winagarn möts i svärdskamp framför publiken" },
+      { src: "/web/bjornklo2.jpg", alt: "Storman Björnklo i rött och grönt i svärdskamp med Storman Åhl i svart" },
     ],
   },
   {
@@ -48,7 +49,9 @@ export const KNIGHTS: Knight[] = [
     favoriteWeapon: "...",
     description: "...",
     gallery: [
-      { src: "/web/bjornklo-ahl.jpg", alt: "Storman Björnklo och Storman Åhl i svärdskamp på tornerspelsbanan" },
+      { src: "/web/bjornklo-ahl.jpg", alt: "Storman Björnklo i rött och grönt skyddar sig med skölden mot Storman Åhl i svart" },
+      { src: "/web/ormvrak-bjornklo.jpg", alt: "Storman Björnklo i rött och grönt i svärdskamp med Riddare Ormvråk" },
+      { src: "/web/bjornklo2.jpg", alt: "Storman Björnklo i rött och grönt i svärdskamp med Storman Åhl i svart" },
     ],
   },
   {
@@ -106,6 +109,9 @@ export const KNIGHTS: Knight[] = [
       { src: "/web/lejonet3.jpg", alt: "Lejonet från Norden rider an med fälld lans" },
       { src: "/web/lejonet4.jpg", alt: "Lejonet från Norden i hjälm galopperar mot publiken" },
       { src: "/web/lejonet-fana.jpg", alt: "Lejonet från Norden till häst med fana på tornerspelsbanan" },
+      { src: "/web/lejonet-skold.jpg", alt: "Lejonet från Norden i hjälm med skölden med guldlejonet" },
+      { src: "/web/lejonet6.jpg", alt: "Lejonet från Norden rider längs barriären med lans" },
+      { src: "/web/lejonet7.jpg", alt: "Lejonet från Norden till häst, hästen klädd i blått och guld" },
     ],
   },
   {
@@ -132,6 +138,8 @@ export const KNIGHTS: Knight[] = [
       { src: "/web/fight7.jpg", alt: "Riddare Ormvråk och Vikingen Rhodrik i svärdskamp framför publiken" },
       { src: "/web/fight8.jpg", alt: "Riddare Ormvråk och Vikingen Rhodrik i närkamp med svärd" },
       { src: "/web/fight9.jpg", alt: "Vikingen Rhodrik pressar ner Riddare Ormvråk på knä" },
+      { src: "/web/ormvrak5.jpg", alt: "Riddare Ormvråk med svärd vid barriären" },
+      { src: "/web/ormvrak-bjornklo.jpg", alt: "Storman Björnklo i rött och grönt i svärdskamp med Riddare Ormvråk" },
     ],
   },
   {
@@ -168,6 +176,7 @@ export const KNIGHTS: Knight[] = [
       { src: "/web/Svard-384x216-2.jpg", alt: "Riddare Wilhelm Malte rider med svärd på tornerspelsbanan" },
       { src: "/web/malte-hjalm.jpg", alt: "Riddare Wilhelm Maltes hjälm med gult och rött hjälmtäcke" },
       { src: "/web/malte3.jpg", alt: "Riddare Wilhelm Malte i rött och gult till häst under röda fanor" },
+      { src: "/web/malte4.jpg", alt: "Riddare Wilhelm Malte i hjälm med plym rider med lans" },
     ],
   },
   {
@@ -273,6 +282,7 @@ export const KNIGHTS: Knight[] = [
     gallery: [
       { src: "/web/gryningsspjut2.jpg", alt: "Riddare Gryningsspjut till häst med sköld" },
       { src: "/web/gryningsspjut3.jpg", alt: "Riddare Gryningsspjuts hjälm med plym" },
+      { src: "/web/gryningsspjut4.jpg", alt: "Riddare Gryningsspjut till häst med höjt svärd" },
     ],
   },
   {
@@ -287,6 +297,7 @@ export const KNIGHTS: Knight[] = [
       { src: "/web/eldpilen3.jpg", alt: "Riddare Eldpil i tunnhjälm galopperar med fälld lans" },
       { src: "/web/degoda3.jpg", alt: "Riddare Eldpil och Lejonet från Norden till häst med gröna fanor" },
       { src: "/web/degoda4.jpg", alt: "Riddare Eldpil och Lejonet från Norden rider sida vid sida" },
+      { src: "/web/eldpil-portratt.jpg", alt: "Riddare Eldpil i ringbrynja och grön vapenrock med lans" },
     ],
   },
   {
@@ -299,6 +310,7 @@ export const KNIGHTS: Knight[] = [
       { src: "/web/stormgrip.jpg", alt: "Riddare Stormgrip rider förbi publiken, hästen klädd i grönt med en vit grip" },
       { src: "/web/stormgrip3.jpg", alt: "Riddare Stormgrip höjer yxan till häst" },
       { src: "/web/stormgrip4.jpg", alt: "Riddare Stormgrip i ringbrynja sträcker ut armen till häst" },
+      { src: "/web/stormgrip5.jpg", alt: "Riddare Stormgrip rider med lansen mot ringen" },
     ],
   },
   {

@@ -110,7 +110,7 @@ Guard rails (from the Impeccable anti-slop rules, github.com/pbakaus/impeccable)
   - _Result:_ Done 2026-12-26: all ✦ removed (knight cards, horse cards, instructor specialties; knight names enlarged to text-xl); phone menu button is a hamburger icon (lucide Menu, aria-label "Meny") instead of "Meny ▾"; blog back links use a lucide ArrowLeft instead of ←; the ⚔️ emoji on calendar event days is a lucide Swords icon.
 - [x] **8g. Silver gradient text in the menu bar.** The "Riddarna af Bardhe" wordmark uses gradient text, which Impeccable flags. It's a deliberate silver logo effect, so either keep it as a conscious exception or replace it with an image of the logo text. *Kept: the silver gradient feels knightly.*
   - _Result:_ Kept as a deliberate exception: it's the logo effect. Also used on the footer wordmark (`.silver-text`).
-- [ ] **8h. Body font.** Body text falls back to the browser's default `system-ui` font (from the Vite template in `index.css`). Choose a real body font that suits Cinzel and Cormorant SC, e.g. Libre Baskerville (already used once) or EB Garamond.
+- [x] **8h. Body font.** Body text falls back to the browser's default `system-ui` font (from the Vite template in `index.css`). Choose a real body font that suits Cinzel and Cormorant SC, e.g. Libre Baskerville (already used once) or EB Garamond. *Done: Libre Baskerville (400, 700, italic) at 14px with line-height 1.7, compared against EB Garamond on Om oss and a knight page.*
   - _Result:_
 - [ ] **8i. Write DESIGN.md.** Record the palette (blue/silver/black, parchment), fonts, torn dividers and shield shape. Impeccable flags beige backgrounds as an AI default, but here parchment is a deliberate choice; writing it down makes that explicit, and lets the detector check colours and fonts against it.
   - _Result:_
@@ -141,9 +141,9 @@ Translate its gold to silver; use at most one or two ornamental elements per pag
 
 ## 11. Fix up
 
-- [ ] **11a. Calendar styling.** The Kalender page (`src/routes/kalender/`). Known so far: `kalender.css` hard-codes the lighter blue `#1e325f` in four places, which now differs from the dark blue menu bar and footer; the event cards use the old rounded, bordered look.
+- [x] **11a. Calendar styling.** The Kalender page (`src/routes/kalender/`). Known so far: `kalender.css` hard-codes the lighter blue `#1e325f` in four places, which now differs from the dark blue menu bar and footer; the event cards use the old rounded, bordered look.
   - Goal: make the whole calendar fit the overall theme (palette, fonts, buttons, torn-paper feel), not just fix colours.
-  - _Result:_
+  - _Result:_ Calendar and event card in square tan three-line frames on light parchment. Month and weekdays in Cinzel, day numbers in the body font. Fletched arrows change the month. Event days are tinted with a small swords mark, and the selected day is dark navy. The event card matches the site, and the page opens on the next upcoming event instead of today.
 - [ ] **11b. "Hitta hit" section(s).** The bottom section of Om oss (address, map button, Föreningen button, Samarbetspartners). Known so far: the lone "Föreningen" button sits between the two blocks without a heading or context, and the section now runs straight into the footer in the same dark blue.
   - Goal: it looks bland; try a new layout, perhaps with a map of Apalle gård (e.g. an embedded map next to the address, or a styled static map image that links to Google Maps).
   - _Result:_ Partly 2026-12-26: section switched from blue to dark parchment (divider 6, navy buttons, lion tinted brown) so no blue section sits on the footer. Layout still to do.

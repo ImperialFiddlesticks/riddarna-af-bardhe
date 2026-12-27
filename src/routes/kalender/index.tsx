@@ -5,14 +5,15 @@ import "react-calendar/dist/Calendar.css";
 import { useMemo, useState } from "react";
 import { Swords } from "lucide-react";
 import {
-  Card,
-  CardHeader,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
-import { EVENTS, type ISODateString, type EventItem } from "@/data/events";
+  EVENTS,
+  formatEventDate,
+  getNextEvent,
+  type ISODateString,
+  type EventItem,
+} from "@/data/events";
 import { EventImage } from "@/components/EventImage";
 import { PageHero } from "@/components/PageHero";
+import { FletchedArrow } from "@/components/icons/FletchedArrow";
 
 export const Route = createFileRoute("/kalender/")({
   component: RouteComponent,
@@ -30,7 +31,12 @@ function parseISO(s: ISODateString): Date {
 }
 
 function RouteComponent() {
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  // Open on the next upcoming event, so the page doesn't start on an empty
+  // day; today if nothing is planned
+  const [selectedDate, setSelectedDate] = useState<Date>(() => {
+    const next = getNextEvent();
+    return next ? parseISO(next.start) : new Date();
+  });
 
   const eventsByDay = useMemo(() => {
     const map = new Map<ISODateString, EventItem[]>();
@@ -49,25 +55,49 @@ function RouteComponent() {
 
   const selectedKey = toISO(selectedDate);
   const selectedEvents = eventsByDay.get(selectedKey) ?? [];
+  const event = selectedEvents[0];
+
+  // Header row of the event card, like the calendar's month row
+  const dateHeading = (
+    <h2 className="calendar-details-date">
+      {selectedDate.toLocaleDateString("sv-SE", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      })}
+    </h2>
+  );
 
   return (
     <div className="main-container">
       <PageHero title="Kalender" />
       <div className="relative bg-parchment paper after-header z-0 flex flex-col items-center">
-        <div className="px-10 py-10 w-full max-w-[500px] flex flex-col items-center text-dark text-center mb-14 mt-13">
-          <h2 className="section-headline mb-2">Upplev Medeltiden med oss!</h2>
-          <p className="leading-relaxed">
+        <div className="calendar-intro">
+          <h2 className="section-headline">Upplev Medeltiden med oss!</h2>
+          <p>
             Följ med oss in i medeltiden! Här hittar du alla kommande
             tornerspel, uppvisningar och föreningsaktiviteter – välj ett datum i
             kalendern för att se vad som är på gång.
           </p>
         </div>
-        <div className="w-full flex flex-col lg:flex-row gap-8 items-center lg:items-start justify-center page-content pb-10">
+        <div className="calendar-layout page-content">
           {/* Calendar column */}
-          <div className="calendar calendar-theme w-full max-w-[420px]">
+          <div className="calendar-theme">
             <Calendar
               locale="sv-SE"
               value={selectedDate}
+              prev2Label={null}
+              next2Label={null}
+              prevLabel={
+                <FletchedArrow
+                  className="calendar-arrow calendar-arrow-back"
+                  size={26}
+                />
+              }
+              nextLabel={<FletchedArrow className="calendar-arrow" size={26} />}
+              prevAriaLabel="Föregående månad"
+              nextAriaLabel="Nästa månad"
               onChange={(value: Value) => {
                 if (value instanceof Date) setSelectedDate(value);
                 else if (Array.isArray(value) && value[0] instanceof Date)
@@ -80,65 +110,51 @@ function RouteComponent() {
               tileContent={({ date, view }) => {
                 if (view !== "month") return null;
                 return eventsByDay.has(toISO(date)) ? (
-                  <Swords className="mx-auto size-4" aria-label="Evenemang" />
+                  <Swords className="calendar-event-mark" aria-label="Evenemang" />
                 ) : null;
               }}
             />
           </div>
 
           {/* Event info column */}
-          <div className="w-full max-w-[420px]">
-            <h2 className="mb-3 text-xl font-semibold font-['Cormorant_SC'] text-dark">
-              Evenemang den{" "}
-              {selectedDate.toLocaleDateString("sv-SE", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
-            </h2>
-
-            {selectedEvents.length === 0 ? (
-              <Card className="bg-parchment-light text-dark shadow-lg border-2 border-navy/35">
-                <CardHeader>
-                  <h3 className="leading-none font-semibold text-lg font-['Cormorant_SC']">
-                    Inga evenemang
-                  </h3>
-                  <CardDescription className="text-dark/80">
-                    Det finns inga planerade evenemang för detta datum.
-                  </CardDescription>
-                </CardHeader>
-              </Card>
+          <div className="calendar-details">
+            {event ? (
+              <article className="calendar-event">
+                {dateHeading}
+                <EventImage event={event} tone="light" />
+                <h3 className="calendar-event-title">{event.title}</h3>
+                <p className="calendar-event-when">
+                  {formatEventDate(event)}
+                  {event.location && <> · {event.location}</>}
+                </p>
+                {event.description && (
+                  <p className="calendar-event-text">{event.description}</p>
+                )}
+                {event.url && (
+                  <a
+                    href={event.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="calendar-event-link"
+                  >
+                    Läs mer om evenemanget
+                    <FletchedArrow className="calendar-arrow" size={26} />
+                  </a>
+                )}
+              </article>
             ) : (
-              <Card className="bg-parchment-light text-dark shadow-lg border-2 border-navy/35">
-                <div className="px-6">
-                  <EventImage event={selectedEvents[0]} tone="light" />
-                </div>
-                <CardHeader>
-                  <h3 className="leading-none font-semibold text-lg font-['Cormorant_SC']">
-                    {selectedEvents[0].title}
-                  </h3>
-                  {selectedEvents[0].location && (
-                    <CardDescription className="text-dark/80">
-                      Plats: {selectedEvents[0].location}
-                    </CardDescription>
-                  )}
-                </CardHeader>
-                <CardContent className="leading-relaxed">
-                  {selectedEvents[0].description && (
-                    <p>{selectedEvents[0].description}</p>
-                  )}
-                  {selectedEvents[0].url && (
-                    <a
-                      href={selectedEvents[0].url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block mt-3 underline underline-offset-4"
-                    >
-                      Läs mer om evenemanget
-                    </a>
-                  )}
-                </CardContent>
-              </Card>
+              <div className="calendar-event calendar-event-empty">
+                {dateHeading}
+                <div
+                  className="event-image event-image-placeholder event-image-placeholder-light"
+                  aria-hidden="true"
+                />
+                <h3 className="calendar-event-title">Inga evenemang</h3>
+                <p className="calendar-event-text">
+                  Det finns inga planerade evenemang den här dagen. Dagar med
+                  evenemang är markerade med svärd i kalendern.
+                </p>
+              </div>
             )}
           </div>
         </div>

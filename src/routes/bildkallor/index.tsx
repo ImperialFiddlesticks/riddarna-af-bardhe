@@ -41,7 +41,7 @@ const CREDITS: { what: string; text: string; href?: string }[] = [
     text: "Foto: Agnes Hjelm",
   },
   {
-    what: "Porträttet av Lejonet från Norden och foto av Riddare Stormgrip i galleriet",
+    what: "Porträttet av Lejonet från Norden, foto av Riddare Stormgrip i galleriet och två foton i Föreningens galleri",
     text: "Foto: Raimo Nurmi",
   },
 ];

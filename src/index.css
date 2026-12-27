@@ -7,7 +7,10 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  /* Body font (DESIGN-IDEAS 8h): Libre Baskerville, a sturdy book serif that
+     reads well on the parchment and suits Cinzel / Cormorant SC. It runs
+     large, so body text is set a little smaller (see body below). */
+  font-family: "Libre Baskerville", Georgia, serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -1078,6 +1081,23 @@ div.photo-frame {
   border-top: 1px solid rgba(207, 212, 218, 0.22);
   box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.35);
 }
+
+/* Velvet texture on the menu bar and footer, the same layer as
+   .paper.velvet sections. Not the .paper class itself: it sets
+   position: relative, which would undo the sticky menu bar. Both elements
+   have a z-index, so the -1 layer stays inside them. */
+.site-header::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/textures/velvet.jpg");
+  background-size: 600px 600px;
+  mix-blend-mode: soft-light;
+  opacity: 0.2;
+}
 .footer-inner {
   max-width: 64rem;
   margin-inline: auto;
@@ -1256,6 +1276,10 @@ div.photo-frame {
   }
   body {
     @apply bg-background text-foreground;
+    /* Libre Baskerville is wide and tall, so 14px reads like a larger size
+       in other fonts; a little more leading keeps paragraphs open */
+    font-size: 0.875rem;
+    line-height: 1.7;
   }
   /* Even line breaks: no lone word on a heading's last line, and no single
      word left alone at the end of a paragraph. Browsers without support

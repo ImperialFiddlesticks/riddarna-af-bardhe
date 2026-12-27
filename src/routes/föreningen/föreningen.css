@@ -9,3 +9,19 @@
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
+
+/* Vanliga frågor: the old shield sketch, faded like the other early
+   sketches (see .history-text::before in om-oss.css) */
+.faq-sketch {
+  position: relative;
+  isolation: isolate;
+}
+.faq-sketch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/shield-transparent.png") no-repeat center / 340px;
+  opacity: 0.4;
+}

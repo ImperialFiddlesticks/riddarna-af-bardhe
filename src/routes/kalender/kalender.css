@@ -1,115 +1,272 @@
+/* Kalender (/kalender). The calendar (react-calendar) and the event card
+   use the site's look: square frames with the three tan lines (like
+   .photo-frame), Cinzel for labels, the body font for the day numbers and
+   the dark navy (--color-chrome) for the selected day. */
 
+/* Intro above the calendar: wide enough for the headline on one line, with
+   the text a step larger than body text (16px) and spread wide */
+.calendar-intro {
+  width: 100%;
+  max-width: 840px;
+  padding: 4.5rem var(--page-padding-x) 3.5rem;
+  text-align: center;
+  color: var(--color-dark);
+}
+.calendar-intro .section-headline {
+  margin-bottom: 1rem;
+}
+.calendar-intro p {
+  max-width: 46em;
+  margin-inline: auto;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text-body);
+}
 
+@media (max-width: 639px) {
+  .calendar-intro {
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* Calendar and event card: stacked on small screens; side by side from
+   1024px, the same width and stretched to the same height */
+.calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 460px);
+  justify-content: center;
+  gap: 2.5rem;
+  width: 100%;
+  padding-bottom: 6rem;
+}
+@media (min-width: 1024px) {
+  .calendar-layout {
+    grid-template-columns: repeat(2, minmax(0, 460px));
+    gap: 3rem;
+  }
+  .calendar-theme .react-calendar,
+  .calendar-details,
+  .calendar-event {
+    height: 100%;
+  }
+  /* The picture takes whatever height is left, so the card ends where the
+     calendar does */
+  .calendar-event .event-image {
+    flex: 1 1 0;
+    min-height: 140px;
+    aspect-ratio: auto;
+  }
+}
+
+/* Frame shared by the calendar and the event card */
+.calendar-theme .react-calendar,
+.calendar-event {
+  --frame: 160 128 90;
+  background-color: var(--color-parchment-light);
+  border: 1px solid rgb(var(--frame) / 0.55);
+  outline: 1px solid rgb(var(--frame) / 0.9);
+  outline-offset: 4px;
+  box-shadow: inset 0 0 0 4px var(--color-parchment-light),
+    inset 0 0 0 5px rgb(var(--frame) / 0.35);
+}
 
 .calendar-theme .react-calendar {
   width: 100%;
-  max-width: 420px; 
-  background:  #f7ecd8; 
-  border: 2px solid rgba(30, 50, 95, 0.35);
-  border-radius: 14px;
-  padding: 12px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
-  color: #242424;
-
+  padding: 1rem 1.25rem 1rem;
+  font-family: inherit;
+  color: var(--color-dark);
+  line-height: 1.2;
+}
+.calendar-theme .react-calendar button {
+  font-family: inherit;
 }
 
-
+/* Month and arrows */
 .calendar-theme .react-calendar__navigation {
   display: flex;
-  gap: 6px;
-  margin-bottom: 10px;
+  align-items: center;
+  height: auto;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgb(160 128 90 / 0.45);
 }
-
 .calendar-theme .react-calendar__navigation button {
-  background: #1e325f;
-  color: #cfd4da;
-  border: none;
-  border-radius: 10px;
-  padding: 8px 10px;
-  font-family: "Cinzel", serif;
+  min-width: 44px;
+  height: 40px;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  color: var(--color-dark);
   cursor: pointer;
-  transition: transform 0.15s ease, filter 0.15s ease;
 }
-
-.calendar-theme .react-calendar__navigation button:hover {
-  transform: scale(1.03);
-  filter: brightness(1.08);
-}
-
-.calendar-theme .react-calendar__navigation button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Weekday headings (Mon, Tue...) */
-.calendar-theme .react-calendar__month-view__weekdays {
-  text-transform: uppercase;
-  font-size: 0.75rem;
+.calendar-theme .react-calendar__navigation__label {
+  font-family: "Cinzel", serif !important;
+  font-size: 1rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
-  color: rgba(36, 36, 36, 0.75);
-  margin-bottom: 6px;
+  text-transform: capitalize;
+}
+.calendar-theme .react-calendar__navigation button:enabled:hover,
+.calendar-theme .react-calendar__navigation button:enabled:focus {
+  background: rgb(160 128 90 / 0.15);
+}
+.calendar-theme .react-calendar__navigation button:disabled {
+  background: none;
+  opacity: 0.4;
+  cursor: default;
+}
+.calendar-arrow {
+  display: block;
+  margin: 0 auto;
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.calendar-arrow-back {
+  scale: -1 1;
+}
+.react-calendar__navigation__next-button:hover .calendar-arrow,
+.calendar-event-link:hover .calendar-arrow {
+  translate: 3px 0;
+}
+.react-calendar__navigation__prev-button:hover .calendar-arrow-back {
+  translate: -3px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .calendar-arrow {
+    transition: none;
+  }
 }
 
+/* Weekday headings */
+.calendar-theme .react-calendar__month-view__weekdays {
+  font-family: "Cinzel", serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(110 82 54);
+  margin-bottom: 0.25rem;
+}
 .calendar-theme .react-calendar__month-view__weekdays__weekday abbr {
   text-decoration: none;
 }
 
-/* Calendar tiles (days) */
+/* Days */
 .calendar-theme .react-calendar__tile {
-  border-radius: 10px;
-  padding: 10px 6px;
-  transition: background 0.15s ease, transform 0.1s ease;
-  height: 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  height: 56px;
+  padding: 10px 4px 4px;
+  border-radius: 2px;
+  font-size: 1rem;
+  color: var(--color-dark);
+  transition: background-color 0.15s ease;
 }
-
-/* Hover day */
-.calendar-theme .react-calendar__tile:enabled:hover {
-  background: rgba(30, 50, 95, 0.12);
-  transform: translateY(-1px);
+/* Weekends: keep react-calendar's red, a deeper medieval red */
+.calendar-theme .react-calendar__month-view__days__day--weekend {
+  color: #8f2a22;
 }
-
-/* Today */
+.calendar-theme .react-calendar__month-view__days__day--neighboringMonth {
+  color: var(--color-dark);
+  opacity: 0.35;
+}
+.calendar-theme .react-calendar__tile:enabled:hover,
+.calendar-theme .react-calendar__tile:enabled:focus {
+  background: rgb(160 128 90 / 0.18);
+}
+/* Today: a thin tan ring */
 .calendar-theme .react-calendar__tile--now {
-  background: rgba(80, 80, 80, 0.12);
+  background: none;
+  box-shadow: inset 0 0 0 1px rgb(160 128 90 / 0.9);
   font-weight: 700;
 }
-
-/* Selected day */
-.calendar-theme .react-calendar__tile--active {
-  background: #1e325f;
-  color: #ffffff;
-}
-
-/* Keep selected day on hover consistent */
-.calendar-theme .react-calendar__tile--active:enabled:hover {
-  background: #1e325f;
-  filter: brightness(1.08);
-}
-
-/* Days from neighboring months */
-.calendar-theme .react-calendar__month-view__days__day--neighboringMonth {
-  opacity: 0.45;
-}
-
-
-.calendar-theme .react-calendar__tile > div[aria-label="Event day"] {
-  margin-top: 6px;
-  opacity: 0.95;
-}
-
-/* Days that have events */
+/* Days with events: tinted, with a small brown swords mark */
 .calendar-theme .react-calendar__tile.has-event {
-  background: rgba(30, 50, 95, 0.25);
-  font-weight: 600;
+  background: rgb(160 128 90 / 0.22);
+  font-weight: 700;
 }
-
-/* Hover stays nice */
 .calendar-theme .react-calendar__tile.has-event:enabled:hover {
-  background: rgba(30, 50, 95, 0.35);
+  background: rgb(160 128 90 / 0.34);
+}
+.calendar-event-mark {
+  width: 14px;
+  height: 14px;
+  color: rgb(110 82 54);
+}
+/* Selected day: dark navy with silver text */
+.calendar-theme .react-calendar__tile.react-calendar__tile--active,
+.calendar-theme .react-calendar__tile.react-calendar__tile--active:enabled:hover,
+.calendar-theme .react-calendar__tile.react-calendar__tile--active:enabled:focus {
+  background: var(--color-chrome);
+  color: #e6e9ed;
+}
+.calendar-theme .react-calendar__tile--active .calendar-event-mark {
+  color: var(--color-text-muted);
 }
 
-/* Selected + event day */
-.calendar-theme .react-calendar__tile--active.has-event {
-  background: #1e325f;
-  color: #ffffff;
+/* Event card. The date is its header row, matching the calendar's month row */
+.calendar-details-date {
+  padding-top: 0.6rem;
+  line-height: 1.6;
+  text-align: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgb(160 128 90 / 0.45);
+  font-family: "Cinzel", serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-dark);
+}
+.calendar-details-date::first-letter {
+  text-transform: uppercase;
+}
+.calendar-event {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem 1.25rem;
+}
+.calendar-event .event-image {
+  margin-block: 0.25rem 1.1rem;
+}
+.calendar-event-title {
+  font-family: "Cinzel", serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-dark);
+}
+.calendar-event-when {
+  margin-top: 0.35rem;
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: rgb(110 82 54);
+}
+.calendar-event-text {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  color: var(--color-text-body);
+  line-height: 1.7;
+}
+.calendar-event-empty .calendar-event-text {
+  margin-top: 0.5rem;
+}
+.calendar-event-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  margin-top: 1rem;
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-dark);
+}
+.calendar-event-link:hover {
+  color: rgb(110 82 54);
 }
