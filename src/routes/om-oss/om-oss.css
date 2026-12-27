@@ -10,7 +10,7 @@
 }
 
 .history-box {
-  color: #505050;
+  color: var(--color-text-body);
   display: flex;
   align-items: center;
 
@@ -28,10 +28,89 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background-image: url("/shield-transparent.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 300px;
+  --old-sketch: url("/shield-transparent.png");
+  --old-sketch-size: 300px;
+}
+/* No shield behind the text: on Evenemang it sits below the text instead */
+.history-text-emblem::before {
+  display: none;
+}
+/* The shield's lines used as a mask, filled with the same brown and
+   look as the helmet sketch at the bottom of Hem (helmet-brown.png) */
+.history-emblem {
+  display: block;
+  width: 240px;
+  max-width: 70%;
+  aspect-ratio: 891 / 781;
+  margin: 0.75rem auto 0;
+  background-color: rgb(110 82 54);
+  mask: url("/shield-transparent.png") center / contain no-repeat;
+  /* Higher than the helmet's 45%: the shield's lines are thinner and partly
+     transparent, so this matches it by eye */
+  opacity: 0.75;
+}
+/* Sketches set below a photo or text at full strength (Evenemang), instead
+   of faintly behind the text. Same strength as the helmet on Hem. */
+.section-emblem {
+  display: block;
+  height: auto;
+  margin: 2rem auto 0;
+  opacity: 0.45;
+}
+/* Leaf flourish cut from heraldic-symbols-set-black-doodle-sketch.png,
+   silver for the navy Tornerspel section */
+.flourish-pair {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  opacity: 0.4;
+}
+.flourish-pair img {
+  width: min(160px, 42%);
+  height: auto;
+}
+/* The right one mirrored, so the tails meet in the middle and the leafy
+   ends sit on the outside */
+.flourish-pair img:last-child {
+  scale: -1 1;
+}
+/* Tilted with the point down to the left, pulled up and to the right so
+   the hilt sits in the free space beside the button and the blade runs
+   down below it. Only side by side; on phones it sits under the button. */
+.emblem-sword {
+  width: min(380px, 90%);
+  rotate: -20deg;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+}
+@media (min-width: 1024px) {
+  .emblem-sword {
+    margin-top: -3.5rem;
+    translate: 70px 0;
+  }
+}
+/* Bröllop: a small crown centred above the heading, like a crest. Same
+   brown and strength as the helmet on Hem. */
+.title-crest {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.emblem-crown {
+  width: 90px;
+  height: auto;
+  margin-bottom: 0.5rem;
+  opacity: 0.45;
+}
+/* Side by side, the shield ends the text column. The divider image starts
+   with a band of plain parchment above the tear; trim part of it so the
+   gap below the shield is smaller. */
+@media (min-width: 1024px) {
+  .section-divider.trim-top {
+    aspect-ratio: 1536 / 170;
+    object-fit: cover;
+    object-position: bottom;
+  }
 }
 .history-image {
   align-self: center;
@@ -96,10 +175,28 @@
   align-items: center;
 }
 .horse-box {
-  background-image: url("/knighttransparent2.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 350px;
+  --old-sketch: url("/knighttransparent2.png");
+  --old-sketch-size: 350px;
+}
+/* The first sketches (shield and knight) are drawn darker than the ones in
+   public/sketches/; show them on a faded layer behind the text so they
+   don't get in the way of reading. */
+.history-text,
+.horse-box,
+.info-box {
+  position: relative;
+  isolation: isolate;
+}
+.history-text::before,
+.horse-box::before,
+.info-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--old-sketch) no-repeat center / var(--old-sketch-size);
+  opacity: 0.4;
 }
 .instructor-box {
   padding-bottom: 100px;

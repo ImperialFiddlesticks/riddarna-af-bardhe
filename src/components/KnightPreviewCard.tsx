@@ -1,4 +1,4 @@
-import { Card, CardContent, CardTitle, CardHeader } from "./ui/card";
+import { Card, CardContent, CardHeader } from "./ui/card";
 import type { Knight } from "@/data/knights";
 import { Link } from "@tanstack/react-router";
 
@@ -18,9 +18,9 @@ export function KnightPreviewCard({ knight }: { readonly knight: Knight }) {
             className="knight-arch-frame w-full rounded-t-full max-w-50 sm:max-w-60 lg:max-w-none aspect-4/5 mx-auto object-cover"
           />
           <CardHeader className="px-0">
-            <CardTitle className="text-xl leading-tight font-['Cormorant_SC'] text-text-muted text-center mt-6">
+            <h3 className="leading-none font-semibold text-xl leading-tight font-['Cormorant_SC'] text-text-muted text-center mt-6">
               {knight.title}
-            </CardTitle>
+            </h3>
           </CardHeader>
         </CardContent>
       </Card>

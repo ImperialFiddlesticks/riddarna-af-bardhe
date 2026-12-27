@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Menu } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { NavButton } from "./NavButton";
 import { Button } from "./Button";
@@ -24,7 +25,7 @@ export function Header() {
         <Link
           to="/"
           aria-label="Riddarna af Bardhe, till startsidan"
-          className="flex items-center gap-2 md:gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cfcfcf]"
+          className="flex items-center gap-2 md:gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cfd4da]"
         >
           <img
             alt=""
@@ -69,7 +70,7 @@ export function Header() {
             className="
               rounded-lg
               px-3 py-2
-              text-[#cfcfcf]
+              text-[#cfd4da]
               font-['Cormorant_SC']
               text-lg
               hover:brightness-110
@@ -78,8 +79,9 @@ export function Header() {
             "
             aria-haspopup="menu"
             aria-expanded={open}
+            aria-label="Meny"
           >
-            Meny ▾
+            <Menu className="size-7" aria-hidden="true" />
           </button>
 
           {open && (

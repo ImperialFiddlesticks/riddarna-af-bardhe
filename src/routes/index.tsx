@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { PageHero } from "@/components/PageHero";
 import { Button } from "@/components/Button";
 import { formatEventDate, getNextEvent } from "@/data/events";
@@ -82,9 +82,9 @@ function RouteComponent() {
               />
               <div className="text-center lg:text-left">
                 <CardHeader className="p-0">
-                  <CardTitle className="section-headline mb-2 text-dark">
+                  <h2 className="leading-none font-semibold section-headline mb-2 text-dark">
                     Föreningen
-                  </CardTitle>
+                  </h2>
                 </CardHeader>
                 <p className="text-text-body">
                   Riddarna af Bardhe är en ideell förening i Bålsta som håller
@@ -101,9 +101,9 @@ function RouteComponent() {
             <CardContent className="p-0 flex flex-col lg:flex-row items-center gap-6">
               <div className="text-center lg:text-left">
                 <CardHeader className="p-0">
-                  <CardTitle className="section-headline mb-2 text-dark">
+                  <h2 className="leading-none font-semibold section-headline mb-2 text-dark">
                     Tornerspel
-                  </CardTitle>
+                  </h2>
                 </CardHeader>
                 <p className="text-text-body">
                   För en medeltida riddare var tornerspelen en av de viktigaste

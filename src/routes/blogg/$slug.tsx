@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { ArrowLeft } from "lucide-react";
 import { fetchPostBySlug, fetchMedia } from "@/api/wordpress";
 import type { WPPost, WPMedia } from "@/api/wordpress";
 import { PageHero } from "@/components/PageHero";
@@ -86,7 +87,8 @@ function RouteComponent() {
                       to="/blogg"
                       className="text-lg font-['Cormorant_SC'] text-navy hover:text-gold transition-colors"
                     >
-                      ← Tillbaka till bloggen
+                      <ArrowLeft className="inline size-4 mr-1 -mt-0.5" aria-hidden="true" />
+                      Tillbaka till bloggen
                     </Link>
                   </div>
                 </div>
@@ -101,7 +103,8 @@ function RouteComponent() {
                     to="/blogg"
                     className="text-lg font-['Cormorant_SC'] text-navy hover:text-gold transition-colors"
                   >
-                    ← Tillbaka till bloggen
+                    <ArrowLeft className="inline size-4 mr-1 -mt-0.5" aria-hidden="true" />
+                      Tillbaka till bloggen
                   </Link>
                 </div>
               </div>

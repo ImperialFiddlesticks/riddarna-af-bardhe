@@ -1,0 +1,223 @@
+/* Knight page (/riddare/$id), "banner herald" layout. */
+
+/* Navy velvet banner: coat of arms, name, motto. Divider 2 follows; its
+   navy band above the tear supplies most of the bottom spacing. */
+.knight-banner {
+  background-color: var(--color-chrome);
+  padding: 1rem var(--page-padding-x) 1.25rem;
+}
+.knight-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: rgba(207, 212, 218, 0.7);
+}
+.knight-crumbs a {
+  color: var(--color-text-muted);
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.knight-crumbs a:hover,
+.knight-crumbs a:focus-visible {
+  transform: scale(1.12);
+}
+.knight-crumbs [aria-hidden="true"] {
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .knight-crumbs a {
+    transition: none;
+  }
+}
+.knight-banner-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 48rem;
+  margin: 0.5rem auto 0;
+}
+.knight-arms {
+  display: block;
+  width: auto;
+  height: clamp(120px, 15vw, 180px);
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+}
+/* No coat of arms yet: a faint silver shield outline */
+.knight-arms-empty {
+  display: block;
+  height: clamp(120px, 15vw, 180px);
+  aspect-ratio: 891 / 781;
+  background-color: rgb(207 212 218);
+  -webkit-mask: url("/shield-transparent.png") center / contain no-repeat;
+  mask: url("/shield-transparent.png") center / contain no-repeat;
+  opacity: 0.18;
+}
+.knight-name {
+  margin-top: 1rem;
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+  line-height: 1.15;
+  background-image: linear-gradient(
+    to bottom,
+    #a3a7ad 0%,
+    #ffffff 48%,
+    #d9dce0 62%,
+    #9ea3a9 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6));
+  text-wrap: balance;
+}
+.knight-motto {
+  margin-top: 0.5rem;
+  font-family: "Libre Baskerville", serif;
+  font-style: italic;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  color: var(--color-text-muted);
+}
+
+/* Divider 2 has a deep parchment band below the tear (tear ends at
+   ~108 of 240px); crop most of it so the portrait sits closer,
+   and the plain navy above it so the banner stays short. */
+.knight-divider {
+  /* keep rows 40-128 of 240: drops most of the navy above the tear
+     (highest tear point ~54) and the parchment below it */
+  aspect-ratio: 1536 / 88;
+  object-fit: cover;
+  object-position: center 26%;
+}
+
+/* Parchment body. Divider 2 above it (high tear): no top padding. */
+.knight-body {
+  background-color: var(--color-parchment);
+  padding: 0 var(--page-padding-x) 5rem;
+}
+.knight-body-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+.knight-intro {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 1.5rem;
+}
+@media (min-width: 768px) {
+  .knight-intro {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.knight-portrait {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.knight-facts {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgb(160 128 90 / 0.5);
+}
+.knight-facts > div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+}
+.knight-facts dt {
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(110 82 54);
+}
+.knight-facts dd {
+  color: var(--color-text-body);
+  font-size: 1.05rem;
+}
+
+.knight-gallery-section {
+  margin-top: 4.5rem;
+}
+
+/* Föregående / Alla riddare / Nästa: labels only (some knight names are
+   long), with the knight's name in the link's aria-label. */
+.knight-pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 4.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(160 128 90 / 0.5);
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-dark);
+}
+.knight-pager-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-self: start;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.knight-pager-next {
+  justify-self: end;
+}
+/* Same fletched arrow as the CTA buttons; Föregående points left. Slides a
+   little towards its direction on hover. */
+.knight-pager-arrow {
+  flex: none;
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.knight-pager-arrow-back {
+  scale: -1 1;
+}
+.knight-pager-link:hover .knight-pager-arrow,
+.knight-pager-link:focus-visible .knight-pager-arrow {
+  translate: 4px 0;
+}
+.knight-pager-link:hover .knight-pager-arrow-back,
+.knight-pager-link:focus-visible .knight-pager-arrow-back {
+  translate: -4px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .knight-pager-arrow {
+    transition: none;
+  }
+}
+.knight-pager-all {
+  white-space: nowrap;
+}
+.knight-pager-link:hover,
+.knight-pager-all:hover {
+  color: rgb(110 82 54);
+}
+/* Phones: Alla riddare on its own row below (three in a row no longer
+   leaves room to keep it centred) */
+@media (max-width: 639px) {
+  .knight-pager {
+    grid-template-columns: 1fr 1fr;
+  }
+  .knight-pager-all {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    margin-top: 0.5rem;
+  }
+}

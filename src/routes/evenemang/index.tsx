@@ -15,7 +15,7 @@ function RouteComponent() {
       <div className="relative bg-parchment paper after-header z-0 flex flex-col items-center">
         <div className="history-box history-box-tight before-divider">
           <div className="flex flex-col lg:flex-row items-stretch gap-6 w-full">
-            <div className="history-text text-center lg:text-left lg:flex-1">
+            <div className="history-text history-text-emblem text-center lg:text-left lg:flex-1">
               <h2 className="section-headline text-dark mb-4">
                 Vad vi erbjuder
               </h2>
@@ -27,11 +27,12 @@ function RouteComponent() {
                 skräddarsydda arrangemang efter era önskemål. Vi kan komma till
                 er, eller välkomna er till gården i Bålsta.
               </p>
+              <span aria-hidden="true" className="history-emblem" />
             </div>
             <img
               alt="Riddare och fotfolk uppställda på tornerspelsbanan"
               src="/riddare2.jpg"
-              className="w-full max-w-150 lg:flex-2 aspect-16/10 object-cover shadow-md photo-frame"
+              className="w-full max-w-150 lg:flex-2 lg:self-start aspect-16/10 object-cover shadow-md photo-frame"
             />
           </div>
         </div>
@@ -40,7 +41,7 @@ function RouteComponent() {
       <img
         alt=""
         aria-hidden="true"
-        className="section-divider paper"
+        className="section-divider paper trim-top"
         src="/torn-dividers/1-light-top-blue-bottom.png"
       />
 
@@ -51,7 +52,7 @@ function RouteComponent() {
       >
         <div className="page-content pb-8">
           <div className="flex flex-col lg:flex-row items-center gap-12">
-            <div className="lg:flex-1 sketch-bg sketch-dagger">
+            <div className="lg:flex-1">
               <h2 className="section-headline text-text-muted mb-4">
                 Tornerspel
               </h2>
@@ -91,11 +92,17 @@ function RouteComponent() {
                 Se kommande datum
               </Button>
             </div>
-            <img
-              alt="Riddare rider mot ringarna på rännarbanan"
-              src="/web/Ringar-384x216-2-scaled.jpg"
-              className="w-full min-w-0 lg:flex-1 aspect-16/10 object-cover shadow-md photo-frame"
-            />
+            <div className="w-full min-w-0 lg:flex-1">
+              <img
+                alt="Riddare rider mot ringarna på rännarbanan"
+                src="/web/Ringar-384x216-2-scaled.jpg"
+                className="w-full aspect-16/10 object-cover shadow-md photo-frame"
+              />
+              <span aria-hidden="true" className="flourish-pair">
+                <img alt="" src="/sketches/flourish-silver.png" />
+                <img alt="" src="/sketches/flourish-silver.png" />
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -147,7 +154,7 @@ function RouteComponent() {
       >
         <div className="page-content">
           <div className="flex flex-col lg:flex-row items-center gap-12">
-            <div className="lg:flex-1 sketch-bg sketch-sword">
+            <div className="lg:flex-1">
               <h2 className="section-headline text-dark mb-4">
                 Riddaruppvisningar
               </h2>
@@ -161,6 +168,12 @@ function RouteComponent() {
               <Button to="/kontakt" variant="cta">
                 Kontakta oss
               </Button>
+              <img
+                alt=""
+                aria-hidden="true"
+                src="/sketches/sword-brown.png"
+                className="section-emblem emblem-sword"
+              />
             </div>
             <img
               alt="Riddare till häst med fanor"
@@ -190,8 +203,16 @@ function RouteComponent() {
               src="/web/degoda.jpg"
               className="photo-contrast w-full min-w-0 lg:flex-1 aspect-16/10 object-cover object-[center_25%] shadow-md photo-frame"
             />
-            <div className="lg:flex-1 sketch-bg sketch-crown">
-              <h2 className="section-headline text-dark mb-4">Bröllop</h2>
+            <div className="lg:flex-1">
+              <div className="title-crest">
+                <img
+                  alt=""
+                  aria-hidden="true"
+                  src="/sketches/crown-brown.png"
+                  className="emblem-crown"
+                />
+                <h2 className="section-headline text-dark mb-4">Bröllop</h2>
+              </div>
               <p className="text-text-body leading-relaxed mb-6">
                 Ge ert bröllop en riddarvärdig inramning. Vi skräddarsyr
                 medeltida inslag för just er dag – från en romantisk hyllning i

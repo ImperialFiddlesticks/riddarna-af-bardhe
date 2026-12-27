@@ -1,4 +1,4 @@
-import { Card, CardContent, CardTitle, CardHeader } from "./ui/card";
+import { Card, CardContent, CardHeader } from "./ui/card";
 import type { Horse } from "@/data/horses";
 
 export function HorsePreviewCard({ horse }: { readonly horse: Horse }) {
@@ -11,9 +11,9 @@ export function HorsePreviewCard({ horse }: { readonly horse: Horse }) {
           className="w-full max-w-50 sm:max-w-60 lg:max-w-none aspect-4/5 mx-auto border rounded-b-full object-cover border-tan"
         />
         <CardHeader className="px-0">
-          <CardTitle className="text-l font-['Cormorant_SC'] text-dark text-center mt-3">
+          <h3 className="leading-none font-semibold text-l font-['Cormorant_SC'] text-dark text-center mt-3">
             {horse.name}
-          </CardTitle>
+          </h3>
         </CardHeader>
       </CardContent>
     </Card>

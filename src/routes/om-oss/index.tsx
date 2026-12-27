@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { KNIGHTS } from "@/data/knights";
 import { HORSES } from "@/data/horses";
@@ -24,11 +24,11 @@ function RouteComponent() {
           <div className="flex flex-col items-center ">
             <Card className="bg-transparent border-0 shadow-none flex flex-col">
               <CardContent className="p-0 flex flex-col lg:flex-row items-stretch gap-6">
-                <div className="history-text text-center lg:text-left lg:flex-[1]">
+                <div className="history-text history-text-emblem text-center lg:text-left lg:flex-[1]">
                   <CardHeader className="p-0">
-                    <CardTitle className="section-headline mb-2 text-dark">
+                    <h2 className="leading-none font-semibold section-headline mb-2 text-dark">
                       Vår Historia
-                    </CardTitle>
+                    </h2>
                   </CardHeader>
                   <p className="text-text-body leading-relaxed mb-4">
                     Riddarna af Bardhe är en ideell förening med en ovanlig
@@ -47,7 +47,7 @@ function RouteComponent() {
                     Inte alla vill – eller kan – rida som riddare, och det är
                     helt okej.
                   </p>
-                  <p>
+                  <p className="text-text-body leading-relaxed">
                     {" "}
                     <br />I Riddarna af Bardhe finns det plats för alla, oavsett
                     om du vill sitta i sadeln, stötta från sidan eller bara dela
@@ -96,9 +96,13 @@ function RouteComponent() {
         /> */}
 
         <div className="max-w-5xl mx-auto page-content pb-8 z-20">
-          <h1 className="section-headline text-text-muted text-center mb-5">
+          <h2 className="section-headline text-text-muted text-center mb-4">
             Riddare
-          </h1>
+          </h2>
+          <p className="text-text-muted text-center max-w-2xl mx-auto mb-12">
+            De rider för ära, för publiken och för varandra. Här är huset
+            Bardhes riddare.
+          </p>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {KNIGHTS.map((k) => (
               <KnightPreviewCard key={k.id} knight={k} />
@@ -124,9 +128,9 @@ function RouteComponent() {
           <>
             <div className="horse-box">
               <div className="max-w-5xl mx-auto page-content py-17 z-20 flex flex-col items-center">
-                <h1 className="section-headline text-dark text-center mb-2">
+                <h2 className="section-headline text-dark text-center mb-2">
                   Hästar
-                </h1>
+                </h2>
                 <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
                   {HORSES.map((h) => (
                     <HorsePreviewCard key={h.id} horse={h} />
@@ -199,7 +203,7 @@ function RouteComponent() {
               <h2 className="subsection-headline text-dark mb-4">
                 Hitta hit
               </h2>
-              <p className="text-dark leading-relaxed">
+              <p className="text-text-body leading-relaxed">
                 Apalle Gårdsväg 1
                 <br />
                 746 93 Bålsta
@@ -226,7 +230,7 @@ function RouteComponent() {
                 Samarbetspartners
               </h2>
               <ul>
-                <li className="text-dark leading-relaxed">
+                <li className="text-text-body leading-relaxed">
                   <Link
                     to="https://www.apallegard.se/"
                     target="_blank"
@@ -235,7 +239,7 @@ function RouteComponent() {
                     Apalle Gård
                   </Link>
                 </li>
-                <li className="text-dark leading-relaxed">
+                <li className="text-text-body leading-relaxed">
                   <Link
                     to="https://www.salasilvergruva.se/"
                     target="_blank"
@@ -244,7 +248,7 @@ function RouteComponent() {
                     Sala Silvergruva
                   </Link>
                 </li>
-                <li className="text-dark leading-relaxed">
+                <li className="text-text-body leading-relaxed">
                   <Link
                     to="https://eldcirkus.se/"
                     target="_blank"
@@ -253,7 +257,7 @@ function RouteComponent() {
                     Cirkus Ignis
                   </Link>
                 </li>
-                <li className="text-dark leading-relaxed">
+                <li className="text-text-body leading-relaxed">
                   <Link
                     to="https://www.engso-events.com/upplevelsehelg"
                     target="_blank"

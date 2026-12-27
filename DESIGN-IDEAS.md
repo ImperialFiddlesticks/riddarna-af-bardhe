@@ -100,15 +100,15 @@ Guard rails (from the Impeccable anti-slop rules, github.com/pbakaus/impeccable)
   - _Result:_ Done 2026-12-25. All 24 em dashes (also 5 on Föreningen) replaced with spaced en dashes; none left in `src/`.
 - [x] **8b. Even line breaks.** Add `text-wrap: balance` on headings and `text-wrap: pretty` on paragraphs, so headings don't wrap with one word alone and paragraphs don't end on a single word.
   - _Result:_ Done 2026-12-25, in the `@layer base` block of `src/index.css` (also covers `.section-headline`, `.subsection-headline` and `li`).
-- [ ] **8c. Heading structure.** Om oss has three `h1`s (page title, "Riddare", "Hästar"); the sections should be `h2`. The Hem cards use shadcn `CardTitle`, which isn't a real heading, so screen readers miss "Föreningen" and "Tornerspel".
+- [x] **8c. Heading structure.** Om oss has three `h1`s (page title, "Riddare", "Hästar"); the sections should be `h2`. The Hem cards use shadcn `CardTitle`, which isn't a real heading, so screen readers miss "Föreningen" and "Tornerspel".
+  - _Result:_ Done 2026-12-26: Om oss "Riddare" and "Hästar" h1 → h2; shadcn CardTitle (a div) replaced by real headings: Hem Föreningen/Tornerspel and Om oss Vår Historia h2, knight/horse card names and Kalender event cards h3, knight page title h1. Each page now has one h1 (the header title, or the knight name).
+- [x] **8d. Heading spacing.** Check that every heading has more space above it than below it.
+  - _Result:_ Checked 2026-12-26: every heading already has more space above it than below (section padding, grid gaps or margins above; mb-2 to mb-8 below). No changes needed.
+- [~] **8e. Grey text on navy.** `text-text-muted` (#cfcfcf) is a neutral grey on the navy sections. Impeccable suggests tinting it towards the background (a pale blue-silver), which also fits the silver theme. *Trying: #cfcfcf → #cfd4da everywhere; body text on parchment unified to text-body (#2d2d2d).*
   - _Result:_
-- [ ] **8d. Heading spacing.** Check that every heading has more space above it than below it.
-  - _Result:_
-- [ ] **8e. Grey text on navy.** `text-text-muted` (#cfcfcf) is a neutral grey on the navy sections. Impeccable suggests tinting it towards the background (a pale blue-silver), which also fits the silver theme.
-  - _Result:_
-- [~] **8f. Unicode ornaments.** Replace ✦ (knight and horse cards, instructor specialties), ▾ (menu) and ← (blog) with SVG icons, or remove them.
-  - _Result:_ Partly 2026-12-26: all ✦ removed (knight cards, horse cards, instructor specialties); knight names also enlarged to text-xl. Left: ▾ in the menu button (Header.tsx) and ← in the blog back links.
-- [ ] **8g. Silver gradient text in the menu bar.** The "Riddarna af Bardhe" wordmark uses gradient text, which Impeccable flags. It's a deliberate silver logo effect, so either keep it as a conscious exception or replace it with an image of the logo text.
+- [x] **8f. Unicode ornaments.** Replace ✦ (knight and horse cards, instructor specialties), ▾ (menu) and ← (blog) with SVG icons, or remove them.
+  - _Result:_ Done 2026-12-26: all ✦ removed (knight cards, horse cards, instructor specialties; knight names enlarged to text-xl); phone menu button is a hamburger icon (lucide Menu, aria-label "Meny") instead of "Meny ▾"; blog back links use a lucide ArrowLeft instead of ←; the ⚔️ emoji on calendar event days is a lucide Swords icon.
+- [x] **8g. Silver gradient text in the menu bar.** The "Riddarna af Bardhe" wordmark uses gradient text, which Impeccable flags. It's a deliberate silver logo effect, so either keep it as a conscious exception or replace it with an image of the logo text. *Kept: the silver gradient feels knightly.*
   - _Result:_ Kept as a deliberate exception: it's the logo effect. Also used on the footer wordmark (`.silver-text`).
 - [ ] **8h. Body font.** Body text falls back to the browser's default `system-ui` font (from the Vite template in `index.css`). Choose a real body font that suits Cinzel and Cormorant SC, e.g. Libre Baskerville (already used once) or EB Garamond.
   - _Result:_
@@ -148,7 +148,16 @@ Translate its gold to silver; use at most one or two ornamental elements per pag
   - Goal: it looks bland; try a new layout, perhaps with a map of Apalle gård (e.g. an embedded map next to the address, or a styled static map image that links to Google Maps).
   - _Result:_ Partly 2026-12-26: section switched from blue to dark parchment (divider 6, navy buttons, lion tinted brown) so no blue section sits on the footer. Layout still to do.
 
+- [x] **11c. Knight detail pages.** The pages at `/riddare/<id>` still have the old look (a card on a plain background, no header photo or torn dividers). Bring them in line with the rest of the site. *Done: "banner herald" layout (navy banner with coat of arms, name and motto; parchment with portrait, facts and bio; gallery; Föregående/Nästa).*
+  - _Result:_
+- [x] **11d. Open pages at the top.** Clicking a page in the menu bar sometimes lands in the middle or at the bottom of the new page; it should always start at the top (links to a section, like Bli medlem → #medlemskap, should still jump to that section). *Done: turned on the router's scrollRestoration in main.tsx (without it the router never reset the scroll); hash links still jump to their section.*
+  - _Result:_
+- [~] **11e. Border radius on the menu bar button.** The "Bli medlem" button in the menu bar has the wrong corner rounding compared with the other buttons. *Trying: 4px instead of 6px on the compact button.*
+  - _Result:_
+
 ## 12. Last
 
 - [ ] **12a. Check everything on mobile.** Once the rest of the list is done, go through every page at phone widths (about 360–430px) and tablet width: layout, spacing around the torn dividers, sketches, buttons, menu, gallery modal, FAQ and the Hem shields.
+  - _Result:_
+- [ ] **12b. Docker and GitHub Actions.** Set up a Dockerfile for building and serving the site, and a GitHub Actions workflow that runs the type check and build on every push and pull request (and builds the Docker image).
   - _Result:_

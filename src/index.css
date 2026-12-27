@@ -28,7 +28,7 @@
   --color-parchment-light: #f7ecd8;
   --color-tan: #b89973;
   --color-parchment-mid: #d5c09d;
-  --color-text-muted: #cfcfcf;
+  --color-text-muted: #cfd4da;
   --color-gold: #c9a84c;
   --color-dark: #242424;
   --color-text-body: #2d2d2d;
@@ -300,10 +300,7 @@ img.section-divider.paper {
   filter: url(#paper-texture);
 }
 
-/* Knight page (/riddare/$id): Biografi and Galleri sections */
-.knight-section {
-  margin-top: 2rem;
-}
+/* Knight page gallery (rest of the page: src/routes/riddare/knight.css) */
 .knight-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -525,30 +522,11 @@ div.photo-frame {
   background: var(--sketch) no-repeat center / contain;
   opacity: var(--sketch-opacity, 0.1);
 }
-.sketch-dagger::before {
-  --sketch: url("/sketches/dagger-silver.png");
-  width: min(360px, 80%);
-  height: 640px;
-}
 .sketch-breastplate::before {
   --sketch: url("/sketches/breastplate-brown.png");
   --sketch-opacity: 0.15;
   width: min(440px, 80%);
   height: 540px;
-}
-.sketch-crown::before {
-  --sketch: url("/sketches/crown-brown.png");
-  --sketch-opacity: 0.15;
-  width: min(310px, 75%);
-  height: 220px;
-}
-.sketch-sword::before {
-  --sketch: url("/sketches/sword-brown.png");
-  --sketch-opacity: 0.15;
-  width: min(560px, 95%);
-  height: 180px;
-  /* Diagonal (hilt top right, tip bottom left), so it shows beside the text */
-  rotate: -35deg;
 }
 /* On the right, where Hitta hit on Om oss leaves open space */
 .sketch-lion::before {
@@ -882,13 +860,19 @@ div.photo-frame {
 }
 
 /* Silver outline on a dark tint, the second-choice button on photos */
+/* Secondary button on photos (Hem header). Nearly solid navy with a light
+   blur behind it, so it holds up against a busy photo; the drop shadow
+   lifts it like the silver button next to it. */
 .btn-outline-light {
-  background-color: rgba(19, 31, 54, 0.5);
+  background-color: rgba(19, 31, 54, 0.88);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   color: #f4f5f6;
   border: 1px solid #e9eaec;
   box-shadow:
-    inset 0 0 0 3px rgba(19, 31, 54, 0.5),
-    inset 0 0 0 4px rgba(233, 234, 236, 0.35);
+    inset 0 0 0 3px rgba(19, 31, 54, 0.9),
+    inset 0 0 0 4px rgba(233, 234, 236, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.45);
 }
 .btn-outline-light::after {
   background: linear-gradient(
@@ -899,7 +883,7 @@ div.photo-frame {
   );
 }
 .btn-outline-light:hover {
-  background-color: rgba(19, 31, 54, 0.7);
+  background-color: rgba(19, 31, 54, 1);
 }
 
 /* Smaller size, for the menu bar and the mobile menu */
@@ -987,6 +971,9 @@ div.photo-frame {
 .btn-cta-compact {
   padding: 0.55rem 1.15rem;
   font-size: 0.85rem;
+  /* Smaller button, so the same 6px radius looks rounder; 4px matches the
+     look of the full-size buttons (DESIGN-IDEAS 11e) */
+  border-radius: 4px;
 }
 /* "Bli medlem" in the menu bar: large screens only (phones and tablets get
    it in the dropdown menu). Plain CSS, since .btn-cta overrides Tailwind's
@@ -1066,10 +1053,8 @@ div.photo-frame {
   max-width: 900px;
   display: flex;
   flex-direction: column;
-  background-image: url("/public/knighttransparent2.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 250px;
+  --old-sketch: url("/knighttransparent2.png");
+  --old-sketch-size: 250px;
 }
 
 .page-content {

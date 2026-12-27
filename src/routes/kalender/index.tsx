@@ -3,10 +3,10 @@ import Calendar from "react-calendar";
 import type { Value } from "react-calendar/dist/shared/types.js";
 import "react-calendar/dist/Calendar.css";
 import { useMemo, useState } from "react";
+import { Swords } from "lucide-react";
 import {
   Card,
   CardHeader,
-  CardTitle,
   CardDescription,
   CardContent,
 } from "@/components/ui/card";
@@ -80,7 +80,7 @@ function RouteComponent() {
               tileContent={({ date, view }) => {
                 if (view !== "month") return null;
                 return eventsByDay.has(toISO(date)) ? (
-                  <div aria-label="Event day">⚔️</div>
+                  <Swords className="mx-auto size-4" aria-label="Evenemang" />
                 ) : null;
               }}
             />
@@ -100,9 +100,9 @@ function RouteComponent() {
             {selectedEvents.length === 0 ? (
               <Card className="bg-parchment-light text-dark shadow-lg border-2 border-navy/35">
                 <CardHeader>
-                  <CardTitle className="text-lg font-['Cormorant_SC']">
+                  <h3 className="leading-none font-semibold text-lg font-['Cormorant_SC']">
                     Inga evenemang
-                  </CardTitle>
+                  </h3>
                   <CardDescription className="text-dark/80">
                     Det finns inga planerade evenemang för detta datum.
                   </CardDescription>
@@ -114,9 +114,9 @@ function RouteComponent() {
                   <EventImage event={selectedEvents[0]} tone="light" />
                 </div>
                 <CardHeader>
-                  <CardTitle className="text-lg font-['Cormorant_SC']">
+                  <h3 className="leading-none font-semibold text-lg font-['Cormorant_SC']">
                     {selectedEvents[0].title}
-                  </CardTitle>
+                  </h3>
                   {selectedEvents[0].location && (
                     <CardDescription className="text-dark/80">
                       Plats: {selectedEvents[0].location}

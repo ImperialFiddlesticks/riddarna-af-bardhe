@@ -5,8 +5,9 @@ export const Route = createFileRoute("/bildkallor/")({
   component: RouteComponent,
 });
 
-/** Credits required by the licences of images we didn't take ourselves. */
-const CREDITS = [
+/** Credits for images we didn't take ourselves: licence credits and
+ *  photographers. `href` is optional; without it the credit shows as text. */
+const CREDITS: { what: string; text: string; href?: string }[] = [
   {
     what: "Pappersstruktur i bakgrunden",
     text: "Image by rawpixel.com on Magnific",
@@ -27,7 +28,23 @@ const CREDITS = [
     text: "Image by macrovector on Magnific",
     href: "https://www.magnific.com/free-vector/heraldic-symbols-set-black-doodle-sketch_3888772.htm",
   },
-] as const;
+  {
+    what: "Foton av Riddaren af Apalle och Riddare Korp Enöga i galleriet",
+    text: "Foto: Cattis Öhman",
+  },
+  {
+    what: "Porträttet av Järn Ladyn",
+    text: "Foto: Jenny Modée",
+  },
+  {
+    what: "Foto av Storman Åhl i galleriet",
+    text: "Foto: Agnes Hjelm",
+  },
+  {
+    what: "Porträttet av Lejonet från Norden och foto av Riddare Stormgrip i galleriet",
+    text: "Foto: Raimo Nurmi",
+  },
+];
 
 function RouteComponent() {
   return (
@@ -39,8 +56,9 @@ function RouteComponent() {
           <h2 className="section-headline text-dark mb-8">Bildkällor</h2>
           <ul className="flex flex-col gap-4">
             {CREDITS.map((c) => (
-              <li key={c.href} className="text-text-body">
+              <li key={c.what} className="text-text-body">
                 <span className="font-semibold text-dark">{c.what}: </span>
+                {c.href ? (
                 <a
                   href={c.href}
                   target="_blank"
@@ -49,6 +67,9 @@ function RouteComponent() {
                 >
                   {c.text}
                 </a>
+                ) : (
+                  c.text
+                )}
               </li>
             ))}
           </ul>
