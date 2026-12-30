@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { KNIGHTS, getKnightById } from "@/data/knights";
+import { ROSTER, getKnightById } from "@/data/knights";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { FletchedArrow } from "@/components/icons/FletchedArrow";
 import "./knight.css";
@@ -33,9 +33,9 @@ function KnightRouteComponent() {
     );
   }
 
-  const index = KNIGHTS.findIndex((k) => k.id === knight.id);
-  const prev = KNIGHTS[(index - 1 + KNIGHTS.length) % KNIGHTS.length];
-  const next = KNIGHTS[(index + 1) % KNIGHTS.length];
+  const index = ROSTER.findIndex((k) => k.id === knight.id);
+  const prev = ROSTER[(index - 1 + ROSTER.length) % ROSTER.length];
+  const next = ROSTER[(index + 1) % ROSTER.length];
   const hasFacts = Boolean(knight.name || knight.favoriteWeapon);
 
   return (

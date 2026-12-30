@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { KNIGHTS } from "@/data/knights";
+import { ROSTER } from "@/data/knights";
 import { HORSES } from "@/data/horses";
 import { INSTRUCTORS } from "@/data/instructors";
 import { HorsePreviewCard } from "@/components/HorsePreviewCard";
@@ -114,7 +114,7 @@ function RouteComponent() {
             Bardhes riddare.
           </p>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {KNIGHTS.map((k) => (
+            {ROSTER.map((k) => (
               <KnightPreviewCard key={k.id} knight={k} />
             ))}
           </div>

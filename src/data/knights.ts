@@ -17,6 +17,9 @@ export type Knight = {
   /** The knight's coat of arms (vapensköld), shown on the knight's page.
    *  An image path, e.g. "/vapen/eldpil.png"; a transparent PNG works best. */
   coatOfArms?: string;
+  /** Left out of the site for now: not in the roster on Om oss, not in the
+   *  previous/next links, and no page. The details stay here for later. */
+  hidden?: boolean;
 };
 
 export const KNIGHTS: Knight[] = [
@@ -231,6 +234,7 @@ export const KNIGHTS: Knight[] = [
   },
   {
     id: "silver-kors",
+    hidden: true,
     title: "Riddare Silverkors",
     imageSrc: "/web/silverkors4.jpg",
     imageAlt: "Riddare Silverkors",
@@ -344,6 +348,9 @@ export const KNIGHTS: Knight[] = [
   },
 ];
 
+/** The knights shown on the site, in roster order (hidden ones left out) */
+export const ROSTER: Knight[] = KNIGHTS.filter((k) => !k.hidden);
+
 export function getKnightById(id: string): Knight | undefined {
-  return KNIGHTS.find((k) => k.id === id);
+  return ROSTER.find((k) => k.id === id);
 }
