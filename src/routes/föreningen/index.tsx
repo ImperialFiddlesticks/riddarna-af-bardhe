@@ -216,7 +216,7 @@ function RouteComponent() {
           </p>
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
-              <h3 className="subsection-headline text-dark mb-4">
+              <h3 className="subsection-headline heading-rule text-dark mb-4">
                 Roller i strid och uppvisning
               </h3>
               <ul className="flex flex-col gap-4">
@@ -258,7 +258,7 @@ function RouteComponent() {
               </ul>
             </div>
             <div>
-              <h3 className="subsection-headline text-dark mb-4">Stödroller</h3>
+              <h3 className="subsection-headline heading-rule text-dark mb-4">Stödroller</h3>
               <ul className="flex flex-col gap-4">
                 <li>
                   <span className="font-semibold text-dark">

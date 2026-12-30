@@ -203,7 +203,7 @@ function RouteComponent() {
         <div className="visit page-content sketch-bg sketch-lion">
           <div className="visit-text">
             <div>
-              <h2 className="subsection-headline text-dark mb-4">
+              <h2 className="subsection-headline heading-rule text-dark mb-4">
                 Hitta hit
               </h2>
               <p className="text-text-body leading-relaxed">
@@ -258,7 +258,7 @@ function RouteComponent() {
             </figcaption>
           </figure>
           <div className="visit-partners">
-            <h2 className="subsection-headline text-dark mb-4">
+            <h2 className="subsection-headline heading-rule text-dark mb-4">
               Samarbetspartners
             </h2>
             <ul>

@@ -1082,6 +1082,20 @@ div.photo-frame {
   box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.35);
 }
 
+/* Left-aligned heading with a hairline running on to the edge of its column */
+.heading-rule {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 1rem;
+}
+.heading-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgb(160 128 90 / 0.85), rgb(160 128 90 / 0));
+}
+
 /* Velvet texture on the menu bar and footer, the same layer as
    .paper.velvet sections. Not the .paper class itself: it sets
    position: relative, which would undo the sticky menu bar. Both elements

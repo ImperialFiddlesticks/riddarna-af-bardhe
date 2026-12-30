@@ -112,8 +112,8 @@ Guard rails (from the Impeccable anti-slop rules, github.com/pbakaus/impeccable)
   - _Result:_ Kept as a deliberate exception: it's the logo effect. Also used on the footer wordmark (`.silver-text`).
 - [x] **8h. Body font.** Body text falls back to the browser's default `system-ui` font (from the Vite template in `index.css`). Choose a real body font that suits Cinzel and Cormorant SC, e.g. Libre Baskerville (already used once) or EB Garamond. *Done: Libre Baskerville (400, 700, italic) at 14px with line-height 1.7, compared against EB Garamond on Om oss and a knight page.*
   - _Result:_
-- [ ] **8i. Write DESIGN.md.** Record the palette (blue/silver/black, parchment), fonts, torn dividers and shield shape. Impeccable flags beige backgrounds as an AI default, but here parchment is a deliberate choice; writing it down makes that explicit, and lets the detector check colours and fonts against it.
-  - _Result:_
+- [x] **8i. Write DESIGN.md.** Record the palette (blue/silver/black, parchment), fonts, torn dividers and shield shape. Impeccable flags beige backgrounds as an AI default, but here parchment is a deliberate choice; writing it down makes that explicit, and lets the detector check colours and fonts against it.
+  - _Result:_ Done (2026-12-30): DESIGN.md covers the palette, fonts, layout, textures and torn dividers, frames and shapes, buttons, icons and ornaments, imagery and writing rules.
 - [ ] **8j. Copy I wrote.** The Hem shield descriptions and "Upplev medeltiden med Riddarna af Bardhe" were written by me, not you. Check that you're happy with them.
   - _Result:_
 
@@ -123,30 +123,30 @@ Translate its gold to silver; use at most one or two ornamental elements per pag
 
 - [x] **9a. Two buttons in the Hem header photo.** Filled silver "Bli medlem" plus outlined "Se kalendern", under the title. Builds on 1a.
   - _Result:_ Built 2026-12-25. Good to see the buttons in place, but not sure they belong in the header; may move them later. Kept 2026-12-25 for now; may revisit later.
-- [ ] **9b. Subtitle under page titles.** A short italic line under the header title (e.g. "Tornerspel i Bålsta sedan 2012"), with thin silver lines on each side.
+- [x] **9b. Subtitle under page titles.** *Drop (2026-12-30): not wanted.* A short italic line under the header title (e.g. "Tornerspel i Bålsta sedan 2012"), with thin silver lines on each side.
   - _Result:_
-- [ ] **9c. Thin silver ornamental lines (SVG).** A small centred flourish between some sections, and/or a line running from a heading to the edge. Could replace the Unicode ✦ ornaments (8f).
-  - _Result:_
-- [ ] **9d. Photo grid in different sizes.** One large photo with two stacked beside it, titles on the photos (with a dark gradient behind the text so it stays readable). Candidate for the Galleri on Föreningen, or as an alternative layout for the Evenemang shields on Hem.
-  - _Result:_
+- [x] **9c. Thin silver ornamental lines (SVG).** A small centred flourish between some sections, and/or a line running from a heading to the edge. Could replace the Unicode ✦ ornaments (8f).
+  - _Result:_ 2026-12-30: centred SVG flourish under headings tried and dropped. The heading line (`.heading-rule` in index.css: a tan hairline fading out to the right of a left-aligned heading) is kept on Hitta hit and Samarbetspartners (Om oss) and on the two column headings under Föreningens roller (Föreningen); tried on Biografi and dropped.
+- [x] **9d. Photo grid in different sizes.** One large photo with two stacked beside it, titles on the photos (with a dark gradient behind the text so it stays readable). Candidate for the Galleri on Föreningen, or as an alternative layout for the Evenemang shields on Hem.
+  - _Result:_ Drop for now (2026-12-30): an automatic mosaic (one large + two stacked, alternating) was tried on the Föreningen gallery, but it stretches and crops some photos. It would need a static, curated layout with each photo placed by hand. Later: a separate gallery page with sections, then a curated layout can be considered there.
 - [x] **9e. Thin double-line silver frames around photos.** An outer line plus an inner line, like engraved armour trim.
   - _Result:_ Kept 2026-12-26 (tried the same day): `.photo-frame` on all content photos (Hem, Evenemang, Föreningen incl. gallery, Om oss, knight page and gallery): three lines outside the photo, styled after the Nästa evenemang card: a line right around the photo (1px ring from a background layer), 3px gap, faint line (border), 4px gap, strongest line (outline); no drop shadow. Parchment: warm tan lines (close to the paper, like silver on blue), gaps 2px and 3px. Blue: silver, gaps 2px and 4px. Klubbmästerskap placeholder framed too (tan fill); Klubbmästerskap and Bröllop sections got 12px bottom padding above their dividers. `.history-box.before-divider` got 12px bottom padding so the divider no longer covers the bottom lines. (Earlier tries: second line inside the photo; lines tight against the photo.) Also on the Hem shields (three SVG outlines of the shield shape) and the arched knight cards on Om oss (border, navy+silver box-shadow rings, outline). Not on instructor photos.
-- [ ] **9f. Arched frame.** Keep the arch for small things (instructor portraits, see 6a), not the torn-edge header.
-  - _Result:_
+- [x] **9f. Arched frame.** Keep the arch for small things (instructor portraits, see 6a), not the torn-edge header.
+  - _Result:_ Done (2026-12-30): the arch is used for the instructor portraits only (6a).
 
 ## 10. Later
 
-- [ ] **10a. Double silver border on the menu bar, footer and photos.** Same double-line look as the main buttons: an outer line plus a thin inner line. On the menu bar and footer it would replace the single steel line added in 2b. Around photos it overlaps with 9e (thin double-line frames), so try them together.
-  - _Result:_
+- [x] **10a. Double silver border on the menu bar, footer and photos.** Same double-line look as the main buttons: an outer line plus a thin inner line. On the menu bar and footer it would replace the single steel line added in 2b. Around photos it overlaps with 9e (thin double-line frames), so try them together.
+  - _Result:_ Drop (2026-12-30): an inner thin line 3px inside the menu bar and footer edge was tried; not needed, the single steel line stays. Photos already have the three-line frames (9e).
 
 ## 11. Fix up
 
 - [x] **11a. Calendar styling.** The Kalender page (`src/routes/kalender/`). Known so far: `kalender.css` hard-codes the lighter blue `#1e325f` in four places, which now differs from the dark blue menu bar and footer; the event cards use the old rounded, bordered look.
   - Goal: make the whole calendar fit the overall theme (palette, fonts, buttons, torn-paper feel), not just fix colours.
   - _Result:_ Calendar and event card in square tan three-line frames on light parchment. Month and weekdays in Cinzel, day numbers in the body font. Fletched arrows change the month. Event days are tinted with a small swords mark, and the selected day is dark navy. The event card matches the site, and the page opens on the next upcoming event instead of today.
-- [ ] **11b. "Hitta hit" section(s).** The bottom section of Om oss (address, map button, Föreningen button, Samarbetspartners). Known so far: the lone "Föreningen" button sits between the two blocks without a heading or context, and the section now runs straight into the footer in the same dark blue.
+- [x] **11b. "Hitta hit" section(s).** The bottom section of Om oss (address, map button, Föreningen button, Samarbetspartners). Known so far: the lone "Föreningen" button sits between the two blocks without a heading or context, and the section now runs straight into the footer in the same dark blue.
   - Goal: it looks bland; try a new layout, perhaps with a map of Apalle gård (e.g. an embedded map next to the address, or a styled static map image that links to Google Maps).
-  - _Result:_ Partly 2026-12-26: section switched from blue to dark parchment (divider 6, navy buttons, lion tinted brown) so no blue section sits on the footer. Layout still to do.
+  - _Result:_ Partly 2026-12-26: section switched from blue to dark parchment (divider 6, navy buttons, lion tinted brown) so no blue section sits on the footer. Layout still to do. Done 2026-12-30: a static OpenStreetMap banner (public/web/karta-apalle.jpg, tinted sepia, navy pin, links to Google Maps) across the top, with Hitta hit + Föreningen button and Samarbetspartners in two columns below; the Visa på karta button removed. Phones: address, map (cropped 4:3), partners.
 
 - [x] **11c. Knight detail pages.** The pages at `/riddare/<id>` still have the old look (a card on a plain background, no header photo or torn dividers). Bring them in line with the rest of the site. *Done: "banner herald" layout (navy banner with coat of arms, name and motto; parchment with portrait, facts and bio; gallery; Föregående/Nästa).*
   - _Result:_
