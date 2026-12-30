@@ -60,6 +60,7 @@ export const KNIGHTS: Knight[] = [
   },
   {
     id: "apalle",
+    coatOfArms: "/vapen/apalle.png",
     title: "Riddaren af Apalle",
     imageSrc: "/riddareapalle.jpg",
     imageAlt: "Riddaren af Apalle",
@@ -186,6 +187,7 @@ export const KNIGHTS: Knight[] = [
   },
   {
     id: "riddare-westra-aros",
+    coatOfArms: "/vapen/riddare-westra-aros.png",
     title: "Riddaren från Westra Aros",
     imageSrc: "/web/westraaros.jpg",
     imageAlt: "Riddaren från Westra Aros",

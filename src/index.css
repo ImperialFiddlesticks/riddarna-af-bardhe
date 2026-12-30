@@ -686,8 +686,8 @@ div.photo-frame {
 .page-crumbs {
   position: absolute;
   top: 0.9rem;
-  /* the left edge of the content column (.page-content, max 70rem) */
-  left: max(var(--page-padding-x), calc((100% - 70rem) / 2));
+  /* at the page edge, not the content column */
+  left: var(--page-padding-x);
   display: flex;
   gap: 0.55rem;
   font-family: "Cinzel", serif;

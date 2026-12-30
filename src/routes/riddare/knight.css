@@ -7,9 +7,7 @@
   padding: 1rem var(--page-padding-x) 1.25rem;
 }
 .knight-crumbs {
-  /* lined up with the content column (70rem, as .page-content) */
-  max-width: 70rem;
-  margin-inline: auto;
+  /* at the page edge (the banner padding), not the content column */
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
