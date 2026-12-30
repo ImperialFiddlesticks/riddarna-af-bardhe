@@ -11,6 +11,9 @@ import { PageHero } from "@/components/PageHero";
 // Set to true to show the Hästar section (and its star divider) again.
 const SHOW_HORSES = false;
 
+const MAP_URL =
+  "https://www.google.com/maps/search/?api=1&query=Apalle+Gårdsväg+1,+746+93+Bålsta";
+
 export const Route = createFileRoute("/om-oss/")({
   component: RouteComponent,
 });
@@ -197,8 +200,8 @@ function RouteComponent() {
       />
       <div className="info-section paper">
         {/* <img alt="divider" className="torn-edge-dark" src="/arc-divider.svg" /> */}
-        <div className="max-w-5xl mx-auto page-content pt-4 z-20 sketch-bg sketch-lion">
-          <div className="flex flex-col justify-center  gap-12">
+        <div className="visit page-content sketch-bg sketch-lion">
+          <div className="visit-text">
             <div>
               <h2 className="subsection-headline text-dark mb-4">
                 Hitta hit
@@ -208,15 +211,6 @@ function RouteComponent() {
                 <br />
                 746 93 Bålsta
               </p>
-              <Button
-                href="https://www.google.com/maps/search/?api=1&query=Apalle+Gårdsväg+1,+746+93+Bålsta"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 btn-equal"
-                variant="cta"
-              >
-                Visa på karta
-              </Button>
             </div>
             <Button
               to="/föreningen"
@@ -225,49 +219,86 @@ function RouteComponent() {
             >
               Föreningen
             </Button>
-            <div>
-              <h2 className="subsection-headline text-dark mb-4">
-                Samarbetspartners
-              </h2>
-              <ul>
-                <li className="text-text-body leading-relaxed">
-                  <Link
-                    to="https://www.apallegard.se/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Apalle Gård
-                  </Link>
-                </li>
-                <li className="text-text-body leading-relaxed">
-                  <Link
-                    to="https://www.salasilvergruva.se/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Sala Silvergruva
-                  </Link>
-                </li>
-                <li className="text-text-body leading-relaxed">
-                  <Link
-                    to="https://eldcirkus.se/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Cirkus Ignis
-                  </Link>
-                </li>
-                <li className="text-text-body leading-relaxed">
-                  <Link
-                    to="https://www.engso-events.com/upplevelsehelg"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Engsö Upplevelsehelg
-                  </Link>
-                </li>
-              </ul>
-            </div>
+          </div>
+
+          {/* Static map (OpenStreetMap, tinted to the parchment); opens
+              Google Maps. The pin marks the farm, at the image centre. */}
+          <figure className="visit-map">
+            <a
+              href={MAP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="visit-map-link photo-frame"
+              aria-label="Visa Apalle gård på Google Maps"
+            >
+              <img
+                src="/web/karta-apalle.jpg"
+                alt="Karta över området kring Apalle gård, mellan Kråggavägen och E18 nordväst om Bålsta"
+                width={1120}
+                height={380}
+              />
+              <span className="visit-map-marker" aria-hidden="true">
+                <svg className="visit-map-pin" viewBox="0 0 32 44">
+                  <path d="M16 1.5C8 1.5 1.5 7.8 1.5 15.6 1.5 26.5 16 42.5 16 42.5S30.5 26.5 30.5 15.6C30.5 7.8 24 1.5 16 1.5Z" />
+                  <circle cx="16" cy="15.5" r="5" />
+                </svg>
+                <span className="visit-map-label">Apalle gård</span>
+              </span>
+            </a>
+            <figcaption className="visit-map-credit">
+              Karta: ©{" "}
+              <a
+                href="https://www.openstreetmap.org/copyright"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                OpenStreetMap
+              </a>
+              -bidragsgivare
+            </figcaption>
+          </figure>
+          <div className="visit-partners">
+            <h2 className="subsection-headline text-dark mb-4">
+              Samarbetspartners
+            </h2>
+            <ul>
+              <li className="text-text-body leading-relaxed">
+                <Link
+                  to="https://www.apallegard.se/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Apalle Gård
+                </Link>
+              </li>
+              <li className="text-text-body leading-relaxed">
+                <Link
+                  to="https://www.salasilvergruva.se/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Sala Silvergruva
+                </Link>
+              </li>
+              <li className="text-text-body leading-relaxed">
+                <Link
+                  to="https://eldcirkus.se/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Cirkus Ignis
+                </Link>
+              </li>
+              <li className="text-text-body leading-relaxed">
+                <Link
+                  to="https://www.engso-events.com/upplevelsehelg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Engsö Upplevelsehelg
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
       </div>

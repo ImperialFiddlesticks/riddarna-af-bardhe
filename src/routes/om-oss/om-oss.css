@@ -233,6 +233,108 @@
   filter: sepia(1) brightness(0.55);
   --sketch-opacity: 0.15;
 }
+/* Hitta hit: a wide, low map across the section, with two even columns
+   below it (address + Föreningen button, Samarbetspartners). Phones: one
+   column in the order address, map, partners. */
+.visit {
+  display: grid;
+  grid-template-areas: "text" "map" "partners";
+  gap: 2.5rem;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-top: 1rem;
+}
+.visit-text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+.visit-map {
+  grid-area: map;
+}
+.visit-partners {
+  grid-area: partners;
+}
+@media (min-width: 768px) {
+  .visit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "map map" "text partners";
+    column-gap: 4rem;
+    row-gap: 2.5rem;
+  }
+}
+.visit-map {
+  margin: 0;
+}
+.visit-map-link {
+  position: relative;
+  display: block;
+}
+.visit-map-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Phones: the wide banner would get too thin; crop it around the pin
+   (the farm is at the centre, so the pin stays on it) */
+@media (max-width: 767px) {
+  .visit-map-link img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
+.visit-map-link:hover img {
+  filter: brightness(1.04);
+}
+/* Pin tip on the farm (the centre of the image), name tag below it */
+.visit-map-marker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  translate: -50% -40px; /* the pin tip sits 40px down the marker */
+  pointer-events: none;
+}
+.visit-map-pin {
+  width: 30px;
+  height: 41px;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+}
+.visit-map-pin path {
+  fill: var(--color-chrome);
+  stroke: #cfd4da;
+  stroke-width: 1.5;
+}
+.visit-map-pin circle {
+  fill: #cfd4da;
+}
+.visit-map-label {
+  margin-top: 4px;
+  padding: 2px 8px;
+  background: var(--color-parchment-light);
+  border: 1px solid rgb(160 128 90 / 0.8);
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--color-dark);
+}
+.visit-map-credit {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  text-align: right;
+  color: rgb(110 82 54);
+}
+.visit-map-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .star-divider {
   margin: 50px;
 }

@@ -80,8 +80,8 @@ Guard rails (from the Impeccable anti-slop rules, github.com/pbakaus/impeccable)
 
 ## 6. Photos and portraits
 
-- [~] **6a. Arched photo frames for instructors.** Arch-topped frames for the instructor photos once they exist (`.instructor-photo` in `om-oss.css`).
-  - _Result:_ Trying 2026-12-26: Rickard uses the Storman Åhl photo, Camilla the Riddaren af Apalle photo, Sandra keeps the initials placeholder. All three in arch-topped frames with the three tan lines (`.instructor-arch-frame`, shares the rules with the knight arches).
+- [x] **6a. Arched photo frames for instructors.** Arch-topped frames for the instructor photos once they exist (`.instructor-photo` in `om-oss.css`).
+  - _Result:_ Done for now 2026-12-28 (Sandra still needs a photo): Rickard uses the Storman Åhl photo, Camilla the Riddaren af Apalle photo, Sandra keeps the initials placeholder. All three in arch-topped frames with the three tan lines (`.instructor-arch-frame`, shares the rules with the knight arches).
 - [-] **6b. Handwritten-style names on knight cards.** A script font for the knight names under their portraits.
   - _Result:_ Dropped 2026-12-26: compared six script/medieval fonts, tried Grenze Gotisch and MedievalSharp on the knight cards; a fourth typeface felt out of place, so the names stay in Cormorant SC.
 - [x] **6c. Pointed shield shape.** Try a classic pointed heraldic shield instead of the rounded-bottom shape on the Hem event photos (needs a cut-out shape, not border-radius).
@@ -104,7 +104,7 @@ Guard rails (from the Impeccable anti-slop rules, github.com/pbakaus/impeccable)
   - _Result:_ Done 2026-12-26: Om oss "Riddare" and "Hästar" h1 → h2; shadcn CardTitle (a div) replaced by real headings: Hem Föreningen/Tornerspel and Om oss Vår Historia h2, knight/horse card names and Kalender event cards h3, knight page title h1. Each page now has one h1 (the header title, or the knight name).
 - [x] **8d. Heading spacing.** Check that every heading has more space above it than below it.
   - _Result:_ Checked 2026-12-26: every heading already has more space above it than below (section padding, grid gaps or margins above; mb-2 to mb-8 below). No changes needed.
-- [~] **8e. Grey text on navy.** `text-text-muted` (#cfcfcf) is a neutral grey on the navy sections. Impeccable suggests tinting it towards the background (a pale blue-silver), which also fits the silver theme. *Trying: #cfcfcf → #cfd4da everywhere; body text on parchment unified to text-body (#2d2d2d).*
+- [x] **8e. Grey text on navy.** `text-text-muted` (#cfcfcf) is a neutral grey on the navy sections. Impeccable suggests tinting it towards the background (a pale blue-silver), which also fits the silver theme. *Done: #cfcfcf → #cfd4da everywhere; body text on parchment unified to text-body (#2d2d2d).*
   - _Result:_
 - [x] **8f. Unicode ornaments.** Replace ✦ (knight and horse cards, instructor specialties), ▾ (menu) and ← (blog) with SVG icons, or remove them.
   - _Result:_ Done 2026-12-26: all ✦ removed (knight cards, horse cards, instructor specialties; knight names enlarged to text-xl); phone menu button is a hamburger icon (lucide Menu, aria-label "Meny") instead of "Meny ▾"; blog back links use a lucide ArrowLeft instead of ←; the ⚔️ emoji on calendar event days is a lucide Swords icon.
@@ -152,7 +152,7 @@ Translate its gold to silver; use at most one or two ornamental elements per pag
   - _Result:_
 - [x] **11d. Open pages at the top.** Clicking a page in the menu bar sometimes lands in the middle or at the bottom of the new page; it should always start at the top (links to a section, like Bli medlem → #medlemskap, should still jump to that section). *Done: turned on the router's scrollRestoration in main.tsx (without it the router never reset the scroll); hash links still jump to their section.*
   - _Result:_
-- [~] **11e. Border radius on the menu bar button.** The "Bli medlem" button in the menu bar has the wrong corner rounding compared with the other buttons. *Trying: 4px instead of 6px on the compact button.*
+- [x] **11e. Border radius on the menu bar button.** The "Bli medlem" button in the menu bar has the wrong corner rounding compared with the other buttons. *Done: 4px instead of 6px on the compact button.*
   - _Result:_
 
 ## 12. Last

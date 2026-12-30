@@ -42,11 +42,12 @@ export const KNIGHTS: Knight[] = [
   {
     id: "storman-björnklo",
     title: "Storman Björnklo",
+    coatOfArms: "/vapen/storman-bjornklo.png",
     imageSrc: "/web/björnklo.jpg",
     imageAlt: "Storman Björnklo",
-    tagline: "...",
-    name: "...",
-    favoriteWeapon: "...",
+    tagline: "Ursus non timet",
+    name: "Kristofer Karlsson",
+    favoriteWeapon: "Svärd",
     description: "...",
     gallery: [
       { src: "/web/bjornklo-ahl.jpg", alt: "Storman Björnklo i rött och grönt skyddar sig med skölden mot Storman Åhl i svart" },
@@ -94,6 +95,7 @@ export const KNIGHTS: Knight[] = [
   },
   {
     id: "lejonet-fran-norden",
+    coatOfArms: "/vapen/lejonet-fran-norden.png",
     title: "Lejonet från Norden",
     imageSrc: "/lejonetfrånnorden.jpg",
     imageAlt: "Lejonet Från Norden",
@@ -253,6 +255,15 @@ export const KNIGHTS: Knight[] = [
     favoriteWeapon: "Svärd",
     description:
       "Från Helvetia har Järnladyn, la dame de fer, långväga rest. Mot och med Savoyarder har hon kämpat men rider och strider nu tillsammans med Bardhes alla ärofulla riddare.",
+    gallery: [
+      { src: "/web/jarnladyn4.jpg", alt: "Riddare Järn Ladyn i svart och guld till häst med svärdet höjt" },
+      { src: "/web/jarnladyn3.jpg", alt: "Riddare Järn Ladyn galopperar med höjd lans framför publiken" },
+      { src: "/web/jarnladyn2.jpg", alt: "Riddare Järn Ladyn i rustning höjer en klubba till häst i regnet" },
+      { src: "/web/jarnladyn6.jpg", alt: "Riddare Järn Ladyn rider i galopp på den regnvåta banan" },
+      { src: "/web/jarnladyn1.jpg", alt: "Riddare Järn Ladyn i svart och guld rider med lans i regnet" },
+      { src: "/web/jarnladyn5.jpg", alt: "Riddare Järn Ladyn håller lansen högt till häst i regnet" },
+      { src: "/web/jarnladyn7.jpg", alt: "Riddare och fotfolk med fanor i ett intåg" },
+    ],
   },
   {
     id: "uv-ad-astra",
@@ -290,7 +301,11 @@ export const KNIGHTS: Knight[] = [
     title: "Riddare Eldpil",
     imageSrc: "/web/eldpil.jpg",
     imageAlt: "Riddare Eldpil till häst med en grön fana",
+    tagline: "Ignis vincit omnia",
     name: "Matilda Ejdefjäll",
+    favoriteWeapon: "Spjut",
+    description:
+      "Hon är elden som varken kan tämjas eller släckas – snabb som en pil och orädd inför varje prövning rider Riddare Eldpil ut i strid. Envis och okuvlig träffar hon alltid sitt mål. När hon rider med Bardhes ärofulla riddare tänds modet hos de sina och en brinnande fruktan hos hennes motståndare.",
     gallery: [
       { src: "/web/eldpilen.jpg", alt: "Riddare Eldpil i grönt rider med lans på en skäckig häst" },
       { src: "/web/eldpilen2.jpg", alt: "Riddare Eldpil till häst framför publiken" },
