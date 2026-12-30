@@ -14,6 +14,7 @@ import {
 import { EventImage } from "@/components/EventImage";
 import { PageHero } from "@/components/PageHero";
 import { FletchedArrow } from "@/components/icons/FletchedArrow";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 export const Route = createFileRoute("/kalender/")({
   component: RouteComponent,
@@ -31,6 +32,7 @@ function parseISO(s: ISODateString): Date {
 }
 
 function RouteComponent() {
+  usePageTitle("Kalender");
   // Open on the next upcoming event, so the page doesn't start on an empty
   // day; today if nothing is planned
   const [selectedDate, setSelectedDate] = useState<Date>(() => {
@@ -117,7 +119,8 @@ function RouteComponent() {
           </div>
 
           {/* Event info column */}
-          <div className="calendar-details">
+          {/* aria-live: screen readers read out the new event when a day is picked */}
+          <div className="calendar-details" aria-live="polite">
             {event ? (
               <article className="calendar-event">
                 {dateHeading}

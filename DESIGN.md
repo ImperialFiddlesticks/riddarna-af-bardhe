@@ -34,6 +34,7 @@ Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Mottos are
 ## Layout
 
 - Horizontal page padding is `--page-padding-x` (`clamp(1.5rem, 6vw, 8rem)`), through the `.page-content` class.
+- **Two widths.** Section content stops at the **content width, 70rem (1120px)**, centred, while backgrounds, dividers and the hero run edge to edge. `.page-content` applies it (in `@layer components`, so a narrower Tailwind `max-w-*` on a section still wins); the first sections (`.info-box` on Hem, `.history-box > *` elsewhere), the knight page body and the breadcrumbs follow the same column. Text that stands on its own – centred intro paragraphs, the FAQ list, Bildkällor – keeps to a **reading width of about 42rem (670px)** (`max-w-2xl`). Sections may be narrower than 70rem (such as the row of knight cards), never wider.
 - Layouts with nested components are written in plain CSS (grid or flex in the route's CSS file), not Tailwind flex utilities, which proved unreliable through several wrapper layers.
 - Breakpoints follow Tailwind's: 640px (phone → large phone), 768px (tablet), 1024px (desktop).
 - Route-specific CSS lives next to its route (`src/routes/<page>/<page>.css`) and is imported from `src/index.css`.
@@ -98,3 +99,12 @@ Both main variants have a sliding sheen on hover and the fletched arrow, which s
 - No kicker labels (small uppercase words above headings).
 - Spaced en dashes ( – ) as dashes.
 - Copy and claims are written or approved by the club: placeholders are fine, invented details are not. A knight without a motto shows the placeholder "Lorem ipsum dolor sit amet."
+
+## Accessibility
+
+- Every page sets its own tab title with `usePageTitle("…")`, shown as "Om oss – Riddarna af Bardhe".
+- Page content sits in `<main>`; the skip link "Hoppa till innehållet" is the first Tab stop.
+- Keyboard focus: a 2px ring in `--color-chrome` on parchment, `--color-parchment-light` on the header, footer and velvet sections (set in the base layer). Never remove it without a replacement; tan is too faint for a ring (1.8:1).
+- Text needs 4.5:1. The brown accent `rgb(110 82 54)` passes on parchment (4.8:1) but not on parchment-mid (4.1:1); use `rgb(90 67 48)` there.
+- Alt text describes the photo in Swedish. Decorative images (dividers, sketches, logos next to the name) get `alt=""`, and so does a photo whose link already carries the name, such as the knight cards.
+- Headings go in order without skipping levels; the footer column headings are h2.

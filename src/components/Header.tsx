@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { NavButton } from "./NavButton";
@@ -17,6 +17,29 @@ const NavItems = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // While the dropdown is open: Escape closes it (focus goes back to the
+  // menu button), and so does a click or tap outside it
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (!menuRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
 
   return (
     <header className="site-header sticky top-0 z-1000 w-full bg-chrome">
@@ -44,7 +67,10 @@ export function Header() {
             Riddarna af Bardhe
           </span>
         </Link>
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+        <nav
+          aria-label="Huvudmeny"
+          className="hidden md:flex items-center gap-1 lg:gap-2"
+        >
           <div className="text-base lg:text-[1.4rem]">
             <NavButton to="/om-oss">Om oss</NavButton>
             <NavButton to="/evenemang">Evenemang</NavButton>
@@ -63,8 +89,9 @@ export function Header() {
           </Button>
         </nav>
 
-        <div className="md:hidden relative">
+        <div ref={menuRef} className="md:hidden relative">
           <button
+            ref={toggleRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
             className="
@@ -77,7 +104,7 @@ export function Header() {
               active:scale-[0.98]
               transition
             "
-            aria-haspopup="menu"
+            aria-controls="mobilmeny"
             aria-expanded={open}
             aria-label="Meny"
           >
@@ -85,14 +112,15 @@ export function Header() {
           </button>
 
           {open && (
-            <div
+            <nav
+              id="mobilmeny"
+              aria-label="Meny"
               className="absolute right-0 mt-2 w-48
                 rounded-xl border border-black/10
                 bg-[#f7ecd8]
                 shadow-lg
                 overflow-hidden
                 z-1000"
-              role="menu"
             >
               {NavItems.map((item) => (
                 <Link
@@ -103,7 +131,6 @@ export function Header() {
                     font-['Cormorant_SC']
                     text-lg
                     hover:bg-black/5"
-                  role="menuitem"
                 >
                   {item.label}
                 </Link>
@@ -120,7 +147,7 @@ export function Header() {
                   Bli medlem
                 </Button>
               </div>
-            </div>
+            </nav>
           )}
         </div>
       </div>

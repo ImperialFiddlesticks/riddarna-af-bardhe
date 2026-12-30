@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { fetchPostBySlug, fetchMedia } from "@/api/wordpress";
 import type { WPPost, WPMedia } from "@/api/wordpress";
 import { PageHero } from "@/components/PageHero";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 export const Route = createFileRoute("/blogg/$slug")({
   component: RouteComponent,
@@ -12,6 +13,13 @@ export const Route = createFileRoute("/blogg/$slug")({
 function RouteComponent() {
   const { slug } = Route.useParams();
   const [post, setPost] = useState<WPPost | null>(null);
+  // Post titles come as HTML; strip tags and entities for the tab title
+  usePageTitle(
+    post
+      ? new DOMParser().parseFromString(post.title.rendered, "text/html").body
+          .textContent ?? "Blogg"
+      : "Blogg",
+  );
   const [featuredMedia, setFeaturedMedia] = useState<WPMedia | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

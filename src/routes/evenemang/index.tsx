@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/Button";
 import { PageHero } from "@/components/PageHero";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 export const Route = createFileRoute("/evenemang/")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  usePageTitle("Evenemang");
   return (
     <div className="main-container">
       <PageHero title="Evenemang" />
@@ -118,7 +120,12 @@ function RouteComponent() {
       <div className="bg-parchment paper flex flex-col items-center pt-3 pb-3">
         <div className="page-content w-full">
           <div className="flex flex-col lg:flex-row items-center gap-12">
-            <div className="w-full lg:flex-1 aspect-16/10 photo-frame" />
+            <img
+              src="/web/tavling.jpg"
+              alt="Deltagare i klubbmästerskapet uppställda i Apalle gårds ridhus"
+              className="w-full lg:flex-1 min-w-0 aspect-16/10 object-cover photo-frame"
+              style={{ objectPosition: "center 72%" }}
+            />
             <div className="lg:flex-1">
               <h2 className="section-headline text-dark mb-4">
                 Klubbmästerskap

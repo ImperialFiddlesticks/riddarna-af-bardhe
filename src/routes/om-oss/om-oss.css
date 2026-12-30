@@ -19,6 +19,13 @@
   margin-bottom: 100px;
   padding-inline: var(--page-padding-x);
 }
+/* First-section content (Om oss, Evenemang, Föreningen) shares Hem's
+   maximum width (.info-box), so the intro lines up across pages */
+.history-box > * {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+}
 /* Om oss and Evenemang: less space between the header and the intro box
    (default is 100px) */
 .history-box.history-box-tight {
@@ -327,7 +334,9 @@
   margin-top: 0.75rem;
   font-size: 0.75rem;
   text-align: right;
-  color: rgb(110 82 54);
+  /* Darker than the usual brown: small text on the darker parchment
+     needs it for 4.5:1 contrast */
+  color: rgb(90 67 48);
 }
 .visit-map-credit a {
   color: inherit;

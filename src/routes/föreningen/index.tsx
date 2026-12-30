@@ -3,6 +3,7 @@ import { Button } from "@/components/Button";
 import { PageHero } from "@/components/PageHero";
 import { PhotoGallery, type GalleryPhoto } from "@/components/PhotoGallery";
 import { FaqList, type FaqItem } from "@/components/FaqList";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 export const Route = createFileRoute("/föreningen/")({
   component: RouteComponent,
@@ -85,6 +86,7 @@ const FAQ: FaqItem[] = [
 ];
 
 function RouteComponent() {
+  usePageTitle("Föreningen");
   return (
     <div className="main-container">
       <PageHero title="Föreningen" />
@@ -372,6 +374,7 @@ function RouteComponent() {
           </h2>
           <PhotoGallery
             photos={GALLERY}
+            maxRows={3}
             gridClassName="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
             thumbClassName="w-full aspect-video object-cover shadow-md photo-frame"
           />

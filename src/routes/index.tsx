@@ -4,6 +4,8 @@ import { PageHero } from "@/components/PageHero";
 import { Button } from "@/components/Button";
 import { formatEventDate, getNextEvent } from "@/data/events";
 import { EventImage } from "@/components/EventImage";
+import { FletchedArrow } from "@/components/icons/FletchedArrow";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 // Teasers for the Evenemang page. `hash` must match an id on that page.
 // Add `image: "/some-photo.jpg"` to show a photo instead of the placeholder.
@@ -54,6 +56,7 @@ export const Route = createFileRoute("/")({
 });
 
 function RouteComponent() {
+  usePageTitle();
   const nextEvent = getNextEvent();
 
   return (
@@ -76,9 +79,9 @@ function RouteComponent() {
           <Card className="bg-transparent border-0 shadow-none">
             <CardContent className="p-0 flex flex-col lg:flex-row items-center gap-6">
               <img
-                alt="riddare"
+                alt="Riddare och medlemmar i medeltida rustning och dräkt i en lummig allé"
                 src="/riddare.jpg"
-                className="w-full lg:w-[420px] h-[240px] lg:h-[260px] object-cover shadow-md photo-frame"
+                className="w-full lg:w-[420px] lg:shrink-0 h-[240px] lg:h-[260px] object-cover shadow-md photo-frame"
               />
               <div className="text-center lg:text-left">
                 <CardHeader className="p-0">
@@ -94,6 +97,10 @@ function RouteComponent() {
                   ridskola. Här finns plats för alla, oavsett om du vill rida
                   eller inte.
                 </p>
+                <Link to="/föreningen" className="text-link">
+                  Läs mer om föreningen
+                  <FletchedArrow className="text-link-arrow" size={22} />
+                </Link>
               </div>
             </CardContent>
           </Card>
@@ -113,11 +120,15 @@ function RouteComponent() {
                   regler. Idag lever den traditionen vidare, med moment på
                   rännarbanan och det som kallas skill at arms.
                 </p>
+                <Link to="/om-oss" hash="riddare" className="text-link">
+                  Möt våra riddare
+                  <FletchedArrow className="text-link-arrow" size={22} />
+                </Link>
               </div>
               <img
-                alt="riddare"
+                alt="Riddare till häst med fanor och fotfolk uppställda på tornerspelsbanan inför publik"
                 src="/riddare2.jpg"
-                className="w-full lg:w-[420px] h-[240px] lg:h-[260px] object-cover shadow-md photo-frame"
+                className="w-full lg:w-[420px] lg:shrink-0 h-[240px] lg:h-[260px] object-cover shadow-md photo-frame"
               />
             </CardContent>
           </Card>

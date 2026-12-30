@@ -173,9 +173,23 @@
   color: var(--color-dark);
   opacity: 0.35;
 }
+/* ...but at full strength while focused, so the focus ring is not faded */
+.calendar-theme .react-calendar__month-view__days__day--neighboringMonth:focus-visible {
+  opacity: 1;
+}
 .calendar-theme .react-calendar__tile:enabled:hover,
 .calendar-theme .react-calendar__tile:enabled:focus {
   background: rgb(160 128 90 / 0.18);
+}
+/* Keyboard focus: a dark ring inside the day (the tint alone is too faint);
+   a light ring on the selected, dark day */
+.calendar-theme .react-calendar__tile:focus-visible,
+.calendar-theme .react-calendar__navigation button:focus-visible {
+  outline: 2px solid var(--color-chrome);
+  outline-offset: -3px;
+}
+.calendar-theme .react-calendar__tile--active:focus-visible {
+  outline-color: var(--color-parchment-light);
 }
 /* Today: a thin tan ring */
 .calendar-theme .react-calendar__tile--now {

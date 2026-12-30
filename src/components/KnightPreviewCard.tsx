@@ -13,7 +13,9 @@ export function KnightPreviewCard({ knight }: { readonly knight: Knight }) {
         <CardContent className="p-0">
           <img
             src={knight.imageSrc}
-            alt={knight.imageAlt}
+            // The name below already labels the link; an alt with the
+            // same name would be read twice
+            alt=""
             style={{ objectPosition: knight.imagePosition }}
             className="knight-arch-frame w-full rounded-t-full max-w-50 sm:max-w-60 lg:max-w-none aspect-4/5 mx-auto object-cover"
           />

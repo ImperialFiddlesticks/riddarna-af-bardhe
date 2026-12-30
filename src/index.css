@@ -409,6 +409,12 @@ div.photo-frame {
   outline: 2px solid var(--color-chrome);
   outline-offset: 3px;
 }
+/* "Visa fler" / "Visa färre" under a gallery with maxRows (PhotoGallery) */
+.gallery-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
 .lightbox-overlay {
   position: fixed;
   inset: 0;
@@ -585,7 +591,7 @@ div.photo-frame {
   transform: scale(1.04);
 }
 .event-teaser:focus-visible {
-  outline: 2px solid var(--color-tan);
+  outline: 2px solid var(--color-chrome);
   outline-offset: 8px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -680,7 +686,8 @@ div.photo-frame {
 .page-crumbs {
   position: absolute;
   top: 0.9rem;
-  left: var(--page-padding-x);
+  /* the left edge of the content column (.page-content, max 70rem) */
+  left: max(var(--page-padding-x), calc((100% - 70rem) / 2));
   display: flex;
   gap: 0.55rem;
   font-family: "Cinzel", serif;
@@ -924,7 +931,7 @@ div.photo-frame {
   cursor: pointer;
 }
 .faq-trigger:focus-visible {
-  outline: 2px solid var(--color-tan);
+  outline: 2px solid var(--color-chrome);
   outline-offset: 2px;
 }
 .faq-chevron {
@@ -1052,8 +1059,11 @@ div.photo-frame {
   margin-top: -60px;
   position: relative;
 }
+/* Same maximum width as the first section on the other pages
+   (.history-box > * in om-oss.css) */
 .info-box {
-  max-width: 900px;
+  width: 100%;
+  max-width: 70rem;
   display: flex;
   flex-direction: column;
   --old-sketch: url("/knighttransparent2.png");
@@ -1062,6 +1072,17 @@ div.photo-frame {
 
 .page-content {
   padding-inline: var(--page-padding-x);
+}
+/* Content width (DESIGN.md, "Layout"): section content stops at 70rem
+   (1120px) plus the page padding, centred; backgrounds still run edge to
+   edge. In a layer so that narrower Tailwind max-w-* classes on a section
+   (e.g. the Riddare cards) still win. */
+@layer components {
+  .page-content {
+    width: 100%;
+    max-width: calc(70rem + 2 * var(--page-padding-x));
+    margin-inline: auto;
+  }
 }
 
 /* Thin steel line + soft shadow, so the menu bar and footer stay separate
@@ -1073,6 +1094,28 @@ div.photo-frame {
 
 /* Footer: thin steel line on top and a soft shadow cast upward onto the
    section above (position + z-index keep it painted over that section) */
+/* "Hoppa till innehållet": off screen until a keyboard user tabs to it */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.6rem 1.1rem;
+  border-radius: 4px;
+  background: var(--color-parchment-light);
+  color: var(--color-dark);
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid var(--color-chrome);
+  outline-offset: 2px;
+}
+
 .site-footer {
   position: relative;
   z-index: 10;
@@ -1080,6 +1123,36 @@ div.photo-frame {
   color: #cfd4da;
   border-top: 1px solid rgba(207, 212, 218, 0.22);
   box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* Quiet text link that leads on, with the fletched arrow (e.g. "Möt våra
+   riddare" on Hem): body font, normal case, brown, underlined on hover */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  color: rgb(110 82 54);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.text-link:hover,
+.text-link:focus-visible {
+  color: var(--color-dark);
+  text-decoration: underline;
+}
+.text-link-arrow {
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.text-link:hover .text-link-arrow,
+.text-link:focus-visible .text-link-arrow {
+  translate: 4px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-link-arrow {
+    transition: none;
+  }
 }
 
 /* Left-aligned heading with a hairline running on to the edge of its column */
@@ -1154,7 +1227,7 @@ div.photo-frame {
     grid-template-columns: repeat(3, 1fr);
   }
 }
-.footer-col h3 {
+.footer-col h2 {
   font-family: "Cormorant SC", serif;
   font-size: 1.35rem;
   font-weight: 600;
@@ -1287,6 +1360,22 @@ div.photo-frame {
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  /* Keyboard focus: a clear 2px ring in the page's darkest blue (about 11:1
+     on parchment), light parchment on the dark blue header, footer and
+     velvet sections. Components with their own focus style keep it. */
+  :focus-visible {
+    outline: 2px solid var(--color-chrome);
+    outline-offset: 3px;
+  }
+  .site-header :focus-visible,
+  .site-footer :focus-visible,
+  .velvet :focus-visible {
+    outline-color: var(--color-parchment-light);
+  }
+  /* <main> takes focus only from the skip link; no ring around the page */
+  main:focus {
+    outline: none;
   }
   body {
     @apply bg-background text-foreground;

@@ -12,9 +12,16 @@ function RootComponent() {
   return (
     <React.Fragment>
       <PaperTexture />
+      {/* First stop for keyboard users: jumps past the menu. Hidden until
+          it gets focus (see .skip-link in index.css). */}
+      <a href="#innehall" className="skip-link">
+        Hoppa till innehållet
+      </a>
       <Header></Header>
 
-      <Outlet />
+      <main id="innehall" tabIndex={-1}>
+        <Outlet />
+      </main>
       <Footer />
     </React.Fragment>
   );

@@ -14,7 +14,7 @@ export function Footer() {
 
         <div className="footer-columns">
           <nav aria-label="Sidfot" className="footer-col">
-            <h3>Utforska</h3>
+            <h2>Utforska</h2>
             <ul>
               <li>
                 <Link to="/om-oss">Om oss</Link>
@@ -32,7 +32,7 @@ export function Footer() {
           </nav>
 
           <div className="footer-col">
-            <h3>Hitta hit</h3>
+            <h2>Hitta hit</h2>
             <address>
               Apalle Gårdsväg 1
               <br />
@@ -44,7 +44,7 @@ export function Footer() {
           </div>
 
           <div className="footer-col">
-            <h3>Följ oss</h3>
+            <h2>Följ oss</h2>
             <ul>
               <li>
                 <a

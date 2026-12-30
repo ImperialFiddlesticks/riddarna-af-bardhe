@@ -3,6 +3,7 @@ import { KNIGHTS, getKnightById } from "@/data/knights";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { FletchedArrow } from "@/components/icons/FletchedArrow";
 import "./knight.css";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 export const Route = createFileRoute("/riddare/$knightId")({
   component: KnightRouteComponent,
@@ -19,6 +20,7 @@ const MOTTO_PLACEHOLDER = "Lorem ipsum dolor sit amet.";
 function KnightRouteComponent() {
   const { knightId } = Route.useParams();
   const knight = getKnightById(knightId);
+  usePageTitle(knight?.title ?? "Riddare");
 
   if (!knight) {
     return (

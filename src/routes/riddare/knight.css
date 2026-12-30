@@ -7,6 +7,9 @@
   padding: 1rem var(--page-padding-x) 1.25rem;
 }
 .knight-crumbs {
+  /* lined up with the content column (70rem, as .page-content) */
+  max-width: 70rem;
+  margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
@@ -101,7 +104,7 @@
   padding: 0 var(--page-padding-x) 5rem;
 }
 .knight-body-inner {
-  max-width: 64rem;
+  max-width: 70rem; /* the content width, as .page-content */
   margin: 0 auto;
 }
 .knight-intro {

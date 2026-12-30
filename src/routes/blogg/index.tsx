@@ -3,12 +3,14 @@ import { useEffect, useState } from "react";
 import { fetchPosts, fetchMedia } from "@/api/wordpress";
 import type { WPPost, WPMedia } from "@/api/wordpress";
 import { PageHero } from "@/components/PageHero";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 export const Route = createFileRoute("/blogg/")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  usePageTitle("Blogg");
   const [posts, setPosts] = useState<WPPost[]>([]);
   const [media, setMedia] = useState<Record<number, WPMedia>>({});
   const [loading, setLoading] = useState(true);

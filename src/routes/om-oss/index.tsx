@@ -7,6 +7,7 @@ import { HorsePreviewCard } from "@/components/HorsePreviewCard";
 import { KnightPreviewCard } from "@/components/KnightPreviewCard";
 import { Button } from "@/components/Button";
 import { PageHero } from "@/components/PageHero";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 // Set to true to show the Hästar section (and its star divider) again.
 const SHOW_HORSES = false;
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/om-oss/")({
 });
 
 function RouteComponent() {
+  usePageTitle("Om oss");
   return (
     <div className="main-container">
       <PageHero title="Om oss" />
@@ -46,23 +48,25 @@ function RouteComponent() {
                     Bålsta. Sedan dess har konceptet växt och förfinats till vad
                     det är idag.
                   </p>
-                  <p className="text-text-body leading-relaxed ">
+                  <p className="text-text-body leading-relaxed mb-4">
                     Inte alla vill – eller kan – rida som riddare, och det är
                     helt okej.
                   </p>
-                  <p className="text-text-body leading-relaxed">
-                    {" "}
-                    <br />I Riddarna af Bardhe finns det plats för alla, oavsett
-                    om du vill sitta i sadeln, stötta från sidan eller bara dela
+                  <p className="text-text-body leading-relaxed mb-4">
+                    I Riddarna af Bardhe finns det plats för alla, oavsett om
+                    du vill sitta i sadeln, stötta från sidan eller bara dela
                     intresset för medeltiden. Det som förenar oss är kärleken
-                    till levande historia och tornerspel. Föreningens mål
-                    Tillsammans med Apalle gård arrangera och delta i olika
-                    former av tornerspel, inklusive riksmästerskapet. Erbjuda
-                    träning och aktiviteter för både ridande och icke-ridande
-                    medlemmar. Sprida kunskap om nordeuropeisk medeltid under
-                    perioden 1000–1500 e.Kr. och vara en naturlig samlingsplats
-                    för alla med intresse för levande historia.
-                  </p>{" "}
+                    till levande historia och tornerspel.
+                  </p>
+                  <p className="text-text-body leading-relaxed">
+                    Föreningens mål är att tillsammans med Apalle gård
+                    arrangera och delta i olika former av tornerspel,
+                    inklusive riksmästerskapet, att erbjuda träning och
+                    aktiviteter för både ridande och icke-ridande medlemmar och
+                    att sprida kunskap om nordeuropeisk medeltid under perioden
+                    1000–1500 e.Kr. Vi vill också vara en naturlig
+                    samlingsplats för alla med intresse för levande historia.
+                  </p>
                 </div>
                 <img
                   alt="Riddare på hästar"
@@ -81,7 +85,10 @@ function RouteComponent() {
         src="/torn-dividers/1-light-top-blue-bottom.png"
       />
 
-      <div className="paper velvet knight-container after-divider">
+      <div
+        id="riddare"
+        className="event-anchor paper velvet knight-container after-divider"
+      >
         {/* <img
           alt="torn paper edge"
           className="torn-edge-dark"

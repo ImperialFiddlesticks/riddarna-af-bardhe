@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 export const Route = createFileRoute("/bildkallor/")({
   component: RouteComponent,
@@ -47,6 +48,7 @@ const CREDITS: { what: string; text: string; href?: string }[] = [
 ];
 
 function RouteComponent() {
+  usePageTitle("Bildkällor");
   return (
     <div className="main-container">
       <PageHero title="Bildkällor" />
